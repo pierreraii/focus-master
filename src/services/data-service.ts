@@ -1,0 +1,182 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Group, Item, Currency, ExchangeRates } from '../types';
+
+const STORAGE_KEYS = {
+  GROUPS: 'wealthspot_groups',
+  ITEMS: 'wealthspot_items',
+  PRIMARY_CURRENCY: 'wealthspot_primary_currency',
+  EXCHANGE_RATES: 'wealthspot_exchange_rates',
+};
+
+export const CURRENCIES: Currency[] = [
+  { label: 'US Dollar', value: 'USD', symbol: '$' },
+  { label: 'British Pound', value: 'GBP', symbol: '£' },
+  { label: 'Euro', value: 'EUR', symbol: '€' },
+];
+
+// Sample data for first-time users
+const SAMPLE_GROUPS: Group[] = [
+  { id: '1', name: 'Chase UK', type: 'bank' },
+  { id: '2', name: 'IBKR US', type: 'broker' },
+  { id: '3', name: 'Pension Fund', type: 'pension' },
+];
+
+const SAMPLE_ITEMS: Item[] = [
+  { id: '1', group: '1', value: 5000, currency: 'GBP', type: 'Cash' },
+  { id: '2', group: '1', value: 15000, currency: 'GBP', type: 'Savings', interestRate: 2.5 },
+  { id: '3', group: '2', value: 25000, currency: 'USD', type: 'Shares' },
+  { id: '4', group: '2', value: 3000, currency: 'USD', type: 'Crypto' },
+  { id: '5', group: '3', value: 45000, currency: 'GBP', type: 'Other', label: 'Pension Pot' },
+];
+
+export const dataService = {
+  // Groups
+  async getGroups(): Promise<Group[]> {
+    try {
+      const data = await AsyncStorage.getItem(STORAGE_KEYS.GROUPS);
+      if (data) {
+        return JSON.parse(data);
+      }
+      // Return empty array instead of sample data
+      return [];
+    } catch (error) {
+      console.error('Error getting groups:', error);
+      return [];
+    }
+  },
+
+  async saveGroups(groups: Group[]): Promise<void> {
+    try {
+      await AsyncStorage.setItem(STORAGE_KEYS.GROUPS, JSON.stringify(groups));
+    } catch (error) {
+      console.error('Error saving groups:', error);
+    }
+  },
+
+  async addGroup(group: Group): Promise<void> {
+    const groups = await this.getGroups();
+    groups.push(group);
+    await this.saveGroups(groups);
+  },
+
+  async updateGroup(updatedGroup: Group): Promise<void> {
+    const groups = await this.getGroups();
+    const index = groups.findIndex(g => g.id === updatedGroup.id);
+    if (index !== -1) {
+      groups[index] = updatedGroup;
+      await this.saveGroups(groups);
+    }
+  },
+
+  async deleteGroup(groupId: string): Promise<void> {
+    const groups = await this.getGroups();
+    const filteredGroups = groups.filter(g => g.id !== groupId);
+    await this.saveGroups(filteredGroups);
+    
+    // Also delete all items in this group
+    const items = await this.getItems();
+    const filteredItems = items.filter(i => i.group !== groupId);
+    await this.saveItems(filteredItems);
+  },
+
+  // Items
+  async getItems(): Promise<Item[]> {
+    try {
+      const data = await AsyncStorage.getItem(STORAGE_KEYS.ITEMS);
+      if (data) {
+        return JSON.parse(data);
+      }
+      // Return empty array instead of sample data
+      return [];
+    } catch (error) {
+      console.error('Error getting items:', error);
+      return [];
+    }
+  },
+
+  async saveItems(items: Item[]): Promise<void> {
+    try {
+      await AsyncStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(items));
+    } catch (error) {
+      console.error('Error saving items:', error);
+    }
+  },
+
+  async addItem(item: Item): Promise<void> {
+    const items = await this.getItems();
+    items.push(item);
+    await this.saveItems(items);
+  },
+
+  async updateItem(updatedItem: Item): Promise<void> {
+    const items = await this.getItems();
+    const index = items.findIndex(i => i.id === updatedItem.id);
+    if (index !== -1) {
+      items[index] = updatedItem;
+      await this.saveItems(items);
+    }
+  },
+
+  async deleteItem(itemId: string): Promise<void> {
+    const items = await this.getItems();
+    const filteredItems = items.filter(i => i.id !== itemId);
+    await this.saveItems(filteredItems);
+  },
+
+  // Currency
+  async getPrimaryCurrency(): Promise<string> {
+    try {
+      const currency = await AsyncStorage.getItem(STORAGE_KEYS.PRIMARY_CURRENCY);
+      return currency || 'USD';
+    } catch (error) {
+      console.error('Error getting primary currency:', error);
+      return 'USD';
+    }
+  },
+
+  async setPrimaryCurrency(currency: string): Promise<void> {
+    try {
+      await AsyncStorage.setItem(STORAGE_KEYS.PRIMARY_CURRENCY, currency);
+    } catch (error) {
+      console.error('Error setting primary currency:', error);
+    }
+  },
+
+  // Exchange Rates
+  async getExchangeRates(): Promise<ExchangeRates> {
+    try {
+      const data = await AsyncStorage.getItem(STORAGE_KEYS.EXCHANGE_RATES);
+      if (data) {
+        return JSON.parse(data);
+      }
+      // Default rates (USD as base)
+      const defaultRates = { USD: 1, GBP: 0.79, EUR: 0.85 };
+      await this.saveExchangeRates(defaultRates);
+      return defaultRates;
+    } catch (error) {
+      console.error('Error getting exchange rates:', error);
+      return { USD: 1, GBP: 0.79, EUR: 0.85 };
+    }
+  },
+
+  async saveExchangeRates(rates: ExchangeRates): Promise<void> {
+    try {
+      await AsyncStorage.setItem(STORAGE_KEYS.EXCHANGE_RATES, JSON.stringify(rates));
+    } catch (error) {
+      console.error('Error saving exchange rates:', error);
+    }
+  },
+
+  // Utility functions
+  generateId(): string {
+    return Date.now().toString() + Math.random().toString(36).substr(2, 9);
+  },
+
+  async clearAllData(): Promise<void> {
+    try {
+      await AsyncStorage.multiRemove(Object.values(STORAGE_KEYS));
+    } catch (error) {
+      console.error('Error clearing data:', error);
+    }
+  },
+};
