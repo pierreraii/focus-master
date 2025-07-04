@@ -44,7 +44,6 @@ export default function ManageScreen() {
   useFocusEffect(
     React.useCallback(() => {
       loadData(true);
-      console.log('Exchange rates:', exchangeRates);
     }, [])
   );
 
