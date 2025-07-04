@@ -1,10 +1,15 @@
 import { Tabs } from "expo-router";
 import "../../global.css";
-import React from "react";
+import React, { useEffect } from "react";
+import { dataService } from "../services/data-service";
 import { StatusBar } from "expo-status-bar";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 
 export default function RootLayout() {
+  useEffect(() => {
+    dataService.fetchExchangeRates();
+  }, []);
+
   return (
     <React.Fragment>
       <StatusBar style="auto" />
@@ -35,7 +40,7 @@ export default function RootLayout() {
           }}
         />
         <Tabs.Screen
-          name="manage"
+          name="(manage)"
           options={{
             title: "Manage",
             headerShown: false,

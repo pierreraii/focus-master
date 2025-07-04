@@ -6,6 +6,7 @@ import { Card } from '../ui/card';
 import { Button } from '../ui/button';
 import { dataService } from '../../services/data-service';
 import { CURRENCIES } from '../../utils/currency';
+import { PageWrapper } from '../layout/page-wrapper';
 
 export function SettingsScreen() {
   const [primaryCurrency, setPrimaryCurrency] = useState<string>('USD');
@@ -52,7 +53,7 @@ export function SettingsScreen() {
 
       // In a real app, you would save this to a file or cloud storage
       console.log('Backup Data:', JSON.stringify(backupData, null, 2));
-      
+
       Alert.alert(
         'Data Exported',
         'Your data has been exported to the console. In a production app, this would be saved to a file or cloud storage.',
@@ -89,77 +90,73 @@ export function SettingsScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-gray-50">
-      <ScrollView className="flex-1">
-        <View className="p-4 space-y-4">
-          {/* Header */}
-          <Text className="text-2xl font-bold text-gray-900">Settings</Text>
+    <PageWrapper>
+      <View className="gap-4">
+        {/* Header */}
+        <Text className="text-2xl font-bold">Settings</Text>
 
-          {/* Currency Settings */}
-          <Card>
-            <Text className="text-lg font-semibold text-gray-900 mb-6">
-              Currency Settings
+        {/* Currency Settings */}
+        <Card>
+          <Text className="mb-6 text-lg font-semibold">
+            Currency Settings
+          </Text>
+
+          <View className="gap-4">
+            <Text className="font-medium text-gray-400">Primary Currency</Text>
+            <View className="bg-white rounded-lg border border-gray-300">
+              <Picker
+                selectedValue={primaryCurrency}
+                onValueChange={handleCurrencyChange}
+                style={{ height: 50 }}
+              >
+                {CURRENCIES.map(currency => (
+                  <Picker.Item
+                    key={currency.value}
+                    label={`${currency.label} (${currency.symbol})`}
+                    value={currency.value}
+                  />
+                ))}
+              </Picker>
+            </View>
+            <Text className="text-sm leading-5 text-gray-500">
+              This currency will be used for portfolio calculations and as the default for new items.
             </Text>
-            
-            <View className="space-y-4">
-              <Text className="text-gray-600 font-medium">Primary Currency</Text>
-              <View className="border border-gray-300 rounded-lg bg-white">
-                <Picker
-                  selectedValue={primaryCurrency}
-                  onValueChange={handleCurrencyChange}
-                  style={{ height: 50 }}
-                >
-                  {CURRENCIES.map(currency => (
-                    <Picker.Item
-                      key={currency.value}
-                      label={`${currency.label} (${currency.symbol})`}
-                      value={currency.value}
-                    />
-                  ))}
-                </Picker>
-              </View>
-              <Text className="text-sm text-gray-500 leading-5">
-                This currency will be used for portfolio calculations and as the default for new items.
+          </View>
+        </Card>
+
+        {/* Data Management */}
+        <Card>
+          <Text className="mb-6 text-lg font-semibold">
+            Data Management
+          </Text>
+
+          <View className="gap-4">
+            <View>
+              <Button
+                title="Export Data"
+                onPress={handleBackupData}
+                variant="secondary"
+                className="w-full"
+              />
+              <Text className="mt-2 text-sm leading-5 text-gray-500">
+                Export all your data for backup or transfer to another device.
               </Text>
             </View>
-          </Card>
 
-          {/* Data Management */}
-          <Card>
-            <Text className="text-lg font-semibold text-gray-900 mb-6">
-              Data Management
-            </Text>
-            
-            <View className="space-y-4">
-              <View>
-                <Button
-                  title="Export Data"
-                  onPress={handleBackupData}
-                  variant="secondary"
-                  className="w-full"
-                />
-                <Text className="text-sm text-gray-500 mt-2 leading-5">
-                  Export all your data for backup or transfer to another device.
-                </Text>
-              </View>
-
-              <View>
-                <Button
-                  title="Clear All Data"
-                  onPress={handleClearData}
-                  variant="danger"
-                  className="w-full"
-                />
-                <Text className="text-sm text-gray-500 mt-2 leading-5">
-                  Permanently delete all accounts, items, and settings. This cannot be undone.
-                </Text>
-              </View>
+            <View>
+              <Button
+                title="Clear All Data"
+                onPress={handleClearData}
+                variant="danger"
+                className="w-full"
+              />
+              <Text className="mt-2 text-sm leading-5 text-gray-500">
+                Permanently delete all accounts, items, and settings. This cannot be undone.
+              </Text>
             </View>
-          </Card>
-
-
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+          </View>
+        </Card>
+      </View>
+    </PageWrapper>
   );
 }

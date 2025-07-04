@@ -1,5 +1,5 @@
 import React from 'react';
-import { TouchableOpacity, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { clsx } from 'clsx';
 
 interface ButtonProps {
@@ -22,25 +22,25 @@ export function Button({
   className,
 }: ButtonProps) {
   const baseClasses = 'rounded-lg flex-row items-center justify-center';
-  
+
   const variantClasses = {
     primary: 'bg-blue-600 active:bg-blue-700',
     secondary: 'bg-gray-200 active:bg-gray-300',
     danger: 'bg-red-600 active:bg-red-700',
   };
-  
+
   const sizeClasses = {
     sm: 'px-3 py-2',
     md: 'px-4 py-3',
     lg: 'px-6 py-4',
   };
-  
+
   const textVariantClasses = {
     primary: 'text-white',
-    secondary: 'text-gray-900',
+    secondary: '',
     danger: 'text-white',
   };
-  
+
   const textSizeClasses = {
     sm: 'text-sm',
     md: 'text-base',
@@ -48,7 +48,7 @@ export function Button({
   };
 
   return (
-    <TouchableOpacity
+    <Pressable
       onPress={onPress}
       disabled={disabled}
       className={clsx(
@@ -60,7 +60,11 @@ export function Button({
       )}
     >
       <View className="flex-row items-center">
-        {icon && <View className="mr-2">{icon}</View>}
+        {
+          !!icon && (
+            <View className="mr-2">{icon}</View>
+          )
+        }
         <Text
           className={clsx(
             'font-semibold',
@@ -71,6 +75,6 @@ export function Button({
           {title}
         </Text>
       </View>
-    </TouchableOpacity>
+    </Pressable>
   );
 }

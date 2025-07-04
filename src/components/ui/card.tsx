@@ -11,7 +11,7 @@ export function Card({ children, className }: CardProps) {
   return (
     <View
       className={clsx(
-        'bg-white rounded-xl shadow-sm border border-gray-100 p-4',
+        'bg-white rounded-xl shadow-[0_2px_4px_0_rgba(0,0,0,.05)] border border-gray-100 p-4',
         className
       )}
     >

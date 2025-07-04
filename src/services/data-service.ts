@@ -143,6 +143,33 @@ export const dataService = {
   },
 
   // Exchange Rates
+  async fetchExchangeRates(): Promise<void> {
+    try {
+      const primaryCurrency = await this.getPrimaryCurrency();
+      const response = await fetch(
+        `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${primaryCurrency.toLowerCase()}.json`
+      );
+
+      if (!response.ok) {
+        throw new Error('Failed to fetch exchange rates');
+      }
+
+      const rates = await response.json();
+
+      // The API returns rates nested under the currency code, e.g., { "date": "...", "usd": { ... } }
+      const exchangeRates = rates[primaryCurrency.toLowerCase()];
+
+      if (exchangeRates) {
+        await this.saveExchangeRates(exchangeRates);
+        console.log('Exchange rates updated successfully.');
+      } else {
+        console.warn('No exchange rates found for the primary currency.');
+      }
+    } catch (error) {
+      console.error('Error updating exchange rates:', error);
+    }
+  },
+
   async getExchangeRates(): Promise<ExchangeRates> {
     try {
       const data = await AsyncStorage.getItem(STORAGE_KEYS.EXCHANGE_RATES);

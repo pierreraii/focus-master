@@ -24,7 +24,7 @@
 # Styling & UI
 - Use Expo's built-in components for common UI patterns and layouts.
 - Implement responsive design with Flexbox and useWindowDimensions.
-- Use Nativewind for styling.
+- Use Nativewind for styling (eg: gap for spacing, flex-col/flex-row for layout).
 - Implement dark mode support using Expo's useColorScheme.
 - Ensure high accessibility (a11y) standards using ARIA roles and native accessibility props.
 - Use react-native-reanimated and react-native-gesture-handler for performant animations and gestures.
