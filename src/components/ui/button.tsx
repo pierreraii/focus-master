@@ -3,13 +3,14 @@ import { Pressable, Text, View } from 'react-native';
 import { clsx } from 'clsx';
 
 interface ButtonProps {
-  title: string;
+  title?: string;
   onPress: () => void;
   variant?: 'primary' | 'secondary' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   disabled?: boolean;
   icon?: React.ReactNode;
   className?: string;
+  children?: React.ReactNode;
 }
 
 export function Button({
@@ -20,6 +21,7 @@ export function Button({
   disabled = false,
   icon,
   className,
+  children,
 }: ButtonProps) {
   const baseClasses = 'rounded-lg flex-row items-center justify-center';
 
@@ -60,20 +62,20 @@ export function Button({
       )}
     >
       <View className="flex-row items-center">
-        {
-          !!icon && (
-            <View className="mr-2">{icon}</View>
-          )
-        }
-        <Text
-          className={clsx(
-            'font-semibold',
-            textVariantClasses[variant],
-            textSizeClasses[size]
-          )}
-        >
-          {title}
-        </Text>
+        {!!icon && <View className="mr-2">{icon}</View>}
+        {children ? (
+          children
+        ) : (
+          <Text
+            className={clsx(
+              'font-semibold',
+              textVariantClasses[variant],
+              textSizeClasses[size]
+            )}
+          >
+            {title}
+          </Text>
+        )}
       </View>
     </Pressable>
   );

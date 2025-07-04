@@ -38,6 +38,8 @@ export function OverviewScreen() {
 
   const onRefresh = async () => {
     setRefreshing(true);
+    // Fetch fresh exchange rates on refresh
+    await dataService.fetchExchangeRates();
     await loadData();
     setRefreshing(false);
   };

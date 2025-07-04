@@ -143,7 +143,7 @@ export const dataService = {
   },
 
   // Exchange Rates
-  async fetchExchangeRates(): Promise<void> {
+  async fetchExchangeRates(): Promise<ExchangeRates | null> {
     try {
       const primaryCurrency = await this.getPrimaryCurrency();
       const response = await fetch(
@@ -162,11 +162,14 @@ export const dataService = {
       if (exchangeRates) {
         await this.saveExchangeRates(exchangeRates);
         console.log('Exchange rates updated successfully.');
+        return exchangeRates;
       } else {
         console.warn('No exchange rates found for the primary currency.');
+        return null;
       }
     } catch (error) {
       console.error('Error updating exchange rates:', error);
+      return null;
     }
   },
 
@@ -176,7 +179,16 @@ export const dataService = {
       if (data) {
         return JSON.parse(data);
       }
-      // Default rates (USD as base)
+      
+      // Try to fetch fresh rates if none exist in storage
+      console.log('No stored exchange rates found, attempting to fetch fresh rates...');
+      const freshRates = await this.fetchExchangeRates();
+      if (freshRates) {
+        return freshRates;
+      }
+      
+      // Only use defaults as last resort
+      console.log('Using default exchange rates as fallback');
       const defaultRates = { USD: 1, GBP: 0.79, EUR: 0.85 };
       await this.saveExchangeRates(defaultRates);
       return defaultRates;

@@ -4,8 +4,8 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useFocusEffect } from '@react-navigation/native';
 import { dataService } from '@/services/data-service';
-import { formatCurrency } from '@/utils/currency';
-import { Group, Item } from '@/types';
+import { formatCurrency, convertCurrency } from '@/utils/currency';
+import { Group, Item, ExchangeRates } from '@/types';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { PageWrapper } from '@/components/layout/page-wrapper';
@@ -14,6 +14,8 @@ export default function ManageScreen() {
   const router = useRouter();
   const [groups, setGroups] = useState<Group[]>([]);
   const [items, setItems] = useState<Item[]>([]);
+  const [primaryCurrency, setPrimaryCurrency] = useState<string>('USD');
+  const [exchangeRates, setExchangeRates] = useState<ExchangeRates>({});
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const loadData = async (noRefresh?: boolean) => {
@@ -21,12 +23,16 @@ export default function ManageScreen() {
       if (!noRefresh) {
         setIsRefreshing(true);
       }
-      const [groupsData, itemsData] = await Promise.all([
+      const [groupsData, itemsData, currency, rates] = await Promise.all([
         dataService.getGroups(),
         dataService.getItems(),
+        dataService.getPrimaryCurrency(),
+        dataService.getExchangeRates(),
       ]);
       setGroups(groupsData);
       setItems(itemsData);
+      setPrimaryCurrency(currency);
+      setExchangeRates(rates);
     } catch (error) {
       console.error('Error loading data:', error);
       Alert.alert('Error', 'Failed to load data. Please try again.');
@@ -38,6 +44,7 @@ export default function ManageScreen() {
   useFocusEffect(
     React.useCallback(() => {
       loadData(true);
+      console.log('Exchange rates:', exchangeRates);
     }, [])
   );
 
@@ -134,11 +141,14 @@ export default function ManageScreen() {
           <View className="flex-row justify-between items-center mb-4">
             <Text className="text-xl font-bold">Accounts</Text>
             <Button
-              title="Add Account"
               onPress={handleAddGroup}
-              icon="plus"
               size="sm"
-            />
+            >
+              <View className="flex-row gap-1 items-center">
+                <MaterialCommunityIcons name="plus" size={16} color="white" />
+                <Text className="font-semibold text-white">Add Account</Text>
+              </View>
+            </Button>
           </View>
 
           {/* Groups List */}
@@ -150,7 +160,11 @@ export default function ManageScreen() {
             ) : (
               groups.map((group) => {
                 const groupItems = getGroupItems(group.id);
-                const groupTotal = groupItems.reduce((sum, item) => sum + item.value, 0);
+                const groupTotal = groupItems.reduce((sum, item) => {
+                  const convertedValue = convertCurrency(item.value, item.currency, primaryCurrency, exchangeRates);
+                  console.log(`Converting ${item.value} ${item.currency} to ${primaryCurrency}: ${convertedValue}`, exchangeRates);
+                  return item.type === 'Debt' ? sum - convertedValue : sum + convertedValue;
+                }, 0);
 
                 return (
                   <Card key={group.id} className="p-4">
@@ -171,8 +185,8 @@ export default function ManageScreen() {
                         </View>
                       </View>
                       <View className="flex-row gap-2 items-center">
-                        <Text className="font-medium">
-                          {formatCurrency(groupTotal, 'USD')}
+                        <Text className={`font-medium ${groupTotal < 0 ? 'text-red-500' : ''}`}>
+                          {formatCurrency(groupTotal, primaryCurrency)}
                         </Text>
                         <TouchableOpacity
                           onPress={() => handleEditGroup(group)}
@@ -200,12 +214,15 @@ export default function ManageScreen() {
           <View className="flex-row justify-between items-center mb-4">
             <Text className="text-xl font-bold">All Items</Text>
             <Button
-              title="Add Item"
               onPress={handleAddItem}
-              icon="plus"
               size="sm"
               variant="secondary"
-            />
+            >
+              <View className="flex-row gap-1 items-center">
+                <MaterialCommunityIcons name="plus" size={16} color="#4B5563" />
+                <Text className="font-semibold text-gray-700">Add Item</Text>
+              </View>
+            </Button>
           </View>
           <View className="gap-3">
             {items.length === 0 ? (
@@ -222,8 +239,8 @@ export default function ManageScreen() {
                         <Text className="font-medium">
                           {item.label || `${item.type} - ${group?.name || 'Unknown'}`}
                         </Text>
-                        <Text className="text-sm text-gray-500">
-                          {formatCurrency(item.value, item.currency)}
+                        <Text className={`text-sm ${item.type === 'Debt' || item.value < 0 ? 'text-red-500' : 'text-gray-500'}`}>
+                          {item.type === 'Debt' ? `-${formatCurrency(item.value, item.currency)}` : formatCurrency(item.value, item.currency)}
                         </Text>
                       </View>
                       <TouchableOpacity
