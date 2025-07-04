@@ -236,7 +236,7 @@ export default function ManageScreen() {
                     <View className="flex-row justify-between items-center">
                       <View>
                         <Text className="font-medium">
-                          {item.label || `${item.type} - ${group?.name || 'Unknown'}`}
+                          {item.label ? `${item.label} - ${group?.name || 'Unknown'}` : `${item.type} - ${group?.name || 'Unknown'}`}
                         </Text>
                         <Text className={`text-sm ${item.type === 'Debt' || item.value < 0 ? 'text-red-500' : 'text-gray-500'}`}>
                           {item.type === 'Debt' ? `-${formatCurrency(item.value, item.currency)}` : formatCurrency(item.value, item.currency)}
