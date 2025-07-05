@@ -161,7 +161,6 @@ export default function ManageScreen() {
                 const groupItems = getGroupItems(group.id);
                 const groupTotal = groupItems.reduce((sum, item) => {
                   const convertedValue = convertCurrency(item.value, item.currency, primaryCurrency, exchangeRates);
-                  console.log(`Converting ${item.value} ${item.currency} to ${primaryCurrency}: ${convertedValue}`, exchangeRates);
                   return item.type === 'Debt' ? sum - convertedValue : sum + convertedValue;
                 }, 0);
 

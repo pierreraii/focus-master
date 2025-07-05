@@ -1,5 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Group, Item, Currency, ExchangeRates } from '../types';
+import { historyService } from './history-service';
+import { calculatePortfolioSummary } from '../utils/calculations';
 
 const STORAGE_KEYS = {
   GROUPS: 'wealthspot_groups',
@@ -57,6 +59,7 @@ export const dataService = {
     const groups = await this.getGroups();
     groups.push(group);
     await this.saveGroups(groups);
+    await this.saveNetWorthHistory();
   },
 
   async updateGroup(updatedGroup: Group): Promise<void> {
@@ -65,6 +68,7 @@ export const dataService = {
     if (index !== -1) {
       groups[index] = updatedGroup;
       await this.saveGroups(groups);
+      await this.saveNetWorthHistory();
     }
   },
 
@@ -77,6 +81,7 @@ export const dataService = {
     const items = await this.getItems();
     const filteredItems = items.filter(i => i.group !== groupId);
     await this.saveItems(filteredItems);
+    await this.saveNetWorthHistory();
   },
 
   // Items
@@ -106,6 +111,7 @@ export const dataService = {
     const items = await this.getItems();
     items.push(item);
     await this.saveItems(items);
+    await this.saveNetWorthHistory();
   },
 
   async updateItem(updatedItem: Item): Promise<void> {
@@ -114,6 +120,7 @@ export const dataService = {
     if (index !== -1) {
       items[index] = updatedItem;
       await this.saveItems(items);
+      await this.saveNetWorthHistory();
     }
   },
 
@@ -121,6 +128,7 @@ export const dataService = {
     const items = await this.getItems();
     const filteredItems = items.filter(i => i.id !== itemId);
     await this.saveItems(filteredItems);
+    await this.saveNetWorthHistory();
   },
 
   // Currency
@@ -206,6 +214,23 @@ export const dataService = {
     }
   },
 
+  // Helper function to save net worth history after data changes
+  async saveNetWorthHistory(): Promise<void> {
+    try {
+      const [groups, items, primaryCurrency, exchangeRates] = await Promise.all([
+        this.getGroups(),
+        this.getItems(),
+        this.getPrimaryCurrency(),
+        this.getExchangeRates()
+      ]);
+      
+      const summary = calculatePortfolioSummary(items, groups, primaryCurrency, exchangeRates);
+      await historyService.saveNetWorthForToday(summary.netWorth, primaryCurrency);
+    } catch (error) {
+      console.error('Error saving net worth history:', error);
+    }
+  },
+
   // Utility functions
   generateId(): string {
     return Date.now().toString() + Math.random().toString(36).substr(2, 9);
@@ -216,6 +241,33 @@ export const dataService = {
       await AsyncStorage.multiRemove(Object.values(STORAGE_KEYS));
     } catch (error) {
       console.error('Error clearing data:', error);
+    }
+  },
+
+  async initializeAppData(): Promise<void> {
+    try {
+      // Load current data to calculate net worth
+      const groups = await this.getGroups();
+      const items = await this.getItems();
+      const currency = await this.getPrimaryCurrency();
+      const exchangeRates = await this.getExchangeRates();
+      
+      // Calculate current net worth
+      const summary = calculatePortfolioSummary(items, groups, currency, exchangeRates);
+      
+      // Save today's net worth if it doesn't exist
+      await historyService.saveNetWorthForTodayIfNotExists(summary.netWorth, currency);
+    } catch (error) {
+      console.error('Error initializing app data:', error);
+    }
+  },
+
+  async generateSampleHistory(): Promise<void> {
+    try {
+      await historyService.generateSampleData();
+    } catch (error) {
+      console.error('Error generating sample history:', error);
+      throw error;
     }
   },
 };

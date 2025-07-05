@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, RefreshControl, TouchableOpacity } from 'react-native';
-import { PieChart } from 'react-native-chart-kit';
+import { PieChart, LineChart } from 'react-native-chart-kit';
 import { Dimensions } from 'react-native';
 import { Card } from '../ui/card';
 import { dataService } from '../../services/data-service';
@@ -8,6 +8,7 @@ import { calculatePortfolioSummary, prepareChartData } from '../../utils/calcula
 import { formatCurrency, convertCurrency } from '../../utils/currency';
 import { Group, Item, ExchangeRates } from '../../types';
 import { PageWrapper } from '../layout/page-wrapper';
+import { historyService, NetWorthHistoryEntry } from '../../services/history-service';
 
 const screenWidth = Dimensions.get('window').width;
 
@@ -20,20 +21,26 @@ export function OverviewScreen() {
   const [exchangeRates, setExchangeRates] = useState<ExchangeRates>({});
   const [refreshing, setRefreshing] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>('overview');
+  const [netWorthHistory, setNetWorthHistory] = useState<NetWorthHistoryEntry[]>([]);
 
   const loadData = async () => {
     try {
-      const [groupsData, itemsData, currency, rates] = await Promise.all([
+      // Initialize app data (save today's net worth if not present)
+      await dataService.initializeAppData();
+      
+      const [groupsData, itemsData, currency, rates, history] = await Promise.all([
         dataService.getGroups(),
         dataService.getItems(),
         dataService.getPrimaryCurrency(),
         dataService.getExchangeRates(),
+        historyService.getNetWorthHistory(),
       ]);
 
       setGroups(groupsData);
       setItems(itemsData);
       setPrimaryCurrency(currency);
       setExchangeRates(rates);
+      setNetWorthHistory(history);
     } catch (error) {
       console.error('Error loading data:', error);
     }
@@ -58,6 +65,195 @@ export function OverviewScreen() {
   const chartConfig = {
     color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
   };
+
+  // Helper function to fill missing days with previous day's value
+  function fillMissingDays(history: NetWorthHistoryEntry[]): NetWorthHistoryEntry[] {
+    if (history.length === 0) return [];
+
+    // Sort history by date
+    const sortedHistory = [...history].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    
+    const filledHistory: NetWorthHistoryEntry[] = [];
+    const startDate = new Date(sortedHistory[0].date);
+    const endDate = new Date(sortedHistory[sortedHistory.length - 1].date);
+    
+    let currentDate = new Date(startDate);
+    let historyIndex = 0;
+    let lastKnownValue = sortedHistory[0];
+    
+    while (currentDate <= endDate) {
+      const currentDateStr = currentDate.toISOString().split('T')[0];
+      
+      // Check if we have data for this date
+      if (historyIndex < sortedHistory.length && sortedHistory[historyIndex].date === currentDateStr) {
+        // Use actual data
+        lastKnownValue = sortedHistory[historyIndex];
+        filledHistory.push(lastKnownValue);
+        historyIndex++;
+      } else {
+        // Fill with previous day's value
+        filledHistory.push({
+          date: currentDateStr,
+          netWorth: lastKnownValue.netWorth,
+          currency: lastKnownValue.currency
+        });
+      }
+      
+      // Move to next day
+      currentDate.setDate(currentDate.getDate() + 1);
+    }
+    
+    return filledHistory;
+  }
+
+  // Helper function to fill missing months with previous month's value
+  function fillMissingMonths(monthlyData: { date: Date; netWorth: number; currency: string }[]): { date: Date; netWorth: number; currency: string }[] {
+    if (monthlyData.length === 0) return [];
+
+    const filledMonthlyData: { date: Date; netWorth: number; currency: string }[] = [];
+    const startDate = new Date(monthlyData[0].date);
+    const endDate = new Date(monthlyData[monthlyData.length - 1].date);
+    
+    let currentDate = new Date(startDate.getFullYear(), startDate.getMonth(), 1);
+    let dataIndex = 0;
+    let lastKnownValue = monthlyData[0];
+    
+    while (currentDate <= endDate) {
+      const currentYear = currentDate.getFullYear();
+      const currentMonth = currentDate.getMonth();
+      
+      // Check if we have data for this month
+      if (dataIndex < monthlyData.length) {
+        const dataDate = monthlyData[dataIndex].date;
+        if (dataDate.getFullYear() === currentYear && dataDate.getMonth() === currentMonth) {
+          // Use actual data
+          lastKnownValue = monthlyData[dataIndex];
+          filledMonthlyData.push(lastKnownValue);
+          dataIndex++;
+        } else {
+          // Fill with previous month's value
+          filledMonthlyData.push({
+            date: new Date(currentYear, currentMonth, 1),
+            netWorth: lastKnownValue.netWorth,
+            currency: lastKnownValue.currency
+          });
+        }
+      } else {
+        // Fill with previous month's value
+        filledMonthlyData.push({
+          date: new Date(currentYear, currentMonth, 1),
+          netWorth: lastKnownValue.netWorth,
+          currency: lastKnownValue.currency
+        });
+      }
+      
+      // Move to next month
+      currentDate.setMonth(currentDate.getMonth() + 1);
+    }
+    
+    return filledMonthlyData;
+  }
+
+  function renderNetWorthHistoryChart() {
+    if (netWorthHistory.length < 2) {
+      return null; // Need at least 2 data points for a meaningful chart
+    }
+
+    // Fill missing days with previous day's value
+    const filledHistory = fillMissingDays(netWorthHistory);
+
+    // Group data by month and take the last entry for each month
+    const monthlyData = new Map<string, { date: Date; netWorth: number; currency: string }>();
+    
+    filledHistory.forEach(entry => {
+      const date = new Date(entry.date);
+      const monthKey = `${date.getFullYear()}-${date.getMonth()}`;
+      
+      // Keep the latest entry for each month
+      if (!monthlyData.has(monthKey) || date > monthlyData.get(monthKey)!.date) {
+        monthlyData.set(monthKey, {
+          date,
+          netWorth: entry.netWorth,
+          currency: entry.currency
+        });
+      }
+    });
+
+    // Convert to array and sort by date
+    const sortedMonthlyData = Array.from(monthlyData.values())
+      .sort((a, b) => a.date.getTime() - b.date.getTime());
+
+    // Fill missing months with previous month's value
+    const filledMonthlyData = fillMissingMonths(sortedMonthlyData)
+      .slice(-12); // Show last 12 months
+
+    if (filledMonthlyData.length < 2) {
+      return null;
+    }
+
+    const chartData = {
+      labels: filledMonthlyData.map(entry => {
+        return (entry.date.getMonth() + 1).toString(); // Just the month number
+      }),
+      datasets: [
+        {
+          data: filledMonthlyData.map(entry => entry.netWorth),
+          color: (opacity = 1) => `rgba(34, 197, 94, ${opacity})`, // Green color
+          strokeWidth: 2,
+        },
+      ],
+    };
+
+    const lineChartConfig = {
+      backgroundColor: 'transparent',
+      backgroundGradientFrom: '#ffffff',
+      backgroundGradientTo: '#ffffff',
+      decimalPlaces: 0,
+      color: (opacity = 1) => `rgba(34, 197, 94, ${opacity})`,
+      labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+      style: {
+        borderRadius: 16,
+      },
+      propsForDots: {
+        r: '4',
+        strokeWidth: '2',
+        stroke: '#22c55e',
+      },
+      formatYLabel: (value: string) => {
+        const currency = filledMonthlyData[0]?.currency || primaryCurrency;
+        const currencySymbol = currency === 'USD' ? '$' : currency === 'GBP' ? '£' : currency === 'EUR' ? '€' : currency;
+        return `${currencySymbol}${Math.round(parseFloat(value) / 1000)}k`;
+      },
+    };
+
+    // Get the year range for display
+    const years = [...new Set(filledMonthlyData.map(entry => entry.date.getFullYear()))];
+    const yearDisplay = years.length === 1 ? years[0].toString() : `${Math.min(...years)}-${Math.max(...years)}`;
+
+    return (
+      <Card className="mt-4">
+        <Text className="mb-4 text-lg font-semibold">
+          Net Worth History
+        </Text>
+        <View className="items-center">
+          <LineChart
+            data={chartData}
+            width={screenWidth - 64}
+            height={220}
+            chartConfig={lineChartConfig}
+            bezier
+            style={{
+              marginVertical: 8,
+              borderRadius: 16,
+            }}
+          />
+        </View>
+        <Text className="text-sm text-gray-500 text-center mt-2">
+          Monthly data • {yearDisplay}
+        </Text>
+      </Card>
+    );
+  }
 
   function renderChip(mode: ViewMode, label: string) {
     const isActive = viewMode === mode;
@@ -250,6 +446,9 @@ export function OverviewScreen() {
               </View>
             </Card>
           )}
+
+          {/* Net Worth History Chart */}
+          {renderNetWorthHistoryChart()}
 
           {/* Quick Stats */}
           <Card className="mt-4">

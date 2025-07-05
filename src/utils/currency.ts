@@ -14,8 +14,6 @@ export function convertCurrency(
 ): number {
   if (fromCurrency === toCurrency) return amount;
   
-  console.log('Converting:', { amount, fromCurrency, toCurrency, exchangeRates });
-  
   // Handle the case where exchange rates might be empty or incomplete
   if (!exchangeRates || Object.keys(exchangeRates).length === 0) {
     console.log('No exchange rates available, returning original amount');
@@ -28,8 +26,6 @@ export function convertCurrency(
   
   const fromRate = exchangeRates[fromCurrency.toLowerCase()] || 1;
   const toRate = exchangeRates[toCurrency.toLowerCase()] || 1;
-  
-  console.log('Rates:', { fromRate, toRate });
   
   // Convert from source currency to base currency, then to target currency
   let convertedAmount;
@@ -46,7 +42,6 @@ export function convertCurrency(
   }
   
   const roundedAmount = Math.round(convertedAmount);
-  console.log('Conversion result:', roundedAmount);
   return roundedAmount;
 }
 
