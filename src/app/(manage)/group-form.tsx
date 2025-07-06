@@ -174,7 +174,7 @@ export default function GroupForm() {
         </View>
 
         <View className="gap-2">
-          <BodyText className="font-medium" color="secondary">Account Name</BodyText>
+          <BodyText  color="secondary">Account Name</BodyText>
           <TextInput
             value={name}
             onChangeText={setName}
@@ -186,7 +186,7 @@ export default function GroupForm() {
         </View>
 
         <View className="gap-2">
-          <BodyText className="font-medium" color="secondary">Account Type</BodyText>
+          <BodyText color="secondary">Account Type</BodyText>
           <TouchableOpacity 
             onPress={showTypePicker}
             disabled={isSubmitting}

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, ScrollView, TouchableOpacity, Alert, TextInput, Platform, ActionSheetIOS } from 'react-native';
-import { Text, PageTitle, SectionTitle, BodyText, CaptionText, Button } from '@/components/ui';
+import { Text, PageTitle, SectionTitle, BodyText, CaptionText, Button, Heading3 } from '@/components/ui';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Card } from '@/components/ui/Card';
@@ -218,15 +218,14 @@ export default function ItemForm() {
 
   return (
     <PageWrapper>
-      <Card>
-        <PageTitle className="mb-6">
-          {isEditing ? 'Edit Item' : 'Add New Item'}
-        </PageTitle>
-
+      <Card className="gap-4">
+        <Heading3>
+          {groupId ? 'Edit Item' : 'Add New Item'}
+        </Heading3>
         <View className="gap-3">
           {/* Account Selection */}
           <View className="gap-1">
-            <BodyText className="mb-2 font-medium" color="secondary">
+            <BodyText color="secondary">
               Account
             </BodyText>
             <TouchableOpacity
@@ -242,7 +241,7 @@ export default function ItemForm() {
 
           {/* Type Selection */}
           <View className="gap-1">
-            <BodyText className="mb-2 font-medium" color="secondary">
+            <BodyText color="secondary">
               Type
             </BodyText>
             <TouchableOpacity
@@ -257,8 +256,8 @@ export default function ItemForm() {
           </View>
 
           {/* Value Input */}
-          <View className="gap-1">
-            <BodyText className="mb-2 font-medium" color="secondary">
+          <View className="gap-2">
+            <BodyText color="secondary">
               Value
             </BodyText>
             <TextInput
@@ -271,8 +270,8 @@ export default function ItemForm() {
           </View>
 
           {/* Currency Selection */}
-          <View className="gap-1">
-            <BodyText className="mb-2 font-medium" color="secondary">
+          <View className="gap-2">
+            <BodyText color="secondary">
               Currency
             </BodyText>
             <TouchableOpacity
@@ -287,8 +286,8 @@ export default function ItemForm() {
           </View>
 
           {/* Label Input */}
-          <View className="gap-1">
-            <BodyText className="mb-2 font-medium" color="secondary">
+          <View className="gap-2">
+            <BodyText color="secondary">
               Label (Optional)
             </BodyText>
             <TextInput
@@ -301,8 +300,8 @@ export default function ItemForm() {
 
           {/* Interest Rate (for Savings) */}
           {type === 'Savings' && (
-            <View>
-              <BodyText className="mb-2 font-medium" color="secondary">
+            <View className="gap-2">
+              <BodyText color="secondary">
                 Interest Rate (%)
               </BodyText>
               <TextInput
@@ -317,8 +316,8 @@ export default function ItemForm() {
 
           {/* Discount Rate (for Debt) */}
           {type === 'Debt' && (
-            <View>
-              <BodyText className="mb-2 font-medium" color="secondary">
+            <View className="gap-2">
+              <BodyText color="secondary">
                 Interest Rate (%)
               </BodyText>
               <TextInput
