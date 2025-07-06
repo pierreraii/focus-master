@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, ScrollView, Alert, TouchableOpacity, ActionSheetIOS, Platform } from 'react-native';
+import { View, ScrollView, Alert, TouchableOpacity, ActionSheetIOS, Platform } from 'react-native';
+import { Text, PageTitle, SectionTitle, BodyText, CaptionText } from '@/components/ui';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { Card } from '../ui/card';
-import { Button } from '../ui/button';
+import { Card } from '../ui/Card';
+import { Button } from '../ui/Button';
 import { dataService } from '../../services/data-service';
 import { CURRENCIES } from '../../utils/currency';
 import { PageWrapper } from '../layout/page-wrapper';
+import { COLORS } from '../../theme/colors';
 
 export function SettingsScreen() {
   const [primaryCurrency, setPrimaryCurrency] = useState<string>('USD');
@@ -134,36 +136,36 @@ export function SettingsScreen() {
     <PageWrapper>
       <View className="gap-4">
         {/* Header */}
-        <Text className="text-2xl font-bold">Settings</Text>
+        <PageTitle>Settings</PageTitle>
 
         {/* Currency Settings */}
         <Card>
-          <Text className="mb-6 text-lg font-semibold">
+          <SectionTitle className="mb-6">
             Currency Settings
-          </Text>
+          </SectionTitle>
 
           <View className="gap-4">
-            <Text className="font-medium text-gray-400">Primary Currency</Text>
+            <BodyText className="font-medium" color="secondary">Primary Currency</BodyText>
             <TouchableOpacity
               className="bg-white rounded-lg border border-gray-300 p-4 flex-row justify-between items-center"
               onPress={showCurrencyPicker}
             >
-              <Text className="text-base">
+              <BodyText>
                 {CURRENCIES.find(c => c.value === primaryCurrency)?.label} ({CURRENCIES.find(c => c.value === primaryCurrency)?.symbol})
-              </Text>
-              <MaterialCommunityIcons name="chevron-down" size={20} color="#9CA3AF" />
+              </BodyText>
+              <MaterialCommunityIcons name="chevron-down" size={20} color={COLORS.offBlack} />
             </TouchableOpacity>
-            <Text className="text-sm leading-5 text-gray-500">
+            <CaptionText className="leading-5" color="secondary">
               This currency will be used for portfolio calculations and as the default for new items.
-            </Text>
+            </CaptionText>
           </View>
         </Card>
 
         {/* Data Management */}
         <Card>
-          <Text className="mb-6 text-lg font-semibold">
+          <SectionTitle className="mb-6">
             Data Management
-          </Text>
+          </SectionTitle>
 
           <View className="gap-4">
             <View>
@@ -173,9 +175,9 @@ export function SettingsScreen() {
                 variant="secondary"
                 className="w-full"
               />
-              <Text className="mt-2 text-sm leading-5 text-gray-500">
+              <CaptionText className="mt-2 leading-5" color="secondary">
                 Export all your data for backup or transfer to another device.
-              </Text>
+              </CaptionText>
             </View>
 
             <View>
@@ -185,9 +187,9 @@ export function SettingsScreen() {
                 variant="secondary"
                 className="w-full"
               />
-              <Text className="mt-2 text-sm leading-5 text-gray-500">
+              <CaptionText className="mt-2 leading-5" color="secondary">
                 Generate 30 days of sample net worth history data for testing the chart.
-              </Text>
+              </CaptionText>
             </View>
 
             <View>
@@ -197,9 +199,9 @@ export function SettingsScreen() {
                 variant="danger"
                 className="w-full"
               />
-              <Text className="mt-2 text-sm leading-5 text-gray-500">
+              <CaptionText className="mt-2 leading-5" color="secondary">
                 Permanently delete all accounts, items, and settings. This cannot be undone.
-              </Text>
+              </CaptionText>
             </View>
           </View>
         </Card>

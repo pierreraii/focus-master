@@ -1,6 +1,8 @@
 import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { clsx } from 'clsx';
+import { Text } from './Text';
+import { COLORS } from '@/theme/colors';
 
 interface ButtonProps {
   title?: string;
@@ -26,8 +28,8 @@ export function Button({
   const baseClasses = 'rounded-lg flex-row items-center justify-center';
 
   const variantClasses = {
-    primary: 'bg-blue-600 active:bg-blue-700',
-    secondary: 'bg-gray-200 active:bg-gray-300',
+    primary: 'bg-true-turquoise active:bg-true-turquoise/90',
+    secondary: 'bg-paper-white border border-off-black/20 active:bg-off-black/5',
     danger: 'bg-red-600 active:bg-red-700',
   };
 
@@ -37,10 +39,17 @@ export function Button({
     lg: 'px-6 py-4',
   };
 
-  const textVariantClasses = {
-    primary: 'text-white',
-    secondary: '',
-    danger: 'text-white',
+  const getTextColor = (variant: 'primary' | 'secondary' | 'danger') => {
+    switch (variant) {
+      case 'primary':
+        return 'onDark';
+      case 'secondary':
+        return 'primary';
+      case 'danger':
+        return 'onDark';
+      default:
+        return 'primary';
+    }
   };
 
   const textSizeClasses = {
@@ -67,11 +76,9 @@ export function Button({
           children
         ) : (
           <Text
-            className={clsx(
-              'font-semibold',
-              textVariantClasses[variant],
-              textSizeClasses[size]
-            )}
+            variant="body"
+            color={getTextColor(variant)}
+            className={clsx('font-semibold', textSizeClasses[size])}
           >
             {title}
           </Text>

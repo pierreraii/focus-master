@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import { dataService } from "../services/data-service";
 import { StatusBar } from "expo-status-bar";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+import { COLORS } from '@/theme/colors';
 
 export default function RootLayout() {
   useEffect(() => {
@@ -15,11 +16,11 @@ export default function RootLayout() {
       <StatusBar style="auto" />
       <Tabs
         screenOptions={{ 
-          tabBarActiveTintColor: "#3B82F6",
-          tabBarInactiveTintColor: "#6B7280",
+          tabBarActiveTintColor: COLORS.trueTurquoise,
+          tabBarInactiveTintColor: COLORS.offBlack,
           tabBarStyle: {
-            backgroundColor: "white",
-            borderTopColor: "#E5E7EB",
+            backgroundColor: COLORS.paperWhite,
+            borderTopColor: COLORS.lightBeige,
           },
         }}
         backBehavior="order"

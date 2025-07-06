@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TextInput, ScrollView, TouchableOpacity, ActionSheetIOS, Platform, Alert } from 'react-native';
+import { View, ScrollView, TouchableOpacity, Alert, TextInput, Platform, ActionSheetIOS } from 'react-native';
+import { Text, PageTitle, SectionTitle, BodyText, CaptionText, Button } from '@/components/ui';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { useRouter, useLocalSearchParams } from 'expo-router';
+import { Card } from '@/components/ui/Card';
+import { PageWrapper } from '@/components/layout/page-wrapper';
 import { dataService, CURRENCIES } from '@/services/data-service';
 import { Group, Item } from '@/types';
-import { PageWrapper } from '@/components/layout/page-wrapper';
+import { COLORS } from '@/theme/colors';
 
 export default function ItemForm() {
   const router = useRouter();
@@ -218,48 +219,48 @@ export default function ItemForm() {
   return (
     <PageWrapper>
       <Card>
-        <Text className="mb-6 text-xl font-bold">
+        <PageTitle className="mb-6">
           {isEditing ? 'Edit Item' : 'Add New Item'}
-        </Text>
+        </PageTitle>
 
         <View className="gap-3">
           {/* Account Selection */}
           <View className="gap-1">
-            <Text className="mb-2 text-sm font-medium text-gray-700">
+            <BodyText className="mb-2 font-medium" color="secondary">
               Account
-            </Text>
+            </BodyText>
             <TouchableOpacity
               onPress={showAccountPicker}
               className="flex-row justify-between items-center p-3 bg-white rounded-lg border border-gray-300"
             >
-              <Text className="text-gray-800">
+              <BodyText>
                 {getGroupName(groupId)}
-              </Text>
-              <MaterialCommunityIcons name="chevron-down" size={20} color="#6b7280" />
+              </BodyText>
+              <MaterialCommunityIcons name="chevron-down" size={20} color={COLORS.offBlack} />
             </TouchableOpacity>
           </View>
 
           {/* Type Selection */}
           <View className="gap-1">
-            <Text className="mb-2 text-sm font-medium text-gray-700">
+            <BodyText className="mb-2 font-medium" color="secondary">
               Type
-            </Text>
+            </BodyText>
             <TouchableOpacity
               onPress={showTypePicker}
               className="flex-row justify-between items-center px-3 py-3 bg-white rounded-lg border border-gray-300"
             >
-              <Text className="text-base">
+              <BodyText>
                 {getTypeLabel(type)}
-              </Text>
-              <MaterialCommunityIcons name="chevron-down" size={20} color="#6B7280" />
+              </BodyText>
+              <MaterialCommunityIcons name="chevron-down" size={20} color={COLORS.offBlack} />
             </TouchableOpacity>
           </View>
 
           {/* Value Input */}
           <View className="gap-1">
-            <Text className="mb-2 text-sm font-medium text-gray-700">
+            <BodyText className="mb-2 font-medium" color="secondary">
               Value
-            </Text>
+            </BodyText>
             <TextInput
               value={value}
               onChangeText={setValue}
@@ -271,25 +272,25 @@ export default function ItemForm() {
 
           {/* Currency Selection */}
           <View className="gap-1">
-            <Text className="mb-2 text-sm font-medium text-gray-700">
+            <BodyText className="mb-2 font-medium" color="secondary">
               Currency
-            </Text>
+            </BodyText>
             <TouchableOpacity
               onPress={showCurrencyPicker}
               className="flex-row justify-between items-center px-3 py-3 bg-white rounded-lg border border-gray-300"
             >
-              <Text className="text-base">
+              <BodyText>
                 {CURRENCIES.find(c => c.value === currency)?.label || 'USD'} ({CURRENCIES.find(c => c.value === currency)?.symbol || '$'})
-              </Text>
-              <MaterialCommunityIcons name="chevron-down" size={20} color="#6B7280" />
+              </BodyText>
+              <MaterialCommunityIcons name="chevron-down" size={20} color={COLORS.offBlack} />
             </TouchableOpacity>
           </View>
 
           {/* Label Input */}
           <View className="gap-1">
-            <Text className="mb-2 text-sm font-medium text-gray-700">
+            <BodyText className="mb-2 font-medium" color="secondary">
               Label (Optional)
-            </Text>
+            </BodyText>
             <TextInput
               value={label}
               onChangeText={setLabel}
@@ -301,9 +302,9 @@ export default function ItemForm() {
           {/* Interest Rate (for Savings) */}
           {type === 'Savings' && (
             <View>
-              <Text className="mb-2 text-sm font-medium text-gray-700">
+              <BodyText className="mb-2 font-medium" color="secondary">
                 Interest Rate (%)
-              </Text>
+              </BodyText>
               <TextInput
                 value={interestRate}
                 onChangeText={setInterestRate}
@@ -317,9 +318,9 @@ export default function ItemForm() {
           {/* Discount Rate (for Debt) */}
           {type === 'Debt' && (
             <View>
-              <Text className="mb-2 text-sm font-medium text-gray-700">
+              <BodyText className="mb-2 font-medium" color="secondary">
                 Interest Rate (%)
-              </Text>
+              </BodyText>
               <TextInput
                 value={discountRate}
                 onChangeText={setDiscountRate}

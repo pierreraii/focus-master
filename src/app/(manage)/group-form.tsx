@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TextInput, ScrollView, Alert, ActivityIndicator, Platform, ActionSheetIOS, TouchableOpacity } from 'react-native';
+import { View, TextInput, Alert, ActivityIndicator, Platform, ActionSheetIOS, TouchableOpacity } from 'react-native';
+import { PageTitle, BodyText, Button, SectionTitle, CaptionText, Heading3 } from '@/components/ui';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/Card';
 import { dataService } from '@/services/data-service';
 import { Group } from '@/types';
 import { PageWrapper } from '@/components/layout/page-wrapper';
+import { COLORS } from '@/theme/colors';
 
 const GROUP_TYPES = [
   { value: 'bank', label: 'Bank Account', icon: 'bank' },
@@ -135,7 +136,7 @@ export default function GroupForm() {
   if (isLoading) {
     return (
       <View className="flex-1 justify-center items-center bg-white">
-        <ActivityIndicator size="large" color="#3B82F6" />
+        <ActivityIndicator size="large" color={COLORS.trueTurquoise} />
       </View>
     );
   }
@@ -143,9 +144,9 @@ export default function GroupForm() {
   if (error) {
     return (
       <View className="flex-1 justify-center items-center p-4 bg-white">
-        <MaterialCommunityIcons name="alert-circle" size={48} color="#EF4444" />
-        <Text className="mt-4 text-lg font-medium">Something went wrong</Text>
-        <Text className="mt-2 text-center text-gray-400">{error}</Text>
+        <MaterialCommunityIcons name="alert-circle" size={48} color={COLORS.rust} />
+        <SectionTitle className="mt-4">Something went wrong</SectionTitle>
+        <BodyText className="mt-2 text-center" color="secondary">{error}</BodyText>
         <Button
           title="Go Back"
           onPress={handleCancel}
@@ -164,51 +165,51 @@ export default function GroupForm() {
             <MaterialCommunityIcons
               name={GROUP_TYPES.find(t => t.value === type)?.icon as keyof typeof MaterialCommunityIcons.glyphMap || 'folder'}
               size={24}
-              color="#3B82F6"
+              color={COLORS.trueTurquoise}
             />
           </View>
-          <Text className="text-xl font-semibold">
+          <Heading3>
             {groupId ? 'Edit Account' : 'Add New Account'}
-          </Text>
+          </Heading3>
         </View>
 
         <View className="mb-5">
-          <Text className="mb-2 text-sm font-medium text-gray-700">Account Name</Text>
+          <BodyText className="mb-2 font-medium" color="secondary">Account Name</BodyText>
           <TextInput
             value={name}
             onChangeText={setName}
             placeholder="e.g., Chase Checking"
             className="p-3 text-base rounded-lg border border-gray-300"
-            placeholderTextColor="#9CA3AF"
+            placeholderTextColor={COLORS.offBlack}
             editable={!isSubmitting}
           />
         </View>
 
         <View className="mb-6">
-          <Text className="mb-2 text-sm font-medium text-gray-700">Account Type</Text>
+          <BodyText className="mb-2 font-medium" color="secondary">Account Type</BodyText>
           <TouchableOpacity 
             onPress={showTypePicker}
             disabled={isSubmitting}
-            className="flex-row items-center justify-between p-3 rounded-lg border border-gray-300 bg-white"
+            className="flex-row justify-between items-center p-3 bg-white rounded-lg border border-gray-300"
           >
             <View className="flex-row items-center">
               <MaterialCommunityIcons 
                 name={GROUP_TYPES.find(t => t.value === type)?.icon as keyof typeof MaterialCommunityIcons.glyphMap || 'folder'} 
                 size={20} 
-                color="#3B82F6" 
+                color={COLORS.trueTurquoise}
                 style={{ marginRight: 8 }}
               />
-              <Text className="text-base">
+              <BodyText>
                 {GROUP_TYPES.find(t => t.value === type)?.label}
-              </Text>
+              </BodyText>
             </View>
-            <MaterialCommunityIcons name="chevron-down" size={20} color="#6B7280" />
+            <MaterialCommunityIcons name="chevron-down" size={20} color={COLORS.offBlack} />
           </TouchableOpacity>
         </View>
 
         {error && (
           <View className="p-3 mb-4 bg-red-50 rounded-lg">
-            <Text className="text-sm text-red-700">{error}</Text>
+            <CaptionText className="text-red-700">{error}</CaptionText>
           </View>
         )}
 
