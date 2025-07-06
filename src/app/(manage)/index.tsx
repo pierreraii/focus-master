@@ -125,7 +125,7 @@ export default function ManageScreen() {
   };
 
   return (
-    <PageWrapper 
+    <PageWrapper
       refreshControl={
         <RefreshControl
           refreshing={isRefreshing}
@@ -169,24 +169,28 @@ export default function ManageScreen() {
                   <Card key={group.id} className="p-4">
                     <View className="flex-row justify-between items-center">
                       <View className="flex-row gap-3 items-center">
-                        <View className="p-2 bg-light-teal/20 rounded-lg">
-                          <MaterialCommunityIcons 
-                            name={getTypeIcon(group.type)} 
-                            size={24} 
+                        <View className="p-2 rounded-lg bg-light-teal/20">
+                          <MaterialCommunityIcons
+                            name={getTypeIcon(group.type)}
+                            size={24}
                             color={COLORS.trueTurquoise}
                           />
                         </View>
                         <View>
                           <SectionTitle>{group.name}</SectionTitle>
-                          <CaptionText color="secondary">
-                            {groupItems.length} {groupItems.length === 1 ? 'item' : 'items'}
-                          </CaptionText>
+                          <View className="flex-row gap-2 items-center align-middle">
+                            <CaptionText color={groupTotal < 0 ? 'error' : 'primary'}>
+                              {formatCurrency(groupTotal, primaryCurrency)}
+                            </CaptionText>
+
+                            <View className="w-[1px] h-4 bg-primary" />
+                            <CaptionText color="secondary">
+                              {groupItems.length} {groupItems.length === 1 ? 'item' : 'items'}
+                            </CaptionText>
+                          </View>
                         </View>
                       </View>
                       <View className="flex-row gap-2 items-center">
-                        <BodyText className={`font-medium ${groupTotal < 0 ? 'text-rust' : ''}`}>
-                          {formatCurrency(groupTotal, primaryCurrency)}
-                        </BodyText>
                         <TouchableOpacity
                           onPress={() => handleEditGroup(group)}
                           className="p-1.5 rounded-full hover:bg-light-beige"
@@ -215,11 +219,11 @@ export default function ManageScreen() {
             <Button
               onPress={handleAddItem}
               size="sm"
-              variant="secondary"
+              variant="primary"
             >
               <View className="flex-row gap-1 items-center">
-                <MaterialCommunityIcons name="plus" size={16} color={COLORS.offBlack} />
-                <Text color="primary">Add Item</Text>
+                <MaterialCommunityIcons name="plus" size={16} color={COLORS.paperWhite} />
+                <Text color="onDark">Add Item</Text>
               </View>
             </Button>
           </View>
@@ -238,16 +242,24 @@ export default function ManageScreen() {
                         <SectionTitle>
                           {item.label ? `${item.label} - ${group?.name || 'Unknown'}` : `${item.type} - ${group?.name || 'Unknown'}`}
                         </SectionTitle>
-                        <CaptionText className={`${item.type === 'Debt' || item.value < 0 ? 'text-rust' : 'text-medium-teal'}`}>
-                          {item.type === 'Debt' ? `-${formatCurrency(item.value, item.currency)}` : formatCurrency(item.value, item.currency)}
+                        <CaptionText color={item.type === 'Debt' || item.value < 0 ? 'error' : 'primary'}>
+                          {formatCurrency(item.value, item.currency)}
                         </CaptionText>
                       </View>
-                      <TouchableOpacity
-                        onPress={() => handleEditItem(item)}
-                        className="p-1.5 rounded-full hover:bg-light-beige"
-                      >
-                        <MaterialCommunityIcons name="pencil" size={18} color={COLORS.offBlack} />
-                      </TouchableOpacity>
+                      <View className="flex-row gap-2 items-center">
+                        <TouchableOpacity
+                          onPress={() => handleEditItem(item)}
+                          className="p-1.5 rounded-full hover:bg-light-beige"
+                        >
+                          <MaterialCommunityIcons name="pencil" size={18} color={COLORS.offBlack} />
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                          onPress={() => handleDeleteItem(item)}
+                          className="p-1.5 rounded-full hover:bg-light-beige"
+                        >
+                          <MaterialCommunityIcons name="trash-can-outline" size={18} color={COLORS.rust} />
+                        </TouchableOpacity>
+                      </View>
                     </View>
                   </Card>
                 );

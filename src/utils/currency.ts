@@ -46,12 +46,11 @@ export function convertCurrency(
 }
 
 export function formatCurrency(amount: number, currency: string): string {
-  const currencyInfo = CURRENCIES.find(c => c.value === currency);
-  const symbol = currencyInfo?.symbol || currency;
-  
-  return `${symbol}${Math.abs(amount).toLocaleString('en-US', {
+  return `${amount.toLocaleString('en-US', {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
+    style: 'currency',
+    currency,
   })}`;
 }
 

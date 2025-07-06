@@ -49,7 +49,7 @@ export const BreakdownCard: React.FC<BreakdownCardProps> = ({
       <View className="gap-3 mt-1">
         {rows.map((row, index) => {
           const isLastItem = index === rows.length - 1;
-
+          const isNegative = formatValue(row.value)?.toString().includes('-');
           return (
             <React.Fragment key={index}>
               {(isLastItem) && <Separator />}
@@ -60,12 +60,12 @@ export const BreakdownCard: React.FC<BreakdownCardProps> = ({
                       {row.label}
                     </Text>
                   </View>
-                  <Text variant={isLastItem ? "h4" : "h6"} color={isLastItem ? "primary" : "secondary"}>
+                  <Text variant={isLastItem ? "h4" : "h6"} color={isNegative ? "error" : isLastItem ? "primary" : "secondary"}>
                     {formatValue(row.value)}
                   </Text>
                 </View>
                 {row.subLabel && (
-                  <Text variant={isLastItem ? "bodyLarge" : "bodySmall"} color={isLastItem ? "primary" : "secondary"}>
+                  <Text variant={isLastItem ? "bodyLarge" : "bodySmall"} color={isNegative ? "error" : isLastItem ? "primary" : "secondary"}>
                     {row.subLabel}
                   </Text>
                 )}

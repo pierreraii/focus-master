@@ -62,7 +62,6 @@ export function OverviewScreen() {
   };
 
   useEffect(() => {
-    console.log('OverviewScreen: isFocused', isFocused);
     if (isFocused) {
       loadData();
     }
@@ -313,7 +312,6 @@ export function OverviewScreen() {
                 const convertedValue = convertCurrency(item.value, item.currency, primaryCurrency, exchangeRates);
                 const isDebt = item.type === 'Debt';
                 const displayValue = isDebt ? -convertedValue : convertedValue;
-                console.log(item)
                 return {
                   label: item.label || item.type,
                   value: formatCurrency(displayValue, primaryCurrency),

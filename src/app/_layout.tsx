@@ -19,8 +19,11 @@ export default function RootLayout() {
           tabBarActiveTintColor: COLORS.trueTurquoise,
           tabBarInactiveTintColor: COLORS.offBlack,
           tabBarStyle: {
-            backgroundColor: COLORS.paperWhite,
+            backgroundColor: COLORS.creamWhite,
             borderTopColor: COLORS.lightBeige,
+          },
+          headerStyle: {
+            backgroundColor: COLORS.creamWhite,
           },
         }}
         backBehavior="order"
