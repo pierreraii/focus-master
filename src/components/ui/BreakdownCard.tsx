@@ -14,6 +14,8 @@ import { View } from "react-native";
 export interface BreakdownRow {
   /** The descriptor shown on the left‑hand side. */
   label: string;
+  /** The descriptor shown on the left‑hand side. */
+  subLabel?: string;
   /** Raw value to display (number, string or React element). */
   value: React.ReactNode;
   /** Set to true for the main / summary row (renders bolder text and is separated by a rule). */
@@ -51,13 +53,22 @@ export const BreakdownCard: React.FC<BreakdownCardProps> = ({
           return (
             <React.Fragment key={index}>
               {(isLastItem) && <Separator />}
-              <View className="flex-row justify-between items-center">
-                <Text variant={isLastItem ? "h4" : "bodySmall"} >
-                  {row.label}
-                </Text>
-                <Text variant={isLastItem ? "h4" : "bodySmall"} >
-                  {formatValue(row.value)}
-                </Text>
+              <View>
+                <View className="flex-row justify-between items-center">
+                  <View className="flex-col flex-wrap">
+                    <Text variant={isLastItem ? "h4" : "h6"} color={isLastItem ? "primary" : "secondary"}>
+                      {row.label}
+                    </Text>
+                  </View>
+                  <Text variant={isLastItem ? "h4" : "h6"} color={isLastItem ? "primary" : "secondary"}>
+                    {formatValue(row.value)}
+                  </Text>
+                </View>
+                {row.subLabel && (
+                  <Text variant={isLastItem ? "bodyLarge" : "bodySmall"} color={isLastItem ? "primary" : "secondary"}>
+                    {row.subLabel}
+                  </Text>
+                )}
               </View>
             </React.Fragment>
           );

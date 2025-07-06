@@ -3,8 +3,8 @@ import { Text as RNText, TextProps as RNTextProps } from 'react-native';
 import { COLORS } from '@/theme/colors';
 
 export interface TextProps extends RNTextProps {
-  variant?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'body' | 'bodyLarge' | 'bodySmall' | 'caption' | 'overline' | 'mono' | 'currency' | 'currencyLarge';
-  color?: 'primary' | 'secondary' | 'onDark' | 'success' | 'warning' | 'error' | 'info' | 'light';
+  variant?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'body' | 'bodyLarge' | 'bodySmall' | 'bodyExtraSmall' | 'caption' | 'overline' | 'mono' | 'currency' | 'currencyLarge';
+  color?: 'primary' | 'secondary' | 'onDark' | 'success' | 'warning' | 'error' | 'info' | 'light' | 'white';
   className?: string;
 }
 
@@ -35,6 +35,8 @@ export function Text({
         return COLORS.trueTurquoise;
       case 'light':
         return COLORS.lightBeige;
+      case 'white':
+        return '#fff';
       default:
         return COLORS.offBlack;
     }
@@ -104,6 +106,13 @@ export function Text({
           fontWeight: '300' as const, 
           fontFamily: 'sans-serif',
           lineHeight: 14 * 1.5
+        };
+      case 'bodyExtraSmall':
+        return { 
+          fontSize: 10, 
+          fontWeight: '300' as const, 
+          fontFamily: 'sans-serif',
+          lineHeight: 10 * 1.5
         };
       case 'caption':
         return { 

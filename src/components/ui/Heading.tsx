@@ -33,7 +33,7 @@ export function PageTitle(props: Omit<TextProps, 'variant'>) {
 }
 
 export function SectionTitle(props: Omit<TextProps, 'variant'>) {
-  return <Text variant="h3" color="primary" {...props} />;
+  return <Text variant="h4" color="primary" {...props} />;
 }
 
 export function CardTitle(props: Omit<TextProps, 'variant'>) {

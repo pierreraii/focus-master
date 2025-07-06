@@ -147,7 +147,7 @@ export function SettingsScreen() {
           <View className="gap-4">
             <BodyText className="font-medium" color="secondary">Primary Currency</BodyText>
             <TouchableOpacity
-              className="bg-white rounded-lg border border-gray-300 p-4 flex-row justify-between items-center"
+              className="flex-row justify-between items-center p-4 bg-white rounded-lg border border-gray-300"
               onPress={showCurrencyPicker}
             >
               <BodyText>
@@ -162,44 +162,44 @@ export function SettingsScreen() {
         </Card>
 
         {/* Data Management */}
-        <Card>
+        <Card className="gap-2">
           <SectionTitle className="mb-6">
             Data Management
           </SectionTitle>
 
           <View className="gap-4">
-            <View>
+            <View className="gap-2">
               <Button
                 title="Export Data"
                 onPress={handleBackupData}
-                variant="secondary"
+                variant="primary"
                 className="w-full"
               />
-              <CaptionText className="mt-2 leading-5" color="secondary">
+              <CaptionText color="secondary">
                 Export all your data for backup or transfer to another device.
               </CaptionText>
             </View>
-
-            <View>
+{/* 
+            <View className="gap-2">
               <Button
                 title="Generate Sample History"
                 onPress={handleGenerateSampleHistory}
-                variant="secondary"
+                variant="primary"
                 className="w-full"
               />
-              <CaptionText className="mt-2 leading-5" color="secondary">
+              <CaptionText color="secondary">
                 Generate 30 days of sample net worth history data for testing the chart.
               </CaptionText>
-            </View>
+            </View> */}
 
-            <View>
+            <View className="gap-2">
               <Button
                 title="Clear All Data"
                 onPress={handleClearData}
                 variant="danger"
                 className="w-full"
               />
-              <CaptionText className="mt-2 leading-5" color="secondary">
+              <CaptionText color="secondary">
                 Permanently delete all accounts, items, and settings. This cannot be undone.
               </CaptionText>
             </View>

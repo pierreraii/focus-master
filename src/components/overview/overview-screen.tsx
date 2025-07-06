@@ -14,6 +14,7 @@ import { CurrencyText } from '../ui/Text';
 import { COLORS } from '../../theme/colors';
 import { Separator } from '../ui/Separator';
 import BreakdownCard from '../ui/BreakdownCard';
+import { useIsFocused } from '@react-navigation/native';
 
 const screenWidth = Dimensions.get('window').width;
 
@@ -27,6 +28,7 @@ export function OverviewScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>('overview');
   const [netWorthHistory, setNetWorthHistory] = useState<NetWorthHistoryEntry[]>([]);
+  const isFocused = useIsFocused();
 
   const loadData = async () => {
     try {
@@ -60,8 +62,11 @@ export function OverviewScreen() {
   };
 
   useEffect(() => {
-    loadData();
-  }, []);
+    console.log('OverviewScreen: isFocused', isFocused);
+    if (isFocused) {
+      loadData();
+    }
+  }, [isFocused]);
 
   const summary = calculatePortfolioSummary(items, groups, primaryCurrency, exchangeRates);
   const assetTypeChartData = prepareChartDataWithPercentages(summary.assetsByType);
@@ -212,8 +217,8 @@ export function OverviewScreen() {
 
     const lineChartConfig = {
       backgroundColor: 'transparent',
-      backgroundGradientFrom: COLORS.paperWhite,
-      backgroundGradientTo: COLORS.paperWhite,
+      backgroundGradientFrom: '#fff',
+      backgroundGradientTo: '#fff',
       decimalPlaces: 0,
       color: (opacity = 1) => `rgba(34, 197, 94, ${opacity})`,
       labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
@@ -244,13 +249,12 @@ export function OverviewScreen() {
         <View className="items-center">
           <LineChart
             data={chartData}
-            width={screenWidth - 64}
+            width={screenWidth - 32}
             height={220}
             chartConfig={lineChartConfig}
             bezier
             style={{
               marginVertical: 8,
-              borderRadius: 16,
             }}
           />
         </View>
@@ -274,7 +278,7 @@ export function OverviewScreen() {
         accessibilityLabel={`Switch to ${label} view`}
         accessibilityState={{ selected: isActive }}
       >
-        <Text variant="body" color={isActive ? 'light' : 'primary'}>
+        <Text variant="body" color={isActive ? 'white' : 'primary'}>
           {label}
         </Text>
 
@@ -301,40 +305,29 @@ export function OverviewScreen() {
     return (
       <View className="gap-4">
         {groupsWithItems.map(group => (
-          <Card key={group.id}>
-            <SectionTitle>
-              {group.name}
-            </SectionTitle>
-
-            <View className="gap-3">
-              {group.items.map(item => {
+          <BreakdownCard
+            title={group.name}
+            key={group.id}
+            rows={
+              [...group.items.map(item => {
                 const convertedValue = convertCurrency(item.value, item.currency, primaryCurrency, exchangeRates);
                 const isDebt = item.type === 'Debt';
                 const displayValue = isDebt ? -convertedValue : convertedValue;
+                console.log(item)
+                return {
+                  label: item.label || item.type,
+                  value: formatCurrency(displayValue, primaryCurrency),
+                }
+              }),
+              {
+                label: "Total",
+                value: formatCurrency(group.total, primaryCurrency),
+                isHighlight: true,
+              },
+              ]
+            }
+          />
 
-                return (
-                  <View key={item.id} className="flex-row justify-between items-center">
-                    <BodyText color="secondary">
-                      {item.label || item.type}
-                    </BodyText>
-                    <CurrencyText className={`font-semibold ${isDebt ? 'text-rust' : (convertedValue >= 0 ? 'text-bright-cyan' : 'text-rust')
-                      }`}>
-                      {formatCurrency(displayValue, primaryCurrency)}
-                    </CurrencyText>
-                  </View>
-                );
-              })}
-
-              <Separator />
-              <View className="flex-row justify-between items-center">
-                <SectionTitle>Total</SectionTitle>
-                <CurrencyLarge className={`font-bold ${group.total >= 0 ? 'text-bright-cyan' : 'text-rust'
-                  }`}>
-                  {formatCurrency(group.total, primaryCurrency)}
-                </CurrencyLarge>
-              </View>
-            </View>
-          </Card>
         ))}
 
         {groupsWithItems.length === 0 && (
@@ -360,88 +353,32 @@ export function OverviewScreen() {
 
     const investmentPercentage = grandTotal > 0 ? (investmentTotal / grandTotal) * 100 : 0;
     const personalPercentage = grandTotal > 0 ? (personalTotal / grandTotal) * 100 : 0;
-
+    const rows = [];
+    if (investmentTotal > 0) {
+      rows.push({
+        label: `Investments (${investmentPercentage.toFixed(1)}%)`,
+        subLabel: "Shares, cash in brokerages, crypto, pension",
+        value: formatCurrency(investmentTotal, primaryCurrency),
+        isHighlight: true,
+      });
+    }
+    if (personalTotal > 0) {
+      rows.push({
+        label: `Personal (${personalPercentage.toFixed(1)}%)`,
+        subLabel: "Cash & savings outside brokerages, pension",
+        value: formatCurrency(personalTotal, primaryCurrency),
+      });
+    }
+    rows.push({
+      label: "Total",
+      value: formatCurrency(grandTotal, primaryCurrency),
+      isHighlight: true,
+    });
     return (
-      <Card>
-        <Text variant="h6">
-          Portfolio Concentration
-        </Text>
-
-        <View className="gap-4">
-          {/* Investments Section */}
-          <View>
-            <View className="flex-row justify-between items-center">
-              <Text variant="h6">Investments</Text>
-              <Text variant="body">
-                {formatCurrency(investmentTotal, primaryCurrency)} ({investmentPercentage.toFixed(1)}%)
-              </Text>
-            </View>
-
-            <View className="gap-2 ml-4">
-              <View className="flex-row justify-between items-center">
-                <Text color="secondary">• Public</Text>
-                <Text variant="body">
-                  {formatCurrency(concentrationSummary.investments.public, primaryCurrency)}
-                </Text>
-              </View>
-              <Text variant="caption" color="secondary" className="ml-4">
-                Shares, cash & savings in brokerages, crypto, pension
-              </Text>
-
-              <View className="flex-row justify-between items-center">
-                <Text color="secondary">• Private</Text>
-                <Text variant="body">
-                  {formatCurrency(concentrationSummary.investments.private, primaryCurrency)}
-                </Text>
-              </View>
-              <Text variant="caption" color="secondary" className="ml-4">
-                Shares in other account types
-              </Text>
-            </View>
-          </View>
-
-          {/* Personal Section */}
-          <View>
-            <View className="flex-row justify-between items-center">
-              <Text variant="h6">Personal</Text>
-              <Text variant="body">
-                {formatCurrency(personalTotal, primaryCurrency)} ({personalPercentage.toFixed(1)}%)
-              </Text>
-            </View>
-
-            <View className="gap-2 ml-4">
-              <View className="flex-row justify-between items-center">
-                <Text color="secondary">• Short Term</Text>
-                <Text variant="body">
-                  {formatCurrency(concentrationSummary.personal.shortTerm, primaryCurrency)}
-                </Text>
-              </View>
-              <Text variant="caption" color="secondary" className="ml-4">
-                Cash & savings outside brokerages, pension
-              </Text>
-
-              <View className="flex-row justify-between items-center">
-                <Text color="secondary">• Long Term</Text>
-                <Text variant="body">
-                  {formatCurrency(concentrationSummary.personal.longTerm, primaryCurrency)}
-                </Text>
-              </View>
-              <Text variant="caption" color="secondary" className="ml-4">
-                Physical assets, other personal items, pension
-              </Text>
-            </View>
-          </View>
-
-          {/* Total */}
-          <Separator />
-          <View className="flex-row justify-between items-center">
-            <Text variant="h5">Total Assets</Text>
-            <Text variant="h5">
-              {formatCurrency(grandTotal, primaryCurrency)}
-            </Text>
-          </View>
-        </View>
-      </Card>
+      <BreakdownCard
+        title="Portfolio Concentration"
+        rows={rows}
+      />
     );
   }
 

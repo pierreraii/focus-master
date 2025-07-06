@@ -28,7 +28,7 @@ export function Button({
   const baseClasses = 'rounded-lg flex-row items-center justify-center';
 
   const variantClasses = {
-    primary: 'bg-true-turquoise active:bg-true-turquoise/90',
+    primary: 'bg-true-turquoise border border-true-turquoise active:bg-true-turquoise/90',
     secondary: 'bg-paper-white border border-off-black/20 active:bg-off-black/5',
     danger: 'bg-red-600 active:bg-red-700',
   };

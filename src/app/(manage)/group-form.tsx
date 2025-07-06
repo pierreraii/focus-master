@@ -159,7 +159,7 @@ export default function GroupForm() {
 
   return (
     <PageWrapper>
-      <Card>
+      <Card className="gap-4">
         <View className="flex-row items-center mb-6">
           <View className="p-2 mr-3 bg-blue-100 rounded-lg">
             <MaterialCommunityIcons
@@ -173,20 +173,20 @@ export default function GroupForm() {
           </Heading3>
         </View>
 
-        <View className="mb-5">
-          <BodyText className="mb-2 font-medium" color="secondary">Account Name</BodyText>
+        <View className="gap-2">
+          <BodyText className="font-medium" color="secondary">Account Name</BodyText>
           <TextInput
             value={name}
             onChangeText={setName}
             placeholder="e.g., Chase Checking"
-            className="p-3 text-base rounded-lg border border-gray-300"
+            className="justify-center px-3 py-4 rounded-lg border border-gray-300"
             placeholderTextColor={COLORS.offBlack}
             editable={!isSubmitting}
           />
         </View>
 
-        <View className="mb-6">
-          <BodyText className="mb-2 font-medium" color="secondary">Account Type</BodyText>
+        <View className="gap-2">
+          <BodyText className="font-medium" color="secondary">Account Type</BodyText>
           <TouchableOpacity 
             onPress={showTypePicker}
             disabled={isSubmitting}
@@ -213,7 +213,7 @@ export default function GroupForm() {
           </View>
         )}
 
-        <View className="flex-row gap-3 justify-end mt-2">
+        <View className="flex-row gap-3 justify-end">
           <View className="flex-1">
             <Button
               title="Cancel"
