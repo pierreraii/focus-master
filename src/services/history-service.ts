@@ -115,7 +115,6 @@ class HistoryService {
       }
       
       await AsyncStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(sampleData));
-      console.log('Sample net worth history data generated successfully');
     } catch (error) {
       console.error('Error generating sample data:', error);
     }

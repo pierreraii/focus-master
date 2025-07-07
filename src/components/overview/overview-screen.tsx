@@ -5,7 +5,7 @@ import { PieChart, LineChart } from 'react-native-chart-kit';
 import { Dimensions } from 'react-native';
 import { Card } from '../ui/Card';
 import { dataService } from '../../services/data-service';
-import { calculatePortfolioSummary, prepareChartData, prepareChartDataWithPercentages, calculateConcentrationSummary, ConcentrationSummary } from '../../utils/calculations';
+import { calculatePortfolioSummary, prepareChartData, prepareChartDataWithPercentages, prepareAccountChartData, prepareTypeChartDataWithPercentages, calculateConcentrationSummary, ConcentrationSummary } from '../../utils/calculations';
 import { formatCurrency, convertCurrency } from '../../utils/currency';
 import { Group, Item, ExchangeRates } from '../../types';
 import { PageWrapper } from '../layout/page-wrapper';
@@ -68,8 +68,8 @@ export function OverviewScreen() {
   }, [isFocused]);
 
   const summary = calculatePortfolioSummary(items, groups, primaryCurrency, exchangeRates);
-  const assetTypeChartData = prepareChartDataWithPercentages(summary.assetsByType);
-  const assetGroupChartData = prepareChartData(summary.assetsByGroup);
+  const assetTypeChartData = prepareTypeChartDataWithPercentages(summary.assetsByType, false);
+  const assetGroupChartData = prepareTypeChartDataWithPercentages(summary.assetsByGroup, true);
   const concentrationSummary = calculateConcentrationSummary(items, groups, primaryCurrency, exchangeRates);
 
   const chartConfig = {
@@ -363,7 +363,7 @@ export function OverviewScreen() {
     if (personalTotal > 0) {
       rows.push({
         label: `Personal (${personalPercentage.toFixed(1)}%)`,
-        subLabel: "Cash & savings outside brokerages, pension",
+        subLabel: "Cash & savings outside brokerages, items",
         value: formatCurrency(personalTotal, primaryCurrency),
       });
     }
@@ -372,6 +372,7 @@ export function OverviewScreen() {
       value: formatCurrency(grandTotal, primaryCurrency),
       isHighlight: true,
     });
+
     return (
       <BreakdownCard
         title="Portfolio Concentration"
@@ -434,7 +435,13 @@ export function OverviewScreen() {
                     data={assetTypeChartData}
                     width={screenWidth - 64}
                     height={220}
-                    chartConfig={chartConfig}
+                    chartConfig={{
+                      color: (opacity = 1, index = 0) => {
+                        const color = assetTypeChartData[index]?.color;
+                        return color || COLORS.trueTurquoise;
+                      },
+                      labelColor: () => COLORS.offBlack,
+                    }}
                     accessor="value"
                     backgroundColor="transparent"
                     paddingLeft="15"
@@ -455,7 +462,13 @@ export function OverviewScreen() {
                     data={assetGroupChartData}
                     width={screenWidth - 64}
                     height={220}
-                    chartConfig={chartConfig}
+                    chartConfig={{
+                      color: (opacity = 1, index = 0) => {
+                        const color = assetGroupChartData[index]?.color;
+                        return color || COLORS.trueTurquoise;
+                      },
+                      labelColor: () => COLORS.offBlack,
+                    }}
                     accessor="value"
                     backgroundColor="transparent"
                     paddingLeft="15"
