@@ -232,6 +232,7 @@ export function OverviewScreen() {
       formatYLabel: (value: string) => {
         const currency = filledMonthlyData[0]?.currency || primaryCurrency;
         const currencySymbol = currency === 'USD' ? '$' : currency === 'GBP' ? '£' : currency === 'EUR' ? '€' : currency;
+        console.log(`${currencySymbol}${Math.round(parseFloat(value) / 1000)}k`);
         return `${currencySymbol}${Math.round(parseFloat(value) / 1000)}k`;
       },
     };
@@ -242,7 +243,7 @@ export function OverviewScreen() {
 
     return (
       <Card>
-        <Text variant="h6">
+        <Text variant="h3">
           Net Worth History
         </Text>
         <View className="items-center">
@@ -253,7 +254,7 @@ export function OverviewScreen() {
             chartConfig={lineChartConfig}
             bezier
             style={{
-              marginVertical: 8,
+              margin: 10,
             }}
           />
         </View>
@@ -430,23 +431,42 @@ export function OverviewScreen() {
                 <Text variant="h3">
                   Assets by Type
                 </Text>
-                <View className="items-center">
-                  <PieChart
-                    data={assetTypeChartData}
-                    width={screenWidth - 64}
-                    height={220}
-                    chartConfig={{
-                      color: (opacity = 1, index = 0) => {
-                        const color = assetTypeChartData[index]?.color;
-                        return color || COLORS.trueTurquoise;
-                      },
-                      labelColor: () => COLORS.offBlack,
-                    }}
-                    accessor="value"
-                    backgroundColor="transparent"
-                    paddingLeft="15"
-                    absolute
-                  />
+                <View className="items-center w-full">
+                  <View className="items-center">
+                    <View>
+                      <PieChart
+                        data={assetTypeChartData}
+                        width={screenWidth}
+                        height={220}
+                        chartConfig={{
+                          color: (opacity = 1, index = 0) => {
+                            return assetTypeChartData[index]?.color || COLORS.trueTurquoise;
+                          },
+                          labelColor: () => COLORS.offBlack,
+                        }}
+                        accessor="value"
+                        backgroundColor="transparent"
+                        paddingLeft="100"
+                        hasLegend={false}
+                        style={{
+                          marginVertical: 8,
+                        }}
+                      />
+                    </View>
+                    <View className="px-4 mt-2 w-full">
+                      <View className="flex-row flex-wrap justify-start">
+                        {assetTypeChartData.map((item, index) => (
+                          <View key={index} className="flex-row items-center mr-4 mb-2">
+                            <View 
+                              className="mr-2 w-3 h-3 rounded-full" 
+                              style={{ backgroundColor: item.color }}
+                            />
+                            <Text className="text-xs">{item.label}</Text>
+                          </View>
+                        ))}
+                      </View>
+                    </View>
+                  </View>
                 </View>
               </Card>
             )}
@@ -457,23 +477,43 @@ export function OverviewScreen() {
                 <Text variant="h3">
                   Assets by Account
                 </Text>
-                <View className="items-center">
-                  <PieChart
-                    data={assetGroupChartData}
-                    width={screenWidth - 64}
-                    height={220}
-                    chartConfig={{
-                      color: (opacity = 1, index = 0) => {
-                        const color = assetGroupChartData[index]?.color;
-                        return color || COLORS.trueTurquoise;
-                      },
-                      labelColor: () => COLORS.offBlack,
-                    }}
-                    accessor="value"
-                    backgroundColor="transparent"
-                    paddingLeft="15"
-                    absolute
-                  />
+                <View className="items-center w-full">
+                  <View className="items-center">
+                    <View style={{ alignItems: 'center' }}>
+                      <PieChart
+                        data={assetGroupChartData}
+                        width={screenWidth}
+                        height={220}
+                        chartConfig={{
+                          color: (opacity = 1, index = 0) => {
+                            return assetGroupChartData[index]?.color || COLORS.trueTurquoise;
+                          },
+                          labelColor: () => COLORS.offBlack,
+                        }}
+                        accessor="value"
+                        backgroundColor="transparent"
+                        paddingLeft="100"
+                        hasLegend={false}
+                        absolute
+                        style={{
+                          marginVertical: 8,
+                        }}
+                      />
+                    </View>
+                    <View className="px-4 mt-2 w-full">
+                      <View className="flex-row flex-wrap justify-start">
+                        {assetGroupChartData.map((item, index) => (
+                          <View key={index} className="flex-row items-center mr-4 mb-2">
+                            <View 
+                              className="mr-2 w-3 h-3 rounded-full" 
+                              style={{ backgroundColor: item.color }}
+                            />
+                            <Text className="text-xs">{item.label}</Text>
+                          </View>
+                        ))}
+                      </View>
+                    </View>
+                  </View>
                 </View>
               </Card>
             )}

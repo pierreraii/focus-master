@@ -170,6 +170,10 @@ export function prepareTypeChartDataWithPercentages(data: { [key: string]: numbe
       legendFontColor: COLORS.offBlack,
       legendFontSize: 12,
       legendFontWeight: '600', // semibold
+      // Add a custom label that only shows name and percentage
+      label: `${name} (${percentage.toFixed(1)}%)`,
+      // Ensure the value is still passed for calculations but not shown in the label
+      absoluteValue: absValue
     };
   });
 }
