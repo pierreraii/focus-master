@@ -229,12 +229,6 @@ export function OverviewScreen() {
         strokeWidth: '2',
         stroke: COLORS.trueTurquoise,
       },
-      formatYLabel: (value: string) => {
-        const currency = filledMonthlyData[0]?.currency || primaryCurrency;
-        const currencySymbol = currency === 'USD' ? '$' : currency === 'GBP' ? '£' : currency === 'EUR' ? '€' : currency;
-        console.log(`${currencySymbol}${Math.round(parseFloat(value) / 1000)}k`);
-        return `${currencySymbol}${Math.round(parseFloat(value) / 1000)}k`;
-      },
     };
 
     // Get the year range for display
@@ -255,6 +249,25 @@ export function OverviewScreen() {
             bezier
             style={{
               margin: 10,
+            }}
+            formatYLabel={(value: string) => {
+              const currency = filledMonthlyData[0]?.currency || primaryCurrency;
+              const currencySymbol = currency === 'USD' ? '$' : currency === 'GBP' ? '£' : currency === 'EUR' ? '€' : currency;
+              
+              const numValue = parseFloat(value);
+              
+              if (numValue >= 1000000) {
+                // Format as millions
+                const millions = numValue / 1000000;
+                return `${currencySymbol}${millions % 1 === 0 ? millions.toFixed(0) : millions.toFixed(1)}M`;
+              } else if (numValue >= 1000) {
+                // Format as thousands
+                const thousands = numValue / 1000;
+                return `${currencySymbol}${thousands % 1 === 0 ? thousands.toFixed(0) : thousands.toFixed(1)}k`;
+              } else {
+                // Format as regular number
+                return `${currencySymbol}${Math.round(numValue)}`;
+              }
             }}
           />
         </View>
@@ -374,11 +387,155 @@ export function OverviewScreen() {
       isHighlight: true,
     });
 
+    // Create investment breakdown rows
+    const investmentRows = [];
+    if (investmentTotal > 0) {
+      if (concentrationSummary.investments.public > 0) {
+        const publicPercentage = investmentTotal > 0 ? (concentrationSummary.investments.public / investmentTotal) * 100 : 0;
+        investmentRows.push({
+          label: `Public (${publicPercentage.toFixed(1)}%)`,
+          subLabel: "Shares, crypto, pension, cash in brokerages",
+          value: formatCurrency(concentrationSummary.investments.public, primaryCurrency),
+        });
+      }
+      if (concentrationSummary.investments.private > 0) {
+        const privatePercentage = investmentTotal > 0 ? (concentrationSummary.investments.private / investmentTotal) * 100 : 0;
+        investmentRows.push({
+          label: `Private (${privatePercentage.toFixed(1)}%)`,
+          subLabel: "Shares outside brokerages",
+          value: formatCurrency(concentrationSummary.investments.private, primaryCurrency),
+        });
+      }
+      investmentRows.push({
+        label: "Total Investments",
+        value: formatCurrency(investmentTotal, primaryCurrency),
+        isHighlight: true,
+      });
+    }
+
+    // Create personal breakdown rows
+    const personalRows = [];
+    if (personalTotal > 0) {
+      if (concentrationSummary.personal.shortTerm > 0) {
+        const shortTermPercentage = personalTotal > 0 ? (concentrationSummary.personal.shortTerm / personalTotal) * 100 : 0;
+        personalRows.push({
+          label: `Short-term (${shortTermPercentage.toFixed(1)}%)`,
+          subLabel: "Cash & savings outside brokerages",
+          value: formatCurrency(concentrationSummary.personal.shortTerm, primaryCurrency),
+        });
+      }
+      if (concentrationSummary.personal.longTerm > 0) {
+        const longTermPercentage = personalTotal > 0 ? (concentrationSummary.personal.longTerm / personalTotal) * 100 : 0;
+        personalRows.push({
+          label: `Long-term (${longTermPercentage.toFixed(1)}%)`,
+          subLabel: "Physical assets and other items",
+          value: formatCurrency(concentrationSummary.personal.longTerm, primaryCurrency),
+        });
+      }
+      personalRows.push({
+        label: "Total Personal",
+        value: formatCurrency(personalTotal, primaryCurrency),
+        isHighlight: true,
+      });
+    }
+
     return (
-      <BreakdownCard
-        title="Portfolio Concentration"
-        rows={rows}
-      />
+      <View className="gap-4">
+        <BreakdownCard
+          title="Portfolio Concentration"
+          rows={rows}
+        />
+        
+        {investmentRows.length > 0 && (
+          <>
+            <Separator />
+            <BreakdownCard
+              title="Investment Breakdown"
+              rows={investmentRows}
+            />
+          </>
+        )}
+        
+        {personalRows.length > 0 && (
+          <BreakdownCard
+            title="Personal Assets Breakdown"
+            rows={personalRows}
+          />
+        )}
+
+        {/* Cash Items Card */}
+        {(() => {
+          const cashItems = items.filter(item => 
+            item.type === 'Cash' || item.type === 'Savings'
+          );
+          
+          if (cashItems.length === 0) return null;
+          
+          const cashRows = cashItems.map(item => {
+            const convertedValue = convertCurrency(item.value, item.currency, primaryCurrency, exchangeRates);
+            const group = groups.find(g => g.id === item.group);
+            return {
+              label: item.label || item.type,
+              subLabel: group?.name || 'Unknown Account',
+              value: formatCurrency(convertedValue, primaryCurrency),
+            };
+          });
+          
+          const totalCash = cashItems.reduce((total, item) => {
+            return total + convertCurrency(item.value, item.currency, primaryCurrency, exchangeRates);
+          }, 0);
+          
+          cashRows.push({
+            label: "Total Cash & Savings",
+            value: formatCurrency(totalCash, primaryCurrency),
+            isHighlight: true,
+          });
+          
+          return (
+            <BreakdownCard
+              title="Cash & Savings"
+              rows={cashRows}
+            />
+          );
+        })()}
+
+        {/* Investment Items Card */}
+        {(() => {
+          const investmentItems = items.filter(item => 
+            item.type === 'Shares' || item.type === 'Crypto' || 
+            groups.find(g => g.id === item.group)?.type === 'pension'
+          );
+          
+          if (investmentItems.length === 0) return null;
+          
+          const investmentRows = investmentItems.map(item => {
+            const convertedValue = convertCurrency(item.value, item.currency, primaryCurrency, exchangeRates);
+            const group = groups.find(g => g.id === item.group);
+            return {
+              label: item.label || item.type,
+              subLabel: group?.name || 'Unknown Account',
+              value: formatCurrency(convertedValue, primaryCurrency),
+            };
+          });
+          
+          const totalInvestments = investmentItems.reduce((total, item) => {
+            return total + convertCurrency(item.value, item.currency, primaryCurrency, exchangeRates);
+          }, 0);
+          
+          investmentRows.push({
+            label: "Total Investments",
+            value: formatCurrency(totalInvestments, primaryCurrency),
+            isHighlight: true,
+          });
+          
+          return (
+            <BreakdownCard
+              title="Investment Holdings"
+              rows={investmentRows}
+            />
+          );
+        })()}
+      </View>
     );
   }
 
