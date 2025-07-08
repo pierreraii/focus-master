@@ -20,25 +20,25 @@ export function Text({
   const getTextColor = () => {
     switch (color) {
       case 'primary':
-        return COLORS.offBlack;
+        return COLORS.usage.text.primary;
       case 'secondary':
-        return COLORS.mediumTeal;
+        return COLORS.usage.text.secondary;
       case 'onDark':
-        return COLORS.paperWhite;
+        return COLORS.usage.text.onDark;
       case 'success':
-        return COLORS.lightTeal;
+        return COLORS.success;
       case 'warning':
-        return COLORS.peach;
+        return COLORS.warning;
       case 'error':
-        return COLORS.burgundy;
+        return COLORS.error;
       case 'info':
-        return COLORS.trueTurquoise;
+        return COLORS.info;
       case 'light':
-        return COLORS.lightBeige;
+        return COLORS.usage.border.light;
       case 'white':
-        return '#fff';
+        return COLORS.usage.text.onDark;
       default:
-        return COLORS.offBlack;
+        return COLORS.usage.text.primary;
     }
   };
 

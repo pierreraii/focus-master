@@ -1,6 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { clsx } from 'clsx';
+import { COLORS } from '@/theme/colors';
 
 interface CardProps {
   children: React.ReactNode;
@@ -10,10 +11,19 @@ interface CardProps {
 export function Card({ children, className }: CardProps) {
   return (
     <View
-      className={clsx(
-        'bg-white rounded-xl shadow-[0_2px_4px_0_rgba(0,0,0,.05)] border border-gray-100 p-4',
-        className
-      )}
+      style={{
+        backgroundColor: COLORS.usage.background.card,
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: COLORS.usage.border.light,
+        padding: 16,
+        shadowColor: COLORS.usage.text.primary,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.05,
+        shadowRadius: 4,
+        elevation: 2,
+      }}
+      className={className}
     >
       {children}
     </View>

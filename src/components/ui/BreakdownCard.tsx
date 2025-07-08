@@ -35,12 +35,15 @@ export interface BreakdownCardProps {
    * Defaults to identity.
    */
   formatValue?: (value: BreakdownRow["value"]) => React.ReactNode;
+  /** Whether to highlight the last row (defaults to true for backwards compatibility). */
+  highlightLastRow?: boolean;
 }
 
 export const BreakdownCard: React.FC<BreakdownCardProps> = ({
   title,
   rows,
   formatValue = (v) => v,
+  highlightLastRow = true,
 }) => {
   return (
     <Card className="gap-3">
@@ -49,23 +52,24 @@ export const BreakdownCard: React.FC<BreakdownCardProps> = ({
       <View className="gap-3 mt-1">
         {rows.map((row, index) => {
           const isLastItem = index === rows.length - 1;
+          const shouldHighlight = isLastItem && highlightLastRow;
           const isNegative = formatValue(row.value)?.toString().includes('-');
           return (
             <React.Fragment key={index}>
-              {(isLastItem) && <Separator />}
+              {shouldHighlight && <Separator />}
               <View>
                 <View className="flex-row justify-between items-center">
                   <View className="flex-col flex-wrap">
-                    <Text variant={isLastItem ? "h4" : "h6"} color={isLastItem ? "primary" : "secondary"}>
+                    <Text variant={shouldHighlight ? "h4" : "h6"} color={shouldHighlight ? "primary" : "secondary"}>
                       {row.label}
                     </Text>
                   </View>
-                  <Text variant={isLastItem ? "h4" : "h6"} color={isNegative ? "error" : isLastItem ? "primary" : "secondary"}>
+                  <Text variant={shouldHighlight ? "h4" : "h6"} color={isNegative ? "error" : shouldHighlight ? "primary" : "secondary"}>
                     {formatValue(row.value)}
                   </Text>
                 </View>
                 {row.subLabel && (
-                  <Text variant={isLastItem ? "bodyLarge" : "bodySmall"} color={isNegative ? "error" : isLastItem ? "primary" : "secondary"}>
+                  <Text variant={shouldHighlight ? "bodyLarge" : "bodySmall"} color={isNegative ? "error" : shouldHighlight ? "primary" : "secondary"}>
                     {row.subLabel}
                   </Text>
                 )}

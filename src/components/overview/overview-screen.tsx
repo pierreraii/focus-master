@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, ScrollView, RefreshControl, TouchableOpacity } from 'react-native';
 import { Text, PageTitle, SectionTitle, CurrencyLarge, BodyText, CaptionText } from '@/components/ui';
+import { Chip } from '../ui/Chip';
 import { PieChart, LineChart } from 'react-native-chart-kit';
 import { Dimensions } from 'react-native';
 import { Card } from '../ui/Card';
@@ -281,21 +282,12 @@ export function OverviewScreen() {
   function renderChip(mode: ViewMode, label: string) {
     const isActive = viewMode === mode;
     return (
-      <TouchableOpacity
+      <Chip
+        label={label}
+        isActive={isActive}
         onPress={() => setViewMode(mode)}
-        className={`px-4 py-2 rounded-full ${isActive
-          ? 'bg-true-turquoise'
-          : 'bg-light-beige'
-          }`}
-        accessibilityRole="button"
         accessibilityLabel={`Switch to ${label} view`}
-        accessibilityState={{ selected: isActive }}
-      >
-        <Text variant="body" color={isActive ? 'white' : 'primary'}>
-          {label}
-        </Text>
-
-      </TouchableOpacity>
+      />
     );
   }
 
@@ -679,28 +671,24 @@ export function OverviewScreen() {
             {renderNetWorthHistoryChart()}
 
             {/* Quick Stats */}
-            <Card>
-              <Text variant="h3">
-                Quick Stats
-              </Text>
-
-              <View className="gap-3">
-                <View className="flex-row justify-between items-center">
-                  <Text color="secondary">Total Accounts</Text>
-                  <Text className="font-semibold">{groups.length}</Text>
-                </View>
-
-                <View className="flex-row justify-between items-center">
-                  <Text color="secondary">Total Items</Text>
-                  <Text className="font-semibold">{items.length}</Text>
-                </View>
-
-                <View className="flex-row justify-between items-center">
-                  <Text color="secondary">Primary Currency</Text>
-                  <Text className="font-semibold">{primaryCurrency}</Text>
-                </View>
-              </View>
-            </Card>
+            <BreakdownCard
+              title="Quick Stats"
+              highlightLastRow={false}
+              rows={[
+                {
+                  label: "Total Accounts",
+                  value: groups.length.toString(),
+                },
+                {
+                  label: "Total Items",
+                  value: items.length.toString(),
+                },
+                {
+                  label: "Primary Currency",
+                  value: primaryCurrency,
+                },
+              ]}
+            />
 
             {/* Empty State */}
             {groups.length === 0 && items.length === 0 && (

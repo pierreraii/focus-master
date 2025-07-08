@@ -28,10 +28,33 @@ export function Button({
 }: ButtonProps) {
   const baseClasses = 'rounded-lg flex-row items-center justify-center';
 
-  const variantClasses = {
-    primary: 'bg-true-turquoise border border-true-turquoise active:bg-true-turquoise/90',
-    secondary: 'bg-paper-white border border-off-black/20 active:bg-off-black/5',
-    danger: 'bg-red-600 active:bg-red-700',
+  const getVariantStyles = (variant: 'primary' | 'secondary' | 'danger') => {
+    switch (variant) {
+      case 'primary':
+        return {
+          backgroundColor: COLORS.usage.action.primary,
+          borderColor: COLORS.usage.action.primary,
+          borderWidth: 1,
+        };
+      case 'secondary':
+        return {
+          backgroundColor: COLORS.usage.background.primary,
+          borderColor: COLORS.usage.border.light,
+          borderWidth: 1,
+        };
+      case 'danger':
+        return {
+          backgroundColor: COLORS.error,
+          borderColor: COLORS.error,
+          borderWidth: 1,
+        };
+      default:
+        return {
+          backgroundColor: COLORS.usage.action.primary,
+          borderColor: COLORS.usage.action.primary,
+          borderWidth: 1,
+        };
+    }
   };
 
   const sizeClasses = {
@@ -63,11 +86,13 @@ export function Button({
     <Pressable
       onPress={onPress}
       disabled={disabled}
+      style={[
+        getVariantStyles(variant),
+        disabled && { opacity: 0.5 },
+      ]}
       className={clsx(
         baseClasses,
-        variantClasses[variant],
         sizeClasses[size],
-        disabled && 'opacity-50',
         className
       )}
     >
