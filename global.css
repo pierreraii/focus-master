@@ -4,64 +4,64 @@
 
 /* WealthSpot Font Loading */
 @font-face {
-  font-family: 'BerkeleyMono-Regular';
-  src: url('./assets/font/BerkeleyMono-Regular.otf') format('opentype');
+  font-family: "BerkeleyMono-Regular";
+  src: url("./assets/font/BerkeleyMono-Regular.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'BerkeleyMono-Bold';
-  src: url('./assets/font/BerkeleyMono-Bold.otf') format('opentype');
+  font-family: "BerkeleyMono-Bold";
+  src: url("./assets/font/BerkeleyMono-Bold.otf") format("opentype");
   font-weight: 700;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'FKGrotesk-Regular';
-  src: url('./assets/font/FKGrotesk-Regular.otf') format('opentype');
+  font-family: "FKGrotesk-Regular";
+  src: url("./assets/font/FKGrotesk-Regular.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'FKGrotesk-Medium';
-  src: url('./assets/font/FKGrotesk-Medium.otf') format('opentype');
+  font-family: "FKGrotesk-Medium";
+  src: url("./assets/font/FKGrotesk-Medium.otf") format("opentype");
   font-weight: 500;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'FKGroteskNeue-Light';
-  src: url('./assets/font/FKGroteskNeue-Light.ttf') format('truetype');
+  font-family: "FKGroteskNeue-Light";
+  src: url("./assets/font/FKGroteskNeue-Light.ttf") format("truetype");
   font-weight: 300;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'FKGroteskNeue-Regular';
-  src: url('./assets/font/FKGroteskNeue-Regular.otf') format('opentype');
+  font-family: "FKGroteskNeue-Regular";
+  src: url("./assets/font/FKGroteskNeue-Regular.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'FKGroteskNeue-Medium';
-  src: url('./assets/font/FKGroteskNeue-Medium.otf') format('opentype');
+  font-family: "FKGroteskNeue-Medium";
+  src: url("./assets/font/FKGroteskNeue-Medium.otf") format("opentype");
   font-weight: 500;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'InstrumentSerif-Regular';
-  src: url('./assets/font/InstrumentSerif-Regular.ttf') format('truetype');
+  font-family: "InstrumentSerif-Regular";
+  src: url("./assets/font/InstrumentSerif-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'PPEditorialNew-Ultralight';
-  src: url('./assets/font/PPEditorialNew-Ultralight.otf') format('opentype');
+  font-family: "PPEditorialNew-Ultralight";
+  src: url("./assets/font/PPEditorialNew-Ultralight.otf") format("opentype");
   font-weight: 200;
   font-style: normal;
 }
@@ -70,41 +70,41 @@
 :root {
   /* Core Colors */
   --color-off-black: #091717;
-  --color-paper-white: #FBFAF4;
-  --color-true-turquoise: #20808D;
+  --color-paper-white: #fbfaf4;
+  --color-true-turquoise: #20808d;
   --color-true-turquoise-alt: #218090;
-  
+
   /* Extended Accents */
-  --color-dark-teal: #13343B;
-  --color-medium-teal: #2E565D;
-  --color-bright-cyan: #20B8CD;
-  --color-light-teal: #BADFDE;
-  --color-cream-white: #FCFAF6;
-  --color-light-beige: #E5E3D4;
-  --color-peach: #FFD2A6;
-  --color-rust: #A94B30;
+  --color-dark-teal: #13343b;
+  --color-medium-teal: #2e565d;
+  --color-bright-cyan: #20b8cd;
+  --color-light-teal: #badfde;
+  --color-cream-white: #fcfaf6;
+  --color-light-beige: #e5e3d4;
+  --color-peach: #ffd2a6;
+  --color-rust: #a94b30;
   --color-burgundy: #954456;
-  
+
   /* Semantic Usage */
   --color-text-primary: var(--color-off-black);
   --color-text-on-dark: var(--color-paper-white);
   --color-text-secondary: var(--color-medium-teal);
-  
+
   --color-bg-primary: var(--color-paper-white);
   --color-bg-secondary: var(--color-cream-white);
   --color-bg-dark: var(--color-off-black);
   --color-bg-card: var(--color-paper-white);
   --color-bg-muted: var(--color-light-beige);
-  
+
   --color-action-primary: var(--color-true-turquoise);
   --color-action-primary-hover: var(--color-dark-teal);
   --color-action-on-dark: var(--color-true-turquoise);
   --color-action-on-dark-hover: var(--color-bright-cyan);
-  
+
   --color-border-light: var(--color-light-beige);
   --color-border-medium: var(--color-medium-teal);
   --color-border-focus: var(--color-true-turquoise);
-  
+
   --color-success: var(--color-bright-cyan);
   --color-success-light: var(--color-light-teal);
   --color-warning: var(--color-peach);
@@ -116,5 +116,8 @@
 
 /* Smooth transitions for color changes */
 * {
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }

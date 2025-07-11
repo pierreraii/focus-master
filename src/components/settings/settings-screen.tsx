@@ -1,24 +1,37 @@
-import React, { useState, useEffect } from 'react';
-import { View, ScrollView, Alert, TouchableOpacity, ActionSheetIOS, Platform } from 'react-native';
-import { Text, PageTitle, SectionTitle, BodyText, CaptionText } from '@/components/ui';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { Card } from '../ui/Card';
-import { Button } from '../ui/Button';
-import { dataService } from '../../services/data-service';
-import { CURRENCIES } from '../../utils/currency';
-import { PageWrapper } from '../layout/page-wrapper';
-import { COLORS } from '../../theme/colors';
+import React, { useState, useEffect } from "react";
+import {
+  View,
+  ScrollView,
+  Alert,
+  TouchableOpacity,
+  ActionSheetIOS,
+  Platform,
+} from "react-native";
+import {
+  Text,
+  PageTitle,
+  SectionTitle,
+  BodyText,
+  CaptionText,
+} from "@/components/ui";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { Card } from "../ui/Card";
+import { Button } from "../ui/Button";
+import { dataService } from "../../services/data-service";
+import { CURRENCIES } from "../../utils/currency";
+import { PageWrapper } from "../layout/page-wrapper";
+import { COLORS } from "../../theme/colors";
 
 export function SettingsScreen() {
-  const [primaryCurrency, setPrimaryCurrency] = useState<string>('USD');
+  const [primaryCurrency, setPrimaryCurrency] = useState<string>("USD");
 
   const loadSettings = async () => {
     try {
       const currency = await dataService.getPrimaryCurrency();
       setPrimaryCurrency(currency);
     } catch (error) {
-      console.error('Error loading settings:', error);
+      console.error("Error loading settings:", error);
     }
   };
 
@@ -30,30 +43,26 @@ export function SettingsScreen() {
     const options = CURRENCIES.map(curr => `${curr.label} (${curr.symbol})`);
     const cancelButtonIndex = options.length;
 
-    if (Platform.OS === 'ios') {
+    if (Platform.OS === "ios") {
       ActionSheetIOS.showActionSheetWithOptions(
         {
-          options: [...options, 'Cancel'],
+          options: [...options, "Cancel"],
           cancelButtonIndex,
         },
-        (buttonIndex) => {
+        buttonIndex => {
           if (buttonIndex !== cancelButtonIndex) {
             handleCurrencyChange(CURRENCIES[buttonIndex].value);
           }
         }
       );
     } else {
-      Alert.alert(
-        'Select Currency',
-        '',
-        [
-          ...CURRENCIES.map((curr) => ({
-            text: `${curr.label} (${curr.symbol})`,
-            onPress: () => handleCurrencyChange(curr.value),
-          })),
-          { text: 'Cancel', style: 'cancel' },
-        ]
-      );
+      Alert.alert("Select Currency", "", [
+        ...CURRENCIES.map(curr => ({
+          text: `${curr.label} (${curr.symbol})`,
+          onPress: () => handleCurrencyChange(curr.value),
+        })),
+        { text: "Cancel", style: "cancel" },
+      ]);
     }
   };
 
@@ -62,8 +71,8 @@ export function SettingsScreen() {
       await dataService.setPrimaryCurrency(currency);
       setPrimaryCurrency(currency);
     } catch (error) {
-      console.error('Error saving currency:', error);
-      Alert.alert('Error', 'Failed to save currency setting');
+      console.error("Error saving currency:", error);
+      Alert.alert("Error", "Failed to save currency setting");
     }
   };
 
@@ -85,46 +94,49 @@ export function SettingsScreen() {
       };
 
       // In a real app, you would save this to a file or cloud storage
-      console.log('Backup Data:', JSON.stringify(backupData, null, 2));
+      console.log("Backup Data:", JSON.stringify(backupData, null, 2));
 
       Alert.alert(
-        'Data Exported',
-        'Your data has been exported to the console. In a production app, this would be saved to a file or cloud storage.',
-        [{ text: 'OK' }]
+        "Data Exported",
+        "Your data has been exported to the console. In a production app, this would be saved to a file or cloud storage.",
+        [{ text: "OK" }]
       );
     } catch (error) {
-      console.error('Error backing up data:', error);
-      Alert.alert('Error', 'Failed to backup data');
+      console.error("Error backing up data:", error);
+      Alert.alert("Error", "Failed to backup data");
     }
   };
 
   const handleGenerateSampleHistory = async () => {
     try {
       await dataService.generateSampleHistory();
-      Alert.alert('Success', 'Sample net worth history data has been generated. You can now see the chart in the Overview tab.');
+      Alert.alert(
+        "Success",
+        "Sample net worth history data has been generated. You can now see the chart in the Overview tab."
+      );
     } catch (error) {
-      console.error('Error generating sample history:', error);
-      Alert.alert('Error', 'Failed to generate sample history data');
+      console.error("Error generating sample history:", error);
+      Alert.alert("Error", "Failed to generate sample history data");
     }
   };
 
   const handleClearData = () => {
     Alert.alert(
-      'Clear All Data',
-      'This will permanently delete all your accounts, items, and settings. This action cannot be undone.',
+      "Clear All Data",
+      "This will permanently delete all your accounts, items, and settings. This action cannot be undone.",
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: "Cancel", style: "cancel" },
         {
-          text: 'Clear All Data',
-          style: 'destructive',
+          text: "Clear All Data",
+          style: "destructive",
           onPress: async () => {
             try {
               await dataService.clearAllData();
-              setPrimaryCurrency('USD');
-              Alert.alert('Success', 'All data has been cleared');
+              setPrimaryCurrency("USD");
+              Alert.alert("Success", "All data has been cleared");
             } catch (error) {
-              console.error('Error clearing data:', error);
-              Alert.alert('Error', 'Failed to clear data');
+              console.error("Error clearing data:", error);
+              Alert.alert("Error", "Failed to clear data");
             }
           },
         },
@@ -140,32 +152,36 @@ export function SettingsScreen() {
 
         {/* Currency Settings */}
         <Card>
-          <SectionTitle className="mb-6">
-            Currency Settings
-          </SectionTitle>
+          <SectionTitle className="mb-6">Currency Settings</SectionTitle>
 
           <View className="gap-4">
-            <BodyText className="font-medium" color="secondary">Primary Currency</BodyText>
+            <BodyText className="font-medium" color="secondary">
+              Primary Currency
+            </BodyText>
             <TouchableOpacity
               className="flex-row justify-between items-center p-4 bg-white rounded-lg border border-gray-300"
               onPress={showCurrencyPicker}
             >
               <BodyText>
-                {CURRENCIES.find(c => c.value === primaryCurrency)?.label} ({CURRENCIES.find(c => c.value === primaryCurrency)?.symbol})
+                {CURRENCIES.find(c => c.value === primaryCurrency)?.label} (
+                {CURRENCIES.find(c => c.value === primaryCurrency)?.symbol})
               </BodyText>
-              <MaterialCommunityIcons name="chevron-down" size={20} color={COLORS.offBlack} />
+              <MaterialCommunityIcons
+                name="chevron-down"
+                size={20}
+                color={COLORS.offBlack}
+              />
             </TouchableOpacity>
             <CaptionText className="leading-5" color="secondary">
-              This currency will be used for portfolio calculations and as the default for new items.
+              This currency will be used for portfolio calculations and as the
+              default for new items.
             </CaptionText>
           </View>
         </Card>
 
         {/* Data Management */}
         <Card className="gap-2">
-          <SectionTitle className="mb-6">
-            Data Management
-          </SectionTitle>
+          <SectionTitle className="mb-6">Data Management</SectionTitle>
 
           <View className="gap-4">
             <View className="gap-2">
@@ -179,7 +195,7 @@ export function SettingsScreen() {
                 Export all your data for backup or transfer to another device.
               </CaptionText>
             </View>
-{/* 
+            {/* 
             <View className="gap-2">
               <Button
                 title="Generate Sample History"
@@ -200,7 +216,8 @@ export function SettingsScreen() {
                 className="w-full"
               />
               <CaptionText color="secondary">
-                Permanently delete all accounts, items, and settings. This cannot be undone.
+                Permanently delete all accounts, items, and settings. This
+                cannot be undone.
               </CaptionText>
             </View>
           </View>

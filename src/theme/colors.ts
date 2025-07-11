@@ -1,29 +1,29 @@
 /**
  * WealthSpot Color Palette
- * 
+ *
  * Core Colors: Off-black, Paper White, True Turquoise
  * Extended Accents: Used sparingly for charts, illustrations and states
  */
 
 // Core Colors - First-choice palette
 export const CORE_COLORS = {
-  offBlack: '#091717',
-  paperWhite: '#FBFAF4',
-  trueTurquoise: '#20808D', // Primary brand color (Brandfetch version)
-  trueTurquoiseAlt: '#218090', // Alternative (Brand Archive version)
+  offBlack: "#091717",
+  paperWhite: "#FBFAF4",
+  trueTurquoise: "#20808D", // Primary brand color (Brandfetch version)
+  trueTurquoiseAlt: "#218090", // Alternative (Brand Archive version)
 } as const;
 
 // Extended Accent Set - Used sparingly
 export const EXTENDED_ACCENTS = {
-  darkTeal: '#13343B',
-  mediumTeal: '#2E565D',
-  brightCyan: '#20B8CD',
-  lightTeal: '#BADFDE',
-  creamWhite: '#FCFAF6',
-  lightBeige: '#E5E3D4',
-  peach: '#FFD2A6',
-  rust: '#A94B30',
-  burgundy: '#954456',
+  darkTeal: "#13343B",
+  mediumTeal: "#2E565D",
+  brightCyan: "#20B8CD",
+  lightTeal: "#BADFDE",
+  creamWhite: "#FCFAF6",
+  lightBeige: "#E5E3D4",
+  peach: "#FFD2A6",
+  rust: "#A94B30",
+  burgundy: "#954456",
 } as const;
 
 // Semantic Color Mapping
@@ -31,18 +31,18 @@ export const SEMANTIC_COLORS = {
   // Success states
   success: EXTENDED_ACCENTS.brightCyan,
   successLight: EXTENDED_ACCENTS.lightTeal,
-  
+
   // Warning states
   warning: EXTENDED_ACCENTS.peach,
-  
+
   // Error states
   error: EXTENDED_ACCENTS.rust,
   errorDark: EXTENDED_ACCENTS.burgundy,
-  
+
   // Info states
   info: CORE_COLORS.trueTurquoise,
   infoDark: EXTENDED_ACCENTS.darkTeal,
-  
+
   // Neutral states
   neutral: EXTENDED_ACCENTS.lightBeige,
   neutralLight: EXTENDED_ACCENTS.creamWhite,
@@ -56,7 +56,7 @@ export const COLOR_USAGE = {
     onDark: CORE_COLORS.paperWhite,
     secondary: EXTENDED_ACCENTS.mediumTeal,
   },
-  
+
   // Background colors
   background: {
     primary: CORE_COLORS.paperWhite,
@@ -65,7 +65,7 @@ export const COLOR_USAGE = {
     card: CORE_COLORS.paperWhite,
     muted: EXTENDED_ACCENTS.lightBeige,
   },
-  
+
   // Action colors (buttons, links)
   action: {
     primary: CORE_COLORS.trueTurquoise,
@@ -73,14 +73,14 @@ export const COLOR_USAGE = {
     onDark: CORE_COLORS.trueTurquoise,
     onDarkHover: EXTENDED_ACCENTS.brightCyan,
   },
-  
+
   // Border colors
   border: {
     light: EXTENDED_ACCENTS.lightBeige,
     medium: EXTENDED_ACCENTS.mediumTeal,
     focus: CORE_COLORS.trueTurquoise,
   },
-  
+
   // Chart colors (for financial data visualization)
   chart: [
     CORE_COLORS.trueTurquoise,

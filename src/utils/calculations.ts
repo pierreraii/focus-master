@@ -1,6 +1,6 @@
-import { Group, Item, ExchangeRates } from '../types';
-import { convertCurrency } from './currency';
-import { COLORS } from '../theme/colors';
+import { Group, Item, ExchangeRates } from "../types";
+import { convertCurrency } from "./currency";
+import { COLORS } from "../theme/colors";
 
 export interface PortfolioSummary {
   totalAssets: number;
@@ -29,7 +29,7 @@ export function calculatePortfolioSummary(
       exchangeRates
     );
 
-    if (item.type === 'Debt') {
+    if (item.type === "Debt") {
       totalLiabilities += convertedValue;
     } else {
       totalAssets += convertedValue;
@@ -43,7 +43,7 @@ export function calculatePortfolioSummary(
 
     // Group by account
     const group = groups.find(g => g.id === item.group);
-    const groupName = group?.name || 'Unknown';
+    const groupName = group?.name || "Unknown";
     if (!assetsByGroup[groupName]) {
       assetsByGroup[groupName] = 0;
     }
@@ -95,41 +95,50 @@ export function prepareAccountChartData(data: { [key: string]: number }) {
     // Take top 7 accounts
     const topAccounts = entries.slice(0, 7);
     // Combine the rest into "Other"
-    const otherValue = entries.slice(7).reduce((sum, [_, value]) => sum + Math.abs(value), 0);
+    const otherValue = entries
+      .slice(7)
+      .reduce((sum, [_, value]) => sum + Math.abs(value), 0);
 
     chartData = [
       ...topAccounts.map(([name, value], index) => ({
         name,
         value: Math.abs(value),
         // Use a different color for each account
-        color: COLORS.usage.chart[index % COLORS.usage.chart.length]
+        color: COLORS.usage.chart[index % COLORS.usage.chart.length],
       })),
-      { 
-        name: 'Other', 
+      {
+        name: "Other",
         value: otherValue,
         // Use the next available color in the palette
-        color: COLORS.usage.chart[7 % COLORS.usage.chart.length]
-      }
+        color: COLORS.usage.chart[7 % COLORS.usage.chart.length],
+      },
     ];
   } else {
     chartData = entries.map(([name, value], index) => ({
       name,
       value: Math.abs(value),
       // Use a different color for each account
-      color: COLORS.usage.chart[index % COLORS.usage.chart.length]
+      color: COLORS.usage.chart[index % COLORS.usage.chart.length],
     }));
   }
 
-  return chartData.map((item) => ({
+  return chartData.map(item => ({
     ...item,
     legendFontColor: COLORS.offBlack,
     legendFontSize: 12,
   }));
 }
 
-export function prepareChartDataWithPercentages(data: { [key: string]: number }) {
-  const filteredEntries = Object.entries(data).filter(([_, value]) => value > 0);
-  const total = filteredEntries.reduce((sum, [_, value]) => sum + Math.abs(value), 0);
+export function prepareChartDataWithPercentages(data: {
+  [key: string]: number;
+}) {
+  const filteredEntries = Object.entries(data).filter(
+    ([_, value]) => value > 0
+  );
+  const total = filteredEntries.reduce(
+    (sum, [_, value]) => sum + Math.abs(value),
+    0
+  );
 
   return filteredEntries.map(([name, value]) => {
     const absValue = Math.abs(value);
@@ -141,14 +150,22 @@ export function prepareChartDataWithPercentages(data: { [key: string]: number })
       color: getAssetTypeColor(name),
       legendFontColor: COLORS.offBlack,
       legendFontSize: 12,
-      legendFontWeight: '600', // semibold
+      legendFontWeight: "600", // semibold
     };
   });
 }
 
-export function prepareTypeChartDataWithPercentages(data: { [key: string]: number }, isAccountChart = false) {
-  const filteredEntries = Object.entries(data).filter(([_, value]) => value > 0);
-  const total = filteredEntries.reduce((sum, [_, value]) => sum + Math.abs(value), 0);
+export function prepareTypeChartDataWithPercentages(
+  data: { [key: string]: number },
+  isAccountChart = false
+) {
+  const filteredEntries = Object.entries(data).filter(
+    ([_, value]) => value > 0
+  );
+  const total = filteredEntries.reduce(
+    (sum, [_, value]) => sum + Math.abs(value),
+    0
+  );
 
   // Sort entries by value (descending) for consistent color assignment
   const sortedEntries = [...filteredEntries].sort((a, b) => b[1] - a[1]);
@@ -159,8 +176,8 @@ export function prepareTypeChartDataWithPercentages(data: { [key: string]: numbe
 
     // For account charts, use the chart color palette directly
     // For type charts, use the asset type colors
-    const color = isAccountChart 
-      ? COLORS.usage.chart[index % COLORS.usage.chart.length] 
+    const color = isAccountChart
+      ? COLORS.usage.chart[index % COLORS.usage.chart.length]
       : getAssetTypeColor(name);
 
     return {
@@ -169,11 +186,11 @@ export function prepareTypeChartDataWithPercentages(data: { [key: string]: numbe
       color,
       legendFontColor: COLORS.offBlack,
       legendFontSize: 12,
-      legendFontWeight: '600', // semibold
+      legendFontWeight: "600", // semibold
       // Add a custom label that only shows name and percentage
       label: `${name} (${percentage.toFixed(1)}%)`,
       // Ensure the value is still passed for calculations but not shown in the label
-      absoluteValue: absValue
+      absoluteValue: absValue,
     };
   });
 }
@@ -215,30 +232,30 @@ export function calculateConcentrationSummary(
     );
 
     const group = groups.find(g => g.id === item.group);
-    const groupType = group?.type || 'other';
+    const groupType = group?.type || "other";
 
     // Categorize based on the new logic
-    if (item.type === 'Shares') {
-      if (groupType === 'broker') {
+    if (item.type === "Shares") {
+      if (groupType === "broker") {
         summary.investments.public += convertedValue;
       } else {
         summary.investments.private += convertedValue;
       }
-    } else if (item.type === 'Crypto') {
+    } else if (item.type === "Crypto") {
       summary.investments.public += convertedValue;
-    } else if ((item.type === 'Cash' || item.type === 'Savings') && groupType === 'broker') {
+    } else if (
+      (item.type === "Cash" || item.type === "Savings") &&
+      groupType === "broker"
+    ) {
       summary.investments.public += convertedValue;
-    }
-    else if (item.type === 'Debt' && groupType === 'broker') {
+    } else if (item.type === "Debt" && groupType === "broker") {
       summary.investments.public -= convertedValue;
-    }
-    else if (item.type === 'Debt' && groupType === 'bank') {
+    } else if (item.type === "Debt" && groupType === "bank") {
       summary.personal.shortTerm -= convertedValue;
-    }
-    else if (groupType === 'pension') {
+    } else if (groupType === "pension") {
       // Pension goes to both public investments and personal categories
       summary.investments.public += convertedValue;
-    } else if (item.type === 'Cash' || item.type === 'Savings') {
+    } else if (item.type === "Cash" || item.type === "Savings") {
       // Cash and savings outside broker groups go to personal short term
       summary.personal.shortTerm += convertedValue;
     } else {

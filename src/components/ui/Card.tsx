@@ -1,7 +1,7 @@
-import React from 'react';
-import { View } from 'react-native';
-import { clsx } from 'clsx';
-import { COLORS } from '@/theme/colors';
+import React from "react";
+import { View } from "react-native";
+import { clsx } from "clsx";
+import { COLORS } from "@/theme/colors";
 
 interface CardProps {
   children: React.ReactNode;

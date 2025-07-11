@@ -1,29 +1,29 @@
 /**
  * WealthSpot Typography System
- * 
+ *
  * Centralized font configuration using fonts from assets/font
  */
 
 // Font Family Definitions
 export const FONT_FAMILIES = {
   mono: {
-    regular: 'BerkeleyMono-Regular',
-    bold: 'BerkeleyMono-Bold',
+    regular: "BerkeleyMono-Regular",
+    bold: "BerkeleyMono-Bold",
   },
   sans: {
-    regular: 'FKGrotesk-Regular',
-    medium: 'FKGrotesk-Medium',
+    regular: "FKGrotesk-Regular",
+    medium: "FKGrotesk-Medium",
   },
   sansNeue: {
-    light: 'FKGroteskNeue-Light',
-    regular: 'FKGroteskNeue-Regular',
-    medium: 'FKGroteskNeue-Medium',
+    light: "FKGroteskNeue-Light",
+    regular: "FKGroteskNeue-Regular",
+    medium: "FKGroteskNeue-Medium",
   },
   serif: {
-    regular: 'InstrumentSerif-Regular',
+    regular: "InstrumentSerif-Regular",
   },
   editorial: {
-    ultralight: 'PPEditorialNew-Ultralight',
+    ultralight: "PPEditorialNew-Ultralight",
   },
 } as const;
 
@@ -34,11 +34,11 @@ export const FONT_SIZES = {
   base: 16,
   lg: 18,
   xl: 20,
-  '2xl': 24,
-  '3xl': 30,
-  '4xl': 36,
-  '5xl': 48,
-  '6xl': 60,
+  "2xl": 24,
+  "3xl": 30,
+  "4xl": 36,
+  "5xl": 48,
+  "6xl": 60,
 } as const;
 
 // Line Height Scale
@@ -52,11 +52,11 @@ export const LINE_HEIGHTS = {
 
 // Font Weight Mapping
 export const FONT_WEIGHTS = {
-  light: '300',
-  regular: '400',
-  medium: '500',
-  semibold: '600',
-  bold: '700',
+  light: "300",
+  regular: "400",
+  medium: "500",
+  semibold: "600",
+  bold: "700",
 } as const;
 
 // Typography Variants for Different Use Cases
@@ -64,25 +64,25 @@ export const TYPOGRAPHY_VARIANTS = {
   // Headings
   h1: {
     fontFamily: FONT_FAMILIES.editorial.ultralight,
-    fontSize: FONT_SIZES['5xl'],
+    fontSize: FONT_SIZES["5xl"],
     lineHeight: LINE_HEIGHTS.tight,
     fontWeight: FONT_WEIGHTS.light,
   },
   h2: {
     fontFamily: FONT_FAMILIES.sansNeue.medium,
-    fontSize: FONT_SIZES['4xl'],
+    fontSize: FONT_SIZES["4xl"],
     lineHeight: LINE_HEIGHTS.tight,
     fontWeight: FONT_WEIGHTS.medium,
   },
   h3: {
     fontFamily: FONT_FAMILIES.sansNeue.medium,
-    fontSize: FONT_SIZES['3xl'],
+    fontSize: FONT_SIZES["3xl"],
     lineHeight: LINE_HEIGHTS.snug,
     fontWeight: FONT_WEIGHTS.medium,
   },
   h4: {
     fontFamily: FONT_FAMILIES.sansNeue.regular,
-    fontSize: FONT_SIZES['2xl'],
+    fontSize: FONT_SIZES["2xl"],
     lineHeight: LINE_HEIGHTS.snug,
     fontWeight: FONT_WEIGHTS.regular,
   },
@@ -151,7 +151,7 @@ export const TYPOGRAPHY_VARIANTS = {
     fontSize: FONT_SIZES.xs,
     lineHeight: LINE_HEIGHTS.normal,
     fontWeight: FONT_WEIGHTS.medium,
-    textTransform: 'uppercase' as const,
+    textTransform: "uppercase" as const,
     letterSpacing: 1.5,
   },
   mono: {
@@ -176,7 +176,7 @@ export const TYPOGRAPHY_VARIANTS = {
   },
   currencyLarge: {
     fontFamily: FONT_FAMILIES.mono.bold,
-    fontSize: FONT_SIZES['2xl'],
+    fontSize: FONT_SIZES["2xl"],
     lineHeight: LINE_HEIGHTS.tight,
     fontWeight: FONT_WEIGHTS.bold,
   },

@@ -1,4 +1,4 @@
-import { COLORS, COLOR_USAGE } from './colors';
+import { COLORS, COLOR_USAGE } from "./colors";
 
 /**
  * WealthSpot Theme Configuration
@@ -47,7 +47,7 @@ export interface Theme {
 
 export const theme: Theme = {
   colors: COLORS,
-  
+
   spacing: {
     xs: 4,
     sm: 8,
@@ -56,14 +56,14 @@ export const theme: Theme = {
     xl: 32,
     xxl: 48,
   },
-  
+
   borderRadius: {
     sm: 4,
     md: 8,
     lg: 12,
     xl: 16,
   },
-  
+
   typography: {
     sizes: {
       xs: 12,
@@ -75,15 +75,15 @@ export const theme: Theme = {
       xxxl: 32,
     },
     weights: {
-      light: '300',
-      regular: '400',
-      medium: '500',
-      bold: '700',
+      light: "300",
+      regular: "400",
+      medium: "500",
+      bold: "700",
     },
     families: {
-      mono: 'BerkeleyMono',
-      sans: 'FKGrotesk',
-      serif: 'InstrumentSerif-Regular',
+      mono: "BerkeleyMono",
+      sans: "FKGrotesk",
+      serif: "InstrumentSerif-Regular",
     },
   },
 };
@@ -91,24 +91,33 @@ export const theme: Theme = {
 // Utility functions for accessing theme values
 export function getColor(colorKey: keyof typeof COLORS): string {
   const color = COLORS[colorKey];
-  return typeof color === 'string' ? color : COLORS.trueTurquoise;
+  return typeof color === "string" ? color : COLORS.trueTurquoise;
 }
 
-export function getTextColor(context: 'light' | 'dark' = 'light'): string {
-  return context === 'light' 
-    ? COLOR_USAGE.text.primary 
+export function getTextColor(context: "light" | "dark" = "light"): string {
+  return context === "light"
+    ? COLOR_USAGE.text.primary
     : COLOR_USAGE.text.onDark;
 }
 
-export function getBackgroundColor(variant: 'primary' | 'secondary' | 'dark' | 'card' | 'muted' = 'primary'): string {
+export function getBackgroundColor(
+  variant: "primary" | "secondary" | "dark" | "card" | "muted" = "primary"
+): string {
   return COLOR_USAGE.background[variant];
 }
 
-export function getActionColor(context: 'light' | 'dark' = 'light', state: 'normal' | 'hover' = 'normal'): string {
-  if (context === 'light') {
-    return state === 'normal' ? COLOR_USAGE.action.primary : COLOR_USAGE.action.primaryHover;
+export function getActionColor(
+  context: "light" | "dark" = "light",
+  state: "normal" | "hover" = "normal"
+): string {
+  if (context === "light") {
+    return state === "normal"
+      ? COLOR_USAGE.action.primary
+      : COLOR_USAGE.action.primaryHover;
   }
-  return state === 'normal' ? COLOR_USAGE.action.onDark : COLOR_USAGE.action.onDarkHover;
+  return state === "normal"
+    ? COLOR_USAGE.action.onDark
+    : COLOR_USAGE.action.onDarkHover;
 }
 
 export function getChartColors(): readonly string[] {

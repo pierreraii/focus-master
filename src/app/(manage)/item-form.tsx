@@ -1,26 +1,42 @@
-import React, { useState, useEffect } from 'react';
-import { View, ScrollView, TouchableOpacity, Alert, TextInput, Platform, ActionSheetIOS } from 'react-native';
-import { Text, PageTitle, SectionTitle, BodyText, CaptionText, Button, Heading3 } from '@/components/ui';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { useRouter, useLocalSearchParams } from 'expo-router';
-import { Card } from '@/components/ui/Card';
-import { PageWrapper } from '@/components/layout/page-wrapper';
-import { dataService, CURRENCIES } from '@/services/data-service';
-import { Group, Item } from '@/types';
-import { COLORS } from '@/theme/colors';
+import React, { useState, useEffect } from "react";
+import {
+  View,
+  ScrollView,
+  TouchableOpacity,
+  Alert,
+  TextInput,
+  Platform,
+  ActionSheetIOS,
+} from "react-native";
+import {
+  Text,
+  PageTitle,
+  SectionTitle,
+  BodyText,
+  CaptionText,
+  Button,
+  Heading3,
+} from "@/components/ui";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { useRouter, useLocalSearchParams } from "expo-router";
+import { Card } from "@/components/ui/Card";
+import { PageWrapper } from "@/components/layout/page-wrapper";
+import { dataService, CURRENCIES } from "@/services/data-service";
+import { Group, Item } from "@/types";
+import { COLORS } from "@/theme/colors";
 
 export default function ItemForm() {
   const router = useRouter();
   const { itemId } = useLocalSearchParams<{ itemId?: string }>();
 
   const [groups, setGroups] = useState<Group[]>([]);
-  const [groupId, setGroupId] = useState('');
-  const [value, setValue] = useState('');
-  const [currency, setCurrency] = useState('USD');
-  const [type, setType] = useState<Item['type']>('Cash');
-  const [label, setLabel] = useState('');
-  const [interestRate, setInterestRate] = useState('');
-  const [discountRate, setDiscountRate] = useState('');
+  const [groupId, setGroupId] = useState("");
+  const [value, setValue] = useState("");
+  const [currency, setCurrency] = useState("USD");
+  const [type, setType] = useState<Item["type"]>("Cash");
+  const [label, setLabel] = useState("");
+  const [interestRate, setInterestRate] = useState("");
+  const [discountRate, setDiscountRate] = useState("");
   const [loading, setLoading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
 
@@ -40,31 +56,31 @@ export default function ItemForm() {
             setValue(item.value.toString());
             setCurrency(item.currency);
             setType(item.type);
-            setLabel(item.label || '');
-            setInterestRate(item.interestRate?.toString() || '');
-            setDiscountRate(item.discountRate?.toString() || '');
+            setLabel(item.label || "");
+            setInterestRate(item.interestRate?.toString() || "");
+            setDiscountRate(item.discountRate?.toString() || "");
             setIsEditing(true);
           }
         } else if (groupsData.length > 0) {
           setGroupId(groupsData[0].id);
         }
       } catch (error) {
-        console.error('Error loading data:', error);
+        console.error("Error loading data:", error);
       }
     };
 
     loadData();
   }, [itemId]);
 
-  const getTypeLabel = (type: Item['type']) => {
-    const typeLabels: { [key in Item['type']]: string } = {
-      Cash: 'Cash',
-      Savings: 'Savings',
-      Shares: 'Shares',
-      Crypto: 'Cryptocurrency',
-      Item: 'Physical Item',
-      Other: 'Other Asset',
-      Debt: 'Debt',
+  const getTypeLabel = (type: Item["type"]) => {
+    const typeLabels: { [key in Item["type"]]: string } = {
+      Cash: "Cash",
+      Savings: "Savings",
+      Shares: "Shares",
+      Crypto: "Cryptocurrency",
+      Item: "Physical Item",
+      Other: "Other Asset",
+      Debt: "Debt",
     };
     return typeLabels[type];
   };
@@ -73,71 +89,63 @@ export default function ItemForm() {
     const options = groups.map(group => group.name);
     const cancelButtonIndex = options.length;
 
-    if (Platform.OS === 'ios') {
+    if (Platform.OS === "ios") {
       ActionSheetIOS.showActionSheetWithOptions(
         {
-          options: [...options, 'Cancel'],
+          options: [...options, "Cancel"],
           cancelButtonIndex,
         },
-        (buttonIndex) => {
+        buttonIndex => {
           if (buttonIndex !== cancelButtonIndex) {
             setGroupId(groups[buttonIndex].id);
           }
         }
       );
     } else {
-      Alert.alert(
-        'Select Account',
-        '',
-        [
-          ...groups.map((group, index) => ({
-            text: group.name,
-            onPress: () => setGroupId(group.id),
-          })),
-          { text: 'Cancel', style: 'cancel' },
-        ]
-      );
+      Alert.alert("Select Account", "", [
+        ...groups.map((group, index) => ({
+          text: group.name,
+          onPress: () => setGroupId(group.id),
+        })),
+        { text: "Cancel", style: "cancel" },
+      ]);
     }
   };
 
   const showTypePicker = () => {
-    const types: { label: string; value: Item['type'] }[] = [
-      { label: 'Cash', value: 'Cash' },
-      { label: 'Savings', value: 'Savings' },
-      { label: 'Shares', value: 'Shares' },
-      { label: 'Cryptocurrency', value: 'Crypto' },
-      { label: 'Physical Item', value: 'Item' },
-      { label: 'Other Asset', value: 'Other' },
-      { label: 'Debt', value: 'Debt' },
+    const types: { label: string; value: Item["type"] }[] = [
+      { label: "Cash", value: "Cash" },
+      { label: "Savings", value: "Savings" },
+      { label: "Shares", value: "Shares" },
+      { label: "Cryptocurrency", value: "Crypto" },
+      { label: "Physical Item", value: "Item" },
+      { label: "Other Asset", value: "Other" },
+      { label: "Debt", value: "Debt" },
     ];
 
     const options = types.map(t => t.label);
     const cancelButtonIndex = options.length;
 
-    if (Platform.OS === 'ios') {
+    if (Platform.OS === "ios") {
       ActionSheetIOS.showActionSheetWithOptions(
         {
-          options: [...options, 'Cancel'],
+          options: [...options, "Cancel"],
           cancelButtonIndex,
         },
-        (buttonIndex) => {
+        buttonIndex => {
           if (buttonIndex !== cancelButtonIndex) {
             setType(types[buttonIndex].value);
           }
         }
       );
     } else {
-      Alert.alert(
-        'Select Type',
-        '',
-        [
-          ...types.map((typeItem) => ({
-            text: typeItem.label,
-            onPress: () => setType(typeItem.value),
-          })),
-          { text: 'Cancel', style: 'cancel' },
-        ]
-      );
+      Alert.alert("Select Type", "", [
+        ...types.map(typeItem => ({
+          text: typeItem.label,
+          onPress: () => setType(typeItem.value),
+        })),
+        { text: "Cancel", style: "cancel" },
+      ]);
     }
   };
 
@@ -145,30 +153,26 @@ export default function ItemForm() {
     const options = CURRENCIES.map(curr => `${curr.label} (${curr.symbol})`);
     const cancelButtonIndex = options.length;
 
-    if (Platform.OS === 'ios') {
+    if (Platform.OS === "ios") {
       ActionSheetIOS.showActionSheetWithOptions(
         {
-          options: [...options, 'Cancel'],
+          options: [...options, "Cancel"],
           cancelButtonIndex,
         },
-        (buttonIndex) => {
+        buttonIndex => {
           if (buttonIndex !== cancelButtonIndex) {
             setCurrency(CURRENCIES[buttonIndex].value);
           }
         }
       );
     } else {
-      Alert.alert(
-        'Select Currency',
-        '',
-        [
-          ...CURRENCIES.map((curr) => ({
-            text: `${curr.label} (${curr.symbol})`,
-            onPress: () => setCurrency(curr.value),
-          })),
-          { text: 'Cancel', style: 'cancel' },
-        ]
-      );
+      Alert.alert("Select Currency", "", [
+        ...CURRENCIES.map(curr => ({
+          text: `${curr.label} (${curr.symbol})`,
+          onPress: () => setCurrency(curr.value),
+        })),
+        { text: "Cancel", style: "cancel" },
+      ]);
     }
   };
 
@@ -194,7 +198,7 @@ export default function ItemForm() {
       let updatedItems: Item[];
 
       if (isEditing && itemId) {
-        updatedItems = items.map(i => i.id === itemId ? itemData : i);
+        updatedItems = items.map(i => (i.id === itemId ? itemData : i));
       } else {
         updatedItems = [...items, itemData];
       }
@@ -202,7 +206,7 @@ export default function ItemForm() {
       await dataService.saveItems(updatedItems);
       router.back();
     } catch (error) {
-      console.error('Error saving item:', error);
+      console.error("Error saving item:", error);
     } finally {
       setLoading(false);
     }
@@ -213,53 +217,49 @@ export default function ItemForm() {
   };
 
   const getGroupName = (id: string) => {
-    return groups.find(g => g.id === id)?.name || 'Select Account';
+    return groups.find(g => g.id === id)?.name || "Select Account";
   };
 
   return (
     <PageWrapper>
       <Card className="gap-4">
-        <Heading3>
-          {groupId ? 'Edit Item' : 'Add New Item'}
-        </Heading3>
+        <Heading3>{groupId ? "Edit Item" : "Add New Item"}</Heading3>
         <View className="gap-3">
           {/* Account Selection */}
           <View className="gap-1">
-            <BodyText color="secondary">
-              Account
-            </BodyText>
+            <BodyText color="secondary">Account</BodyText>
             <TouchableOpacity
               onPress={showAccountPicker}
               className="flex-row justify-between items-center p-3 bg-white rounded-lg border border-gray-300"
             >
-              <BodyText>
-                {getGroupName(groupId)}
-              </BodyText>
-              <MaterialCommunityIcons name="chevron-down" size={20} color={COLORS.offBlack} />
+              <BodyText>{getGroupName(groupId)}</BodyText>
+              <MaterialCommunityIcons
+                name="chevron-down"
+                size={20}
+                color={COLORS.offBlack}
+              />
             </TouchableOpacity>
           </View>
 
           {/* Type Selection */}
           <View className="gap-1">
-            <BodyText color="secondary">
-              Type
-            </BodyText>
+            <BodyText color="secondary">Type</BodyText>
             <TouchableOpacity
               onPress={showTypePicker}
               className="flex-row justify-between items-center px-3 py-3 bg-white rounded-lg border border-gray-300"
             >
-              <BodyText>
-                {getTypeLabel(type)}
-              </BodyText>
-              <MaterialCommunityIcons name="chevron-down" size={20} color={COLORS.offBlack} />
+              <BodyText>{getTypeLabel(type)}</BodyText>
+              <MaterialCommunityIcons
+                name="chevron-down"
+                size={20}
+                color={COLORS.offBlack}
+              />
             </TouchableOpacity>
           </View>
 
           {/* Value Input */}
           <View className="gap-2">
-            <BodyText color="secondary">
-              Value
-            </BodyText>
+            <BodyText color="secondary">Value</BodyText>
             <TextInput
               value={value}
               onChangeText={setValue}
@@ -271,25 +271,26 @@ export default function ItemForm() {
 
           {/* Currency Selection */}
           <View className="gap-2">
-            <BodyText color="secondary">
-              Currency
-            </BodyText>
+            <BodyText color="secondary">Currency</BodyText>
             <TouchableOpacity
               onPress={showCurrencyPicker}
               className="flex-row justify-between items-center px-3 py-3 bg-white rounded-lg border border-gray-300"
             >
               <BodyText>
-                {CURRENCIES.find(c => c.value === currency)?.label || 'USD'} ({CURRENCIES.find(c => c.value === currency)?.symbol || '$'})
+                {CURRENCIES.find(c => c.value === currency)?.label || "USD"} (
+                {CURRENCIES.find(c => c.value === currency)?.symbol || "$"})
               </BodyText>
-              <MaterialCommunityIcons name="chevron-down" size={20} color={COLORS.offBlack} />
+              <MaterialCommunityIcons
+                name="chevron-down"
+                size={20}
+                color={COLORS.offBlack}
+              />
             </TouchableOpacity>
           </View>
 
           {/* Label Input */}
           <View className="gap-2">
-            <BodyText color="secondary">
-              Label (Optional)
-            </BodyText>
+            <BodyText color="secondary">Label (Optional)</BodyText>
             <TextInput
               value={label}
               onChangeText={setLabel}
@@ -299,11 +300,9 @@ export default function ItemForm() {
           </View>
 
           {/* Interest Rate (for Savings) */}
-          {type === 'Savings' && (
+          {type === "Savings" && (
             <View className="gap-2">
-              <BodyText color="secondary">
-                Interest Rate (%)
-              </BodyText>
+              <BodyText color="secondary">Interest Rate (%)</BodyText>
               <TextInput
                 value={interestRate}
                 onChangeText={setInterestRate}
@@ -315,11 +314,9 @@ export default function ItemForm() {
           )}
 
           {/* Discount Rate (for Debt) */}
-          {type === 'Debt' && (
+          {type === "Debt" && (
             <View className="gap-2">
-              <BodyText color="secondary">
-                Interest Rate (%)
-              </BodyText>
+              <BodyText color="secondary">Interest Rate (%)</BodyText>
               <TextInput
                 value={discountRate}
                 onChangeText={setDiscountRate}
@@ -339,9 +336,11 @@ export default function ItemForm() {
               className="flex-1"
             />
             <Button
-              title={loading ? 'Saving...' : (isEditing ? 'Update' : 'Add')}
+              title={loading ? "Saving..." : isEditing ? "Update" : "Add"}
               onPress={handleSubmit}
-              disabled={!groupId || !value.trim() || isNaN(Number(value)) || loading}
+              disabled={
+                !groupId || !value.trim() || isNaN(Number(value)) || loading
+              }
               className="flex-1"
             />
           </View>
@@ -349,4 +348,4 @@ export default function ItemForm() {
       </Card>
     </PageWrapper>
   );
-};
+}

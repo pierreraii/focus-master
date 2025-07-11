@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import { dataService } from "../services/data-service";
 import { StatusBar } from "expo-status-bar";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
-import { COLORS } from '@/theme/colors';
+import { COLORS } from "@/theme/colors";
 
 export default function RootLayout() {
   useEffect(() => {
@@ -15,7 +15,7 @@ export default function RootLayout() {
     <React.Fragment>
       <StatusBar style="auto" />
       <Tabs
-        screenOptions={{ 
+        screenOptions={{
           tabBarActiveTintColor: COLORS.trueTurquoise,
           tabBarInactiveTintColor: COLORS.offBlack,
           tabBarStyle: {
@@ -50,11 +50,7 @@ export default function RootLayout() {
             headerShown: false,
             tabBarLabel: "Manage",
             tabBarIcon: ({ color, size }) => (
-              <MaterialCommunityIcons
-                name="wallet"
-                size={size}
-                color={color}
-              />
+              <MaterialCommunityIcons name="wallet" size={size} color={color} />
             ),
           }}
         />
@@ -65,11 +61,7 @@ export default function RootLayout() {
             headerShown: false,
             tabBarLabel: "Settings",
             tabBarIcon: ({ color, size }) => (
-              <MaterialCommunityIcons
-                name="cog"
-                size={size}
-                color={color}
-              />
+              <MaterialCommunityIcons name="cog" size={size} color={color} />
             ),
           }}
         />

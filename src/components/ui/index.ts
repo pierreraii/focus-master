@@ -1,7 +1,7 @@
 // Export all shared UI components
-export { Text } from './Text';
-export { View } from './View';
-export { Button } from './Button';
+export { Text } from "./Text";
+export { View } from "./View";
+export { Button } from "./Button";
 
 // Export heading components
 export {
@@ -19,12 +19,12 @@ export {
   BodyText,
   CaptionText,
   MonoText,
-} from './Heading';
+} from "./Heading";
 
 // Export theme utilities for easy access
-export { COLORS, COLOR_USAGE } from '@/theme/colors';
-export { TYPOGRAPHY_VARIANTS, getTypographyStyle } from '@/theme/typography';
+export { COLORS, COLOR_USAGE } from "@/theme/colors";
+export { TYPOGRAPHY_VARIANTS, getTypographyStyle } from "@/theme/typography";
 
 // Type exports
-export type { TextProps } from './Text';
-export type { ViewProps } from './View';
+export type { TextProps } from "./Text";
+export type { ViewProps } from "./View";

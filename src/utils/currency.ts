@@ -1,9 +1,9 @@
-import { ExchangeRates, Currency } from '../types';
+import { ExchangeRates, Currency } from "../types";
 
 export const CURRENCIES: Currency[] = [
-  { label: 'US Dollar', value: 'USD', symbol: '$' },
-  { label: 'British Pound', value: 'GBP', symbol: '£' },
-  { label: 'Euro', value: 'EUR', symbol: '€' },
+  { label: "US Dollar", value: "USD", symbol: "$" },
+  { label: "British Pound", value: "GBP", symbol: "£" },
+  { label: "Euro", value: "EUR", symbol: "€" },
 ];
 
 export function convertCurrency(
@@ -13,26 +13,26 @@ export function convertCurrency(
   exchangeRates: ExchangeRates
 ): number {
   if (fromCurrency === toCurrency) return amount;
-  
+
   // Handle the case where exchange rates might be empty or incomplete
   if (!exchangeRates || Object.keys(exchangeRates).length === 0) {
-    console.log('No exchange rates available, returning original amount');
+    console.log("No exchange rates available, returning original amount");
     return amount;
   }
-  
+
   // The API provides rates where the base currency rates are provided
   // For example, if USD is base: { "gbp": 0.79, "eur": 0.85 }
   // This means 1 USD = 0.79 GBP, so to convert GBP to USD: amount / 0.79
-  
+
   const fromRate = exchangeRates[fromCurrency.toLowerCase()] || 1;
   const toRate = exchangeRates[toCurrency.toLowerCase()] || 1;
-  
+
   // Convert from source currency to base currency, then to target currency
   let convertedAmount;
-  if (fromCurrency.toUpperCase() === 'USD') {
+  if (fromCurrency.toUpperCase() === "USD") {
     // Converting from USD to another currency
     convertedAmount = amount * toRate;
-  } else if (toCurrency.toUpperCase() === 'USD') {
+  } else if (toCurrency.toUpperCase() === "USD") {
     // Converting from another currency to USD
     convertedAmount = amount / fromRate;
   } else {
@@ -40,16 +40,16 @@ export function convertCurrency(
     const usdAmount = amount / fromRate;
     convertedAmount = usdAmount * toRate;
   }
-  
+
   const roundedAmount = Math.round(convertedAmount);
   return roundedAmount;
 }
 
 export function formatCurrency(amount: number, currency: string): string {
-  return `${amount.toLocaleString('en-US', {
+  return `${amount.toLocaleString("en-US", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
-    style: 'currency',
+    style: "currency",
     currency,
   })}`;
 }

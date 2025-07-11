@@ -1,27 +1,42 @@
-import React, { useState, useEffect } from 'react';
-import { View, TextInput, Alert, ActivityIndicator, Platform, ActionSheetIOS, TouchableOpacity } from 'react-native';
-import { PageTitle, BodyText, Button, SectionTitle, CaptionText, Heading3 } from '@/components/ui';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { Card } from '@/components/ui/Card';
-import { dataService } from '@/services/data-service';
-import { Group } from '@/types';
-import { PageWrapper } from '@/components/layout/page-wrapper';
-import { COLORS } from '@/theme/colors';
+import React, { useState, useEffect } from "react";
+import {
+  View,
+  TextInput,
+  Alert,
+  ActivityIndicator,
+  Platform,
+  ActionSheetIOS,
+  TouchableOpacity,
+} from "react-native";
+import {
+  PageTitle,
+  BodyText,
+  Button,
+  SectionTitle,
+  CaptionText,
+  Heading3,
+} from "@/components/ui";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { Card } from "@/components/ui/Card";
+import { dataService } from "@/services/data-service";
+import { Group } from "@/types";
+import { PageWrapper } from "@/components/layout/page-wrapper";
+import { COLORS } from "@/theme/colors";
 
 const GROUP_TYPES = [
-  { value: 'bank', label: 'Bank Account', icon: 'bank' },
-  { value: 'broker', label: 'Brokerage', icon: 'chart-line' },
-  { value: 'pension', label: 'Pension', icon: 'account-cash' },
-  { value: 'other', label: 'Other', icon: 'folder' },
+  { value: "bank", label: "Bank Account", icon: "bank" },
+  { value: "broker", label: "Brokerage", icon: "chart-line" },
+  { value: "pension", label: "Pension", icon: "account-cash" },
+  { value: "other", label: "Other", icon: "folder" },
 ];
 
 export default function GroupForm() {
   const router = useRouter();
   const { groupId } = useLocalSearchParams<{ groupId?: string }>();
 
-  const [name, setName] = useState('');
-  const [type, setType] = useState<Group['type']>('bank');
+  const [name, setName] = useState("");
+  const [type, setType] = useState<Group["type"]>("bank");
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,11 +55,11 @@ export default function GroupForm() {
           setName(group.name);
           setType(group.type);
         } else {
-          setError('Group not found');
+          setError("Group not found");
         }
       } catch (error) {
-        console.error('Error loading group:', error);
-        setError('Failed to load group. Please try again.');
+        console.error("Error loading group:", error);
+        setError("Failed to load group. Please try again.");
       } finally {
         setIsLoading(false);
       }
@@ -62,30 +77,26 @@ export default function GroupForm() {
     const options = GROUP_TYPES.map(t => t.label);
     const cancelButtonIndex = options.length;
 
-    if (Platform.OS === 'ios') {
+    if (Platform.OS === "ios") {
       ActionSheetIOS.showActionSheetWithOptions(
         {
-          options: [...options, 'Cancel'],
+          options: [...options, "Cancel"],
           cancelButtonIndex,
         },
-        (buttonIndex) => {
+        buttonIndex => {
           if (buttonIndex !== cancelButtonIndex) {
-            setType(GROUP_TYPES[buttonIndex].value as Group['type']);
+            setType(GROUP_TYPES[buttonIndex].value as Group["type"]);
           }
         }
       );
     } else {
-      Alert.alert(
-        'Select Account Type',
-        '',
-        [
-          ...GROUP_TYPES.map((typeItem) => ({
-            text: typeItem.label,
-            onPress: () => setType(typeItem.value as Group['type']),
-          })),
-          { text: 'Cancel', style: 'cancel' },
-        ]
-      );
+      Alert.alert("Select Account Type", "", [
+        ...GROUP_TYPES.map(typeItem => ({
+          text: typeItem.label,
+          onPress: () => setType(typeItem.value as Group["type"]),
+        })),
+        { text: "Cancel", style: "cancel" },
+      ]);
     }
   };
 
@@ -94,7 +105,7 @@ export default function GroupForm() {
 
     const trimmedName = name.trim();
     if (!trimmedName) {
-      Alert.alert('Validation Error', 'Please enter a name for the account');
+      Alert.alert("Validation Error", "Please enter a name for the account");
       return;
     }
 
@@ -112,7 +123,7 @@ export default function GroupForm() {
             name: trimmedName,
             type,
           });
-          Alert.alert('Success', 'Account updated successfully');
+          Alert.alert("Success", "Account updated successfully");
         }
       } else {
         // Create new group
@@ -122,12 +133,12 @@ export default function GroupForm() {
           type,
         };
         await dataService.addGroup(newGroup);
-        Alert.alert('Success', 'Account created successfully');
+        Alert.alert("Success", "Account created successfully");
       }
       router.back();
     } catch (error) {
-      console.error('Error saving group:', error);
-      setError('Failed to save account. Please try again.');
+      console.error("Error saving group:", error);
+      setError("Failed to save account. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -144,9 +155,15 @@ export default function GroupForm() {
   if (error) {
     return (
       <View className="flex-1 justify-center items-center p-4 bg-white">
-        <MaterialCommunityIcons name="alert-circle" size={48} color={COLORS.rust} />
+        <MaterialCommunityIcons
+          name="alert-circle"
+          size={48}
+          color={COLORS.rust}
+        />
         <SectionTitle className="mt-4">Something went wrong</SectionTitle>
-        <BodyText className="mt-2 text-center" color="secondary">{error}</BodyText>
+        <BodyText className="mt-2 text-center" color="secondary">
+          {error}
+        </BodyText>
         <Button
           title="Go Back"
           onPress={handleCancel}
@@ -163,18 +180,20 @@ export default function GroupForm() {
         <View className="flex-row items-center mb-6">
           <View className="p-2 mr-3 bg-blue-100 rounded-lg">
             <MaterialCommunityIcons
-              name={GROUP_TYPES.find(t => t.value === type)?.icon as keyof typeof MaterialCommunityIcons.glyphMap || 'folder'}
+              name={
+                (GROUP_TYPES.find(t => t.value === type)
+                  ?.icon as keyof typeof MaterialCommunityIcons.glyphMap) ||
+                "folder"
+              }
               size={24}
               color={COLORS.trueTurquoise}
             />
           </View>
-          <Heading3>
-            {groupId ? 'Edit Account' : 'Add New Account'}
-          </Heading3>
+          <Heading3>{groupId ? "Edit Account" : "Add New Account"}</Heading3>
         </View>
 
         <View className="gap-2">
-          <BodyText  color="secondary">Account Name</BodyText>
+          <BodyText color="secondary">Account Name</BodyText>
           <TextInput
             value={name}
             onChangeText={setName}
@@ -187,15 +206,19 @@ export default function GroupForm() {
 
         <View className="gap-2">
           <BodyText color="secondary">Account Type</BodyText>
-          <TouchableOpacity 
+          <TouchableOpacity
             onPress={showTypePicker}
             disabled={isSubmitting}
             className="flex-row justify-between items-center p-3 bg-white rounded-lg border border-gray-300"
           >
             <View className="flex-row items-center">
-              <MaterialCommunityIcons 
-                name={GROUP_TYPES.find(t => t.value === type)?.icon as keyof typeof MaterialCommunityIcons.glyphMap || 'folder'} 
-                size={20} 
+              <MaterialCommunityIcons
+                name={
+                  (GROUP_TYPES.find(t => t.value === type)
+                    ?.icon as keyof typeof MaterialCommunityIcons.glyphMap) ||
+                  "folder"
+                }
+                size={20}
                 color={COLORS.trueTurquoise}
                 style={{ marginRight: 8 }}
               />
@@ -203,7 +226,11 @@ export default function GroupForm() {
                 {GROUP_TYPES.find(t => t.value === type)?.label}
               </BodyText>
             </View>
-            <MaterialCommunityIcons name="chevron-down" size={20} color={COLORS.offBlack} />
+            <MaterialCommunityIcons
+              name="chevron-down"
+              size={20}
+              color={COLORS.offBlack}
+            />
           </TouchableOpacity>
         </View>
 
@@ -225,7 +252,7 @@ export default function GroupForm() {
           </View>
           <View className="flex-1">
             <Button
-              title={groupId ? 'Update' : 'Create'}
+              title={groupId ? "Update" : "Create"}
               onPress={handleSubmit}
               disabled={isSubmitting}
               className="w-full"

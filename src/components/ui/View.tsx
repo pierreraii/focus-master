@@ -1,25 +1,24 @@
-import React from 'react';
-import { View as RNView, ViewProps as RNViewProps } from 'react-native';
-import { clsx } from 'clsx';
-import { COLOR_USAGE } from '@/theme/colors';
+import React from "react";
+import { View as RNView, ViewProps as RNViewProps } from "react-native";
+import { clsx } from "clsx";
+import { COLOR_USAGE } from "@/theme/colors";
 
-export interface ViewProps extends Omit<RNViewProps, 'style'> {
-  variant?: 'default' | 'card' | 'muted' | 'dark';
+export interface ViewProps extends Omit<RNViewProps, "style"> {
+  variant?: "default" | "card" | "muted" | "dark";
   className?: string;
-  style?: RNViewProps['style'];
+  style?: RNViewProps["style"];
 }
 
-export function View({ 
-  variant = 'default', 
-  children, 
+export function View({
+  variant = "default",
+  children,
   className,
   style,
-  ...props 
+  ...props
 }: ViewProps) {
-  
   const getBackgroundStyle = () => {
     switch (variant) {
-      case 'card':
+      case "card":
         return {
           backgroundColor: COLOR_USAGE.background.card,
           borderRadius: 12,
@@ -30,11 +29,11 @@ export function View({
           shadowRadius: 4,
           elevation: 2,
         };
-      case 'muted':
+      case "muted":
         return {
           backgroundColor: COLOR_USAGE.background.muted,
         };
-      case 'dark':
+      case "dark":
         return {
           backgroundColor: COLOR_USAGE.background.dark,
         };
@@ -45,31 +44,24 @@ export function View({
     }
   };
 
-  const combinedStyle = [
-    getBackgroundStyle(),
-    style,
-  ];
+  const combinedStyle = [getBackgroundStyle(), style];
 
   return (
-    <RNView 
-      style={combinedStyle}
-      className={className}
-      {...props}
-    >
+    <RNView style={combinedStyle} className={className} {...props}>
       {children}
     </RNView>
   );
 }
 
 // Convenience components for common view variants
-export function Card(props: Omit<ViewProps, 'variant'>) {
+export function Card(props: Omit<ViewProps, "variant">) {
   return <View variant="card" {...props} />;
 }
 
-export function MutedView(props: Omit<ViewProps, 'variant'>) {
+export function MutedView(props: Omit<ViewProps, "variant">) {
   return <View variant="muted" {...props} />;
 }
 
-export function DarkView(props: Omit<ViewProps, 'variant'>) {
+export function DarkView(props: Omit<ViewProps, "variant">) {
   return <View variant="dark" {...props} />;
 }
