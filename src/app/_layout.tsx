@@ -68,21 +68,23 @@ function TabLayout() {
             ),
           }}
         />
-        <Tabs.Screen
-          name="design-system"
-          options={{
-            title: "Design System",
-            headerShown: false,
-            tabBarLabel: "Design System",
-            tabBarIcon: ({ color, size }) => (
-              <MaterialCommunityIcons
-                name="palette-swatch-outline"
-                size={size}
-                color={color}
-              />
-            ),
-          }}
-        />
+        {__DEV__ && (
+          <Tabs.Screen
+            name="design-system"
+            options={{
+              title: "Design System",
+              headerShown: false,
+              tabBarLabel: "Design System",
+              tabBarIcon: ({ color, size }) => (
+                <MaterialCommunityIcons
+                  name="palette-swatch-outline"
+                  size={size}
+                  color={color}
+                />
+              ),
+            }}
+          />
+        )}
       </Tabs>
     </React.Fragment>
   );

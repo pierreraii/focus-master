@@ -1,20 +1,17 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   View,
-  ScrollView,
   Alert,
   TouchableOpacity,
   ActionSheetIOS,
   Platform,
 } from "react-native";
 import {
-  Text,
   PageTitle,
   SectionTitle,
   BodyText,
   CaptionText,
 } from "@/components/ui";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Card } from "../ui/Card";
 import { Button } from "../ui/Button";
@@ -24,6 +21,9 @@ import { PageWrapper } from "../layout/page-wrapper";
 import { COLORS } from "../../theme/colors";
 import { useTheme } from "../../theme/theme-context";
 import { clsx } from "clsx";
+
+// Global variable to hide the appearance card
+const HIDE_APPEARANCE_CARD = true;
 
 export function SettingsScreen() {
   const [primaryCurrency, setPrimaryCurrency] = useState<string>("USD");
@@ -185,41 +185,43 @@ export function SettingsScreen() {
         <PageTitle>Settings</PageTitle>
 
         {/* Appearance Settings */}
-        <Card>
-          <SectionTitle className="mb-6">Appearance</SectionTitle>
+        {!HIDE_APPEARANCE_CARD && (
+          <Card>
+            <SectionTitle className="mb-6">Appearance</SectionTitle>
 
-          <View className="gap-4">
-            <BodyText className="font-medium" color="secondary">
-              Theme
-            </BodyText>
-            <TouchableOpacity
-              className={clsx(
-                "flex-row justify-between items-center p-4 rounded-lg border",
-                isDark
-                  ? "bg-dark-card border-dark-border"
-                  : "bg-white border-gray-300"
-              )}
-              onPress={showThemePicker}
-            >
-              <BodyText>
-                {themeMode === "light"
-                  ? "Light"
-                  : themeMode === "dark"
-                    ? "Dark"
-                    : "System"}
+            <View className="gap-4">
+              <BodyText className="font-medium" color="secondary">
+                Theme
               </BodyText>
-              <MaterialCommunityIcons
-                name="chevron-down"
-                size={20}
-                color={isDark ? COLORS.darkTextPrimary : COLORS.offBlack}
-              />
-            </TouchableOpacity>
-            <CaptionText className="leading-5" color="secondary">
-              Choose your preferred theme. System will follow your device&apos;s
-              appearance setting.
-            </CaptionText>
-          </View>
-        </Card>
+              <TouchableOpacity
+                className={clsx(
+                  "flex-row justify-between items-center p-4 rounded-lg border",
+                  isDark
+                    ? "bg-dark-card border-dark-border"
+                    : "bg-white border-gray-300"
+                )}
+                onPress={showThemePicker}
+              >
+                <BodyText>
+                  {themeMode === "light"
+                    ? "Light"
+                    : themeMode === "dark"
+                      ? "Dark"
+                      : "System"}
+                </BodyText>
+                <MaterialCommunityIcons
+                  name="chevron-down"
+                  size={20}
+                  color={isDark ? COLORS.darkTextPrimary : COLORS.offBlack}
+                />
+              </TouchableOpacity>
+              <CaptionText className="leading-5" color="secondary">
+                Choose your preferred theme. System will follow your
+                device&apos;s appearance setting.
+              </CaptionText>
+            </View>
+          </Card>
+        )}
 
         {/* Currency Settings */}
         <Card>

@@ -1,31 +1,20 @@
-import React, { useState, useEffect } from "react";
-import {
-  View,
-  ScrollView,
-  RefreshControl,
-  TouchableOpacity,
-} from "react-native";
+import { useState, useEffect } from "react";
+import { View, RefreshControl, Dimensions } from "react-native";
 import {
   Text,
   PageTitle,
   SectionTitle,
-  CurrencyLarge,
   BodyText,
   CaptionText,
 } from "@/components/ui";
-import { Chip } from "../ui/Chip";
+import { Chip } from "@/components/ui/Chip";
 import { PieChart, LineChart } from "react-native-chart-kit";
-import { Dimensions } from "react-native";
-import { Card } from "../ui/Card";
+import { Card } from "@/components/ui/Card";
 import { dataService } from "../../services/data-service";
 import {
   calculatePortfolioSummary,
-  prepareChartData,
-  prepareChartDataWithPercentages,
-  prepareAccountChartData,
   prepareTypeChartDataWithPercentages,
   calculateConcentrationSummary,
-  ConcentrationSummary,
 } from "../../utils/calculations";
 import { formatCurrency, convertCurrency } from "../../utils/currency";
 import { Group, Item, ExchangeRates } from "../../types";
@@ -34,10 +23,9 @@ import {
   historyService,
   NetWorthHistoryEntry,
 } from "../../services/history-service";
-import { CurrencyText } from "../ui/Text";
 import { COLORS } from "../../theme/colors";
-import { Separator } from "../ui/Separator";
-import BreakdownCard from "../ui/BreakdownCard";
+import { Separator } from "@/components/ui/Separator";
+import { BreakdownCard } from "@/components/ui/BreakdownCard";
 import { useIsFocused } from "@react-navigation/native";
 
 const screenWidth = Dimensions.get("window").width;
@@ -114,10 +102,6 @@ export function OverviewScreen() {
     primaryCurrency,
     exchangeRates
   );
-
-  const chartConfig = {
-    color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
-  };
 
   // Helper function to fill missing days with previous day's value
   function fillMissingDays(
@@ -609,7 +593,7 @@ export function OverviewScreen() {
           cashRows.push({
             label: "Total Cash & Savings",
             value: formatCurrency(totalCash, primaryCurrency),
-            isHighlight: true,
+            subLabel: "",
           });
 
           return <BreakdownCard title="Cash & Savings" rows={cashRows} />;
@@ -656,7 +640,7 @@ export function OverviewScreen() {
           investmentRows.push({
             label: "Total Investments",
             value: formatCurrency(totalInvestments, primaryCurrency),
-            isHighlight: true,
+            subLabel: "",
           });
 
           return (
