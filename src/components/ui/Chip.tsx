@@ -25,7 +25,7 @@ export function Chip({
         paddingHorizontal: 16,
         paddingVertical: 8,
         borderRadius: 20,
-        backgroundColor: isActive ? colors.accent : colors.background,
+        backgroundColor: isActive ? colors.accent : colors.lightBeige,
       }}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}

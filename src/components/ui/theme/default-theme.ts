@@ -1,4 +1,3 @@
-
 export const defaultLightTheme = {
   isDark: false,
   colors: {
@@ -16,6 +15,7 @@ export const defaultLightTheme = {
     textSecondary: "#2E565D",
     textOnDark: "#FFFFFF",
     textWhite: "#FFFFFF",
+    lightBeige: "#E5E3D4", // Added lightBeige color
   },
 };
 
@@ -36,6 +36,7 @@ export const defaultDarkTheme = {
     textSecondary: "#B0B0B0",
     textOnDark: "#FFFFFF",
     textWhite: "#FFFFFF",
+    lightBeige: "#3A3A3A", // Added lightBeige color for dark theme
   },
 };
 

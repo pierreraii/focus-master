@@ -36,7 +36,7 @@ export function Button({
         };
       case "secondary":
         return {
-          backgroundColor: colors.card,
+          backgroundColor: colors.lightBeige,
           borderColor: colors.border,
         };
       case "danger":

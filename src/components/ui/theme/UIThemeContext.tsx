@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext } from "react";
 import { UITheme, defaultLightTheme } from "./default-theme";
 
