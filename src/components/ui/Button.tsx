@@ -1,8 +1,8 @@
 import React from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, View, StyleSheet } from "react-native";
 import { clsx } from "clsx";
 import { Text } from "./Text";
-import { COLORS } from "@/theme/colors";
+import { useUITheme } from "./theme/UIThemeContext";
 
 interface ButtonProps {
   title?: string;
@@ -25,41 +25,37 @@ export function Button({
   className,
   children,
 }: ButtonProps) {
-  const baseClasses = "rounded-lg flex-row items-center justify-center";
+  const { colors } = useUITheme();
 
   const getVariantStyles = (variant: "primary" | "secondary" | "danger") => {
     switch (variant) {
       case "primary":
         return {
-          backgroundColor: COLORS.usage.action.primary,
-          borderColor: COLORS.usage.action.primary,
-          borderWidth: 1,
+          backgroundColor: colors.accent,
+          borderColor: colors.accent,
         };
       case "secondary":
         return {
-          backgroundColor: COLORS.usage.background.primary,
-          borderColor: COLORS.usage.border.light,
-          borderWidth: 1,
+          backgroundColor: colors.card,
+          borderColor: colors.border,
         };
       case "danger":
         return {
-          backgroundColor: COLORS.error,
-          borderColor: COLORS.error,
-          borderWidth: 1,
+          backgroundColor: colors.error,
+          borderColor: colors.error,
         };
       default:
         return {
-          backgroundColor: COLORS.usage.action.primary,
-          borderColor: COLORS.usage.action.primary,
-          borderWidth: 1,
+          backgroundColor: colors.accent,
+          borderColor: colors.accent,
         };
     }
   };
 
-  const sizeClasses = {
-    sm: "px-3 py-2",
-    md: "px-4 py-3",
-    lg: "px-6 py-4",
+  const sizeStyles = {
+    sm: { paddingHorizontal: 12, paddingVertical: 8 },
+    md: { paddingHorizontal: 16, paddingVertical: 12 },
+    lg: { paddingHorizontal: 24, paddingVertical: 16 },
   };
 
   const getTextColor = (variant: "primary" | "secondary" | "danger") => {
@@ -75,28 +71,29 @@ export function Button({
     }
   };
 
-  const textSizeClasses = {
-    sm: "text-sm",
-    md: "text-base",
-    lg: "text-lg",
-  };
+  const buttonStyle = StyleSheet.flatten([
+    {
+      borderRadius: 8,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    getVariantStyles(variant),
+    sizeStyles[size],
+    disabled && { opacity: 0.5 },
+  ]);
 
   return (
-    <Pressable
-      onPress={onPress}
-      disabled={disabled}
-      style={[getVariantStyles(variant), disabled && { opacity: 0.5 }]}
-      className={clsx(baseClasses, sizeClasses[size], className)}
-    >
-      <View className="flex-row items-center">
-        {!!icon && <View className="mr-2">{icon}</View>}
+    <Pressable onPress={onPress} disabled={disabled} style={buttonStyle}>
+      <View style={{ flexDirection: "row", alignItems: "center" }}>
+        {!!icon && <View style={{ marginRight: 8 }}>{icon}</View>}
         {children ? (
           children
         ) : (
           <Text
             variant="body"
             color={getTextColor(variant)}
-            className={clsx("font-semibold", textSizeClasses[size])}
+            style={{ fontWeight: "600" }}
           >
             {title}
           </Text>

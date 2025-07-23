@@ -1,12 +1,17 @@
 import { View } from "react-native";
-// 'bg-white rounded-xl shadow-[0_2px_4px_0_rgba(0,0,0,.05)] border border-gray-100 p-4',
+import { useUITheme } from "./theme/UIThemeContext";
+
 export const Separator = ({ className }: { className?: string }) => {
+  const { colors } = useUITheme();
+
   return (
     <View
-      className={
-        "border-hairline border-light-beige shadow-[0_2px_4px_0_rgba(0,0,0,.05)] rounded-xl" +
-        (className ? " " + className : "")
-      }
+      style={{
+        height: 1,
+        backgroundColor: colors.border,
+        marginVertical: 8,
+      }}
+      className={className}
     />
   );
 };

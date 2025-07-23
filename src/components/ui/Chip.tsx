@@ -1,7 +1,7 @@
 import React from "react";
 import { TouchableOpacity } from "react-native";
 import { Text } from "@/components/ui";
-import { COLORS } from "@/theme/colors";
+import { useUITheme } from "./theme/UIThemeContext";
 
 interface ChipProps {
   label: string;
@@ -16,6 +16,8 @@ export function Chip({
   onPress,
   accessibilityLabel,
 }: ChipProps) {
+  const { colors } = useUITheme();
+
   return (
     <TouchableOpacity
       onPress={onPress}
@@ -23,9 +25,7 @@ export function Chip({
         paddingHorizontal: 16,
         paddingVertical: 8,
         borderRadius: 20,
-        backgroundColor: isActive
-          ? COLORS.usage.action.primary
-          : COLORS.usage.background.muted,
+        backgroundColor: isActive ? colors.accent : colors.background,
       }}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}

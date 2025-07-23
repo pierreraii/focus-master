@@ -1,7 +1,6 @@
 import React from "react";
 import { View } from "react-native";
-import { clsx } from "clsx";
-import { COLORS } from "@/theme/colors";
+import { useUITheme } from "./theme/UIThemeContext";
 
 interface CardProps {
   children: React.ReactNode;
@@ -9,15 +8,17 @@ interface CardProps {
 }
 
 export function Card({ children, className }: CardProps) {
+  const { colors } = useUITheme();
+
   return (
     <View
       style={{
-        backgroundColor: COLORS.usage.background.card,
+        backgroundColor: colors.card,
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: COLORS.usage.border.light,
+        borderColor: colors.border,
         padding: 16,
-        shadowColor: COLORS.usage.text.primary,
+        shadowColor: colors.primary,
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.05,
         shadowRadius: 4,

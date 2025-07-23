@@ -5,25 +5,28 @@ import { dataService } from "../services/data-service";
 import { StatusBar } from "expo-status-bar";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { COLORS } from "@/theme/colors";
+import { ThemeProvider, useTheme } from "@/theme/theme-context";
 
-export default function RootLayout() {
-  useEffect(() => {
-    dataService.fetchExchangeRates();
-  }, []);
+function TabLayout() {
+  const { isDark } = useTheme();
 
   return (
     <React.Fragment>
-      <StatusBar style="auto" />
+      <StatusBar style={isDark ? "light" : "dark"} />
       <Tabs
         screenOptions={{
-          tabBarActiveTintColor: COLORS.trueTurquoise,
-          tabBarInactiveTintColor: COLORS.offBlack,
+          tabBarActiveTintColor: isDark
+            ? COLORS.darkAccent
+            : COLORS.trueTurquoise,
+          tabBarInactiveTintColor: isDark
+            ? COLORS.darkTextSecondary
+            : COLORS.offBlack,
           tabBarStyle: {
-            backgroundColor: COLORS.creamWhite,
-            borderTopColor: COLORS.lightBeige,
+            backgroundColor: isDark ? COLORS.darkSurface : COLORS.creamWhite,
+            borderTopColor: isDark ? COLORS.darkBorder : COLORS.lightBeige,
           },
           headerStyle: {
-            backgroundColor: COLORS.creamWhite,
+            backgroundColor: isDark ? COLORS.darkSurface : COLORS.creamWhite,
           },
         }}
         backBehavior="order"
@@ -65,7 +68,34 @@ export default function RootLayout() {
             ),
           }}
         />
+        <Tabs.Screen
+          name="design-system"
+          options={{
+            title: "Design System",
+            headerShown: false,
+            tabBarLabel: "Design System",
+            tabBarIcon: ({ color, size }) => (
+              <MaterialCommunityIcons
+                name="palette-swatch-outline"
+                size={size}
+                color={color}
+              />
+            ),
+          }}
+        />
       </Tabs>
     </React.Fragment>
+  );
+}
+
+export default function RootLayout() {
+  useEffect(() => {
+    dataService.fetchExchangeRates();
+  }, []);
+
+  return (
+    <ThemeProvider>
+      <TabLayout />
+    </ThemeProvider>
   );
 }

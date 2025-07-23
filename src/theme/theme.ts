@@ -1,4 +1,4 @@
-import { COLORS, COLOR_USAGE } from "./colors";
+import { COLORS, LIGHT_COLOR_USAGE, DARK_COLOR_USAGE } from "./colors";
 
 /**
  * WealthSpot Theme Configuration
@@ -7,6 +7,7 @@ import { COLORS, COLOR_USAGE } from "./colors";
 
 export interface Theme {
   colors: typeof COLORS;
+  colorUsage: typeof LIGHT_COLOR_USAGE | typeof DARK_COLOR_USAGE;
   spacing: {
     xs: number;
     sm: number;
@@ -45,9 +46,7 @@ export interface Theme {
   };
 }
 
-export const theme: Theme = {
-  colors: COLORS,
-
+const baseTheme = {
   spacing: {
     xs: 4,
     sm: 8,
@@ -88,6 +87,21 @@ export const theme: Theme = {
   },
 };
 
+export const lightTheme: Theme = {
+  ...baseTheme,
+  colors: COLORS,
+  colorUsage: LIGHT_COLOR_USAGE,
+};
+
+export const darkTheme: Theme = {
+  ...baseTheme,
+  colors: COLORS,
+  colorUsage: DARK_COLOR_USAGE,
+};
+
+// Legacy theme for backward compatibility
+export const theme: Theme = lightTheme;
+
 // Utility functions for accessing theme values
 export function getColor(colorKey: keyof typeof COLORS): string {
   const color = COLORS[colorKey];
@@ -96,32 +110,33 @@ export function getColor(colorKey: keyof typeof COLORS): string {
 
 export function getTextColor(context: "light" | "dark" = "light"): string {
   return context === "light"
-    ? COLOR_USAGE.text.primary
-    : COLOR_USAGE.text.onDark;
+    ? LIGHT_COLOR_USAGE.text.primary
+    : DARK_COLOR_USAGE.text.primary;
 }
 
 export function getBackgroundColor(
-  variant: "primary" | "secondary" | "dark" | "card" | "muted" = "primary"
+  variant: "primary" | "secondary" | "card" | "muted" = "primary",
+  context: "light" | "dark" = "light"
 ): string {
-  return COLOR_USAGE.background[variant];
+  const colorUsage = context === "light" ? LIGHT_COLOR_USAGE : DARK_COLOR_USAGE;
+  return colorUsage.background[variant];
 }
 
 export function getActionColor(
   context: "light" | "dark" = "light",
   state: "normal" | "hover" = "normal"
 ): string {
-  if (context === "light") {
-    return state === "normal"
-      ? COLOR_USAGE.action.primary
-      : COLOR_USAGE.action.primaryHover;
-  }
+  const colorUsage = context === "light" ? LIGHT_COLOR_USAGE : DARK_COLOR_USAGE;
   return state === "normal"
-    ? COLOR_USAGE.action.onDark
-    : COLOR_USAGE.action.onDarkHover;
+    ? colorUsage.action.primary
+    : colorUsage.action.primaryHover;
 }
 
-export function getChartColors(): readonly string[] {
-  return COLOR_USAGE.chart;
+export function getChartColors(
+  context: "light" | "dark" = "light"
+): readonly string[] {
+  const colorUsage = context === "light" ? LIGHT_COLOR_USAGE : DARK_COLOR_USAGE;
+  return colorUsage.chart;
 }
 
 export default theme;

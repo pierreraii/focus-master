@@ -29,6 +29,20 @@ module.exports = {
         warning: "#FFD2A6",
         error: "#A94B30",
         info: "#20808D",
+
+        // Dark theme colors
+        "dark-background": "#0A0A0A",
+        "dark-surface": "#1A1A1A",
+        "dark-card": "#2A2A2A",
+        "dark-border": "#3A3A3A",
+        "dark-text-primary": "#FFFFFF",
+        "dark-text-secondary": "#B0B0B0",
+        "dark-text-muted": "#808080",
+        "dark-accent": "#20B8CD",
+        "dark-accent-hover": "#1A9BB0",
+        "dark-success": "#4ADE80",
+        "dark-warning": "#FBBF24",
+        "dark-error": "#F87171",
       },
       fontFamily: {
         mono: ["BerkeleyMono"],

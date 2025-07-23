@@ -22,9 +22,12 @@ import { dataService } from "../../services/data-service";
 import { CURRENCIES } from "../../utils/currency";
 import { PageWrapper } from "../layout/page-wrapper";
 import { COLORS } from "../../theme/colors";
+import { useTheme } from "../../theme/theme-context";
+import { clsx } from "clsx";
 
 export function SettingsScreen() {
   const [primaryCurrency, setPrimaryCurrency] = useState<string>("USD");
+  const { themeMode, isDark, setThemeMode } = useTheme();
 
   const loadSettings = async () => {
     try {
@@ -144,11 +147,79 @@ export function SettingsScreen() {
     );
   };
 
+  const showThemePicker = () => {
+    const options = ["Light", "Dark", "System"];
+    const cancelButtonIndex = options.length;
+
+    if (Platform.OS === "ios") {
+      ActionSheetIOS.showActionSheetWithOptions(
+        {
+          options: [...options, "Cancel"],
+          cancelButtonIndex,
+        },
+        buttonIndex => {
+          if (buttonIndex !== cancelButtonIndex) {
+            const modes = ["light", "dark", "system"] as const;
+            handleThemeChange(modes[buttonIndex]);
+          }
+        }
+      );
+    } else {
+      Alert.alert("Select Theme", "", [
+        { text: "Light", onPress: () => handleThemeChange("light") },
+        { text: "Dark", onPress: () => handleThemeChange("dark") },
+        { text: "System", onPress: () => handleThemeChange("system") },
+        { text: "Cancel", style: "cancel" },
+      ]);
+    }
+  };
+
+  const handleThemeChange = (mode: "light" | "dark" | "system") => {
+    setThemeMode(mode);
+  };
+
   return (
     <PageWrapper>
       <View className="gap-4">
         {/* Header */}
         <PageTitle>Settings</PageTitle>
+
+        {/* Appearance Settings */}
+        <Card>
+          <SectionTitle className="mb-6">Appearance</SectionTitle>
+
+          <View className="gap-4">
+            <BodyText className="font-medium" color="secondary">
+              Theme
+            </BodyText>
+            <TouchableOpacity
+              className={clsx(
+                "flex-row justify-between items-center p-4 rounded-lg border",
+                isDark
+                  ? "bg-dark-card border-dark-border"
+                  : "bg-white border-gray-300"
+              )}
+              onPress={showThemePicker}
+            >
+              <BodyText>
+                {themeMode === "light"
+                  ? "Light"
+                  : themeMode === "dark"
+                    ? "Dark"
+                    : "System"}
+              </BodyText>
+              <MaterialCommunityIcons
+                name="chevron-down"
+                size={20}
+                color={isDark ? COLORS.darkTextPrimary : COLORS.offBlack}
+              />
+            </TouchableOpacity>
+            <CaptionText className="leading-5" color="secondary">
+              Choose your preferred theme. System will follow your device&apos;s
+              appearance setting.
+            </CaptionText>
+          </View>
+        </Card>
 
         {/* Currency Settings */}
         <Card>
@@ -159,7 +230,12 @@ export function SettingsScreen() {
               Primary Currency
             </BodyText>
             <TouchableOpacity
-              className="flex-row justify-between items-center p-4 bg-white rounded-lg border border-gray-300"
+              className={clsx(
+                "flex-row justify-between items-center p-4 rounded-lg border",
+                isDark
+                  ? "bg-dark-card border-dark-border"
+                  : "bg-white border-gray-300"
+              )}
               onPress={showCurrencyPicker}
             >
               <BodyText>
@@ -169,7 +245,7 @@ export function SettingsScreen() {
               <MaterialCommunityIcons
                 name="chevron-down"
                 size={20}
-                color={COLORS.offBlack}
+                color={isDark ? COLORS.darkTextPrimary : COLORS.offBlack}
               />
             </TouchableOpacity>
             <CaptionText className="leading-5" color="secondary">

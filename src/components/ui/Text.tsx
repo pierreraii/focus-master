@@ -1,6 +1,6 @@
 import React from "react";
 import { Text as RNText, TextProps as RNTextProps } from "react-native";
-import { COLORS } from "@/theme/colors";
+import { useUITheme } from "./theme/UIThemeContext";
 
 export interface TextProps extends RNTextProps {
   variant?:
@@ -40,28 +40,30 @@ export function Text({
   style,
   ...props
 }: TextProps) {
+  const { colors } = useUITheme();
+
   const getTextColor = () => {
     switch (color) {
       case "primary":
-        return COLORS.usage.text.primary;
+        return colors.textPrimary;
       case "secondary":
-        return COLORS.usage.text.secondary;
+        return colors.textSecondary;
       case "onDark":
-        return COLORS.usage.text.onDark;
+        return colors.textOnDark;
       case "success":
-        return COLORS.success;
+        return colors.success;
       case "warning":
-        return COLORS.warning;
+        return colors.warning;
       case "error":
-        return COLORS.error;
+        return colors.error;
       case "info":
-        return COLORS.info;
+        return colors.info;
       case "light":
-        return COLORS.usage.border.light;
+        return colors.border;
       case "white":
-        return COLORS.usage.text.onDark;
+        return colors.textWhite;
       default:
-        return COLORS.usage.text.primary;
+        return colors.textPrimary;
     }
   };
 
@@ -84,28 +86,28 @@ export function Text({
       case "h3":
         return {
           fontSize: 20,
-          fontWeight: "450" as const,
+          fontWeight: "500" as const,
           fontFamily: "sans-serif",
           lineHeight: 20 * 1.375,
         };
       case "h4":
         return {
           fontSize: 18,
-          fontWeight: "450" as const,
+          fontWeight: "500" as const,
           fontFamily: "sans-serif",
           lineHeight: 18 * 1.375,
         };
       case "h5":
         return {
           fontSize: 16,
-          fontWeight: "450" as const,
+          fontWeight: "500" as const,
           fontFamily: "sans-serif",
           lineHeight: 16 * 1.5,
         };
       case "h6":
         return {
           fontSize: 14,
-          fontWeight: "450" as const,
+          fontWeight: "500" as const,
           fontFamily: "sans-serif",
           lineHeight: 14 * 1.5,
         };
