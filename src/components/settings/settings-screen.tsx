@@ -21,6 +21,7 @@ import { PageWrapper } from "../layout/page-wrapper";
 import { COLORS } from "../../theme/colors";
 import { useTheme } from "../../theme/theme-context";
 import { clsx } from "clsx";
+import { LiveActivityDemo } from "../live-activity/live-activity-demo";
 
 // Global variable to hide the appearance card
 const HIDE_APPEARANCE_CARD = true;
@@ -301,6 +302,7 @@ export function SettingsScreen() {
           </View>
         </Card>
       </View>
+      <LiveActivityDemo />
     </PageWrapper>
   );
 }
