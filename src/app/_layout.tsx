@@ -1,6 +1,7 @@
 import { Tabs } from "expo-router";
 import "../../global.css";
-import React, { useEffect } from "react";
+import * as React from "react";
+import { useEffect } from "react";
 import { dataService } from "../services/data-service";
 import { StatusBar } from "expo-status-bar";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
@@ -54,6 +55,21 @@ function TabLayout() {
             tabBarLabel: "Manage",
             tabBarIcon: ({ color, size }) => (
               <MaterialCommunityIcons name="wallet" size={size} color={color} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="(tasks)"
+          options={{
+            title: "Tasks",
+            headerShown: false,
+            tabBarLabel: "Tasks",
+            tabBarIcon: ({ color, size }) => (
+              <MaterialCommunityIcons
+                name="format-list-checks"
+                size={size}
+                color={color}
+              />
             ),
           }}
         />

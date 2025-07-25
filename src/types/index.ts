@@ -24,3 +24,9 @@ export interface Currency {
 export interface ExchangeRates {
   [key: string]: number;
 }
+
+export interface Task {
+  id: string;
+  title: string;
+  completed: boolean;
+}
