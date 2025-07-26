@@ -13,7 +13,7 @@ public class ReactNativeWidgetExtensionModule: Module {
       return false
     }
 
-    Function("startActivity") { (topTitle: String, taskTitle: String, taskSubtitle: String, maxTimeLimit: Int, timerValue: String, timerSeconds: Int) -> String? in
+    Function("startActivity") { (topTitle: String, taskTitle: String, taskSubtitle: String, maxTimeLimit: Int) -> String? in
       if #available(iOS 16.2, *) {
         let attributes = WealthPointAttributes(
           topTitle: topTitle,
@@ -23,10 +23,10 @@ public class ReactNativeWidgetExtensionModule: Module {
         )
         
         let contentState = WealthPointAttributes.ContentState(
-          timerValue: timerValue,
-          timerSeconds: timerSeconds,
+          startTime: Date(), // Timer starts now
           lastUpdated: Date(),
-          status: "Active"
+          status: "Active",
+          isPaused: false
         )
         
         do {
@@ -43,26 +43,54 @@ public class ReactNativeWidgetExtensionModule: Module {
       return nil
     }
 
-    AsyncFunction("updateActivity") { (activityId: String, timerValue: String, timerSeconds: Int) -> Bool in
+    AsyncFunction("refreshActivity") { (activityId: String) -> Bool in
       if #available(iOS 16.2, *) {
         guard let activity = Activity<WealthPointAttributes>.activities.first(where: { $0.id == activityId }) else {
-          print("No active Live Activity found with ID: \(activityId)")
+          print("No active Live Activity found with ID: \\(activityId)")
+          return false
+        }
+        
+        // Just refresh the existing state to trigger UI updates
+        let currentState = activity.content.state
+        let refreshedState = WealthPointAttributes.ContentState(
+          startTime: currentState.startTime, // Keep original start time
+          lastUpdated: Date(), // Update timestamp
+          status: currentState.status,
+          isPaused: currentState.isPaused
+        )
+        
+        do {
+          await activity.update(using: refreshedState)
+          print("Live Activity refreshed successfully: \\(activityId)")
+          return true
+        } catch {
+          print("Error refreshing Live Activity: \\(error)")
+          return false
+        }
+      }
+      return false
+    }
+
+    AsyncFunction("updateActivityStatus") { (activityId: String, status: String) -> Bool in
+      if #available(iOS 16.2, *) {
+        guard let activity = Activity<WealthPointAttributes>.activities.first(where: { $0.id == activityId }) else {
+          print("No active Live Activity found with ID: \\(activityId)")
           return false
         }
         
         let contentState = WealthPointAttributes.ContentState(
-          timerValue: timerValue,
-          timerSeconds: timerSeconds,
+          startTime: activity.content.state.startTime, // Keep original start time
           lastUpdated: Date(),
-          status: "Active"
+          status: status,
+          isPaused: status == "Complete" || status == "Paused"
         )
         
         do {
           await activity.update(using: contentState)
-          print("Live Activity updated successfully: \(activityId)")
+          print("Live Activity status updated successfully: \\(activityId) with status: \\(status)")
           return true
         } catch {
-          print("Error updating Live Activity: \(error)")
+          print("Error updating Live Activity status: \\(error)")
           return false
         }
       }
@@ -77,10 +105,10 @@ public class ReactNativeWidgetExtensionModule: Module {
         }
         
         let contentState = WealthPointAttributes.ContentState(
-          timerValue: "00:00",
-          timerSeconds: 0,
+          startTime: Date(), // Doesn't matter for ended state
           lastUpdated: Date(),
-          status: "Ended"
+          status: "Complete",
+          isPaused: true
         )
         
         do {

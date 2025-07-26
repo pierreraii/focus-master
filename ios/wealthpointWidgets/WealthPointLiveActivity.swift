@@ -39,28 +39,68 @@ struct WealthPointLiveActivity: Widget {
                             .lineLimit(1)
                         
                         // Progress bar
-                        ProgressView(value: Double(context.state.timerSeconds), total: Double(context.attributes.maxTimeLimit))
+                        ProgressView(value: context.state.getProgress(maxTimeLimit: context.attributes.maxTimeLimit))
                             .progressViewStyle(LinearProgressViewStyle())
                             .frame(height: 4)
                         
-                        // Timer display
-                        Text(context.state.timerValue)
-                            .font(.caption)
-                            .fontWeight(.medium)
-                            .foregroundColor(.blue)
+                        // Timer display - auto-updating based on start time
+                        VStack(spacing: 1) {
+                            if context.state.isTimerComplete(maxTimeLimit: context.attributes.maxTimeLimit) {
+                                Text("Complete")
+                                    .font(.caption)
+                                    .fontWeight(.bold)
+                                    .foregroundColor(.green)
+                            } else {
+                                Text(
+                                    Date().addingTimeInterval(-TimeInterval(context.state.getElapsedSeconds())),
+                                    style: .timer
+                                )
+                                .font(.caption)
+                                .fontWeight(.medium)
+                                .foregroundColor(.blue)
+                                .monospacedDigit()
+                            }
+                            
+                            // Debug: show elapsed seconds and progress percentage
+                            Text("\(context.state.getElapsedSeconds())s (\(Int(100 * context.state.getProgress(maxTimeLimit: context.attributes.maxTimeLimit)))%)")
+                                .font(.caption2)
+                                .foregroundColor(.secondary)
+                                .contentTransition(.numericText())
+                        }
                     }
                 }
             } compactLeading: {
-                Image(systemName: "timer")
-                    .foregroundColor(.blue)
+                if context.state.isTimerComplete(maxTimeLimit: context.attributes.maxTimeLimit) {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundColor(.green)
+                } else {
+                    Image(systemName: "timer")
+                        .foregroundColor(.blue)
+                }
             } compactTrailing: {
-                Text(context.state.timerValue)
+                if context.state.isTimerComplete(maxTimeLimit: context.attributes.maxTimeLimit) {
+                    Text("✓")
+                        .font(.caption2)
+                        .fontWeight(.bold)
+                        .foregroundColor(.green)
+                } else {
+                    Text(
+                        Date().addingTimeInterval(-TimeInterval(context.state.getElapsedSeconds())),
+                        style: .timer
+                    )
                     .font(.caption2)
                     .fontWeight(.medium)
                     .foregroundColor(.blue)
+                    .monospacedDigit()
+                }
             } minimal: {
-                Image(systemName: "timer")
-                    .foregroundColor(.blue)
+                if context.state.isTimerComplete(maxTimeLimit: context.attributes.maxTimeLimit) {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundColor(.green)
+                } else {
+                    Image(systemName: "timer")
+                        .foregroundColor(.blue)
+                }
             }
         }
     }
@@ -74,8 +114,13 @@ struct LockScreenLiveActivityView: View {
         VStack(alignment: .leading, spacing: 12) {
             // Header
             HStack {
-                Image(systemName: "timer")
-                    .foregroundColor(.blue)
+                if context.state.isTimerComplete(maxTimeLimit: context.attributes.maxTimeLimit) {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundColor(.green)
+                } else {
+                    Image(systemName: "timer")
+                        .foregroundColor(.blue)
+                }
                 Text(context.attributes.topTitle)
                     .font(.headline)
                     .fontWeight(.medium)
@@ -107,13 +152,24 @@ struct LockScreenLiveActivityView: View {
                     
                     Spacer()
                     
-                    Text(context.state.timerValue)
+                    if context.state.isTimerComplete(maxTimeLimit: context.attributes.maxTimeLimit) {
+                        Text("Complete")
+                            .font(.caption)
+                            .fontWeight(.bold)
+                            .foregroundColor(.green)
+                    } else {
+                        Text(
+                            Date().addingTimeInterval(-TimeInterval(context.state.getElapsedSeconds())),
+                            style: .timer
+                        )
                         .font(.caption)
                         .fontWeight(.medium)
                         .foregroundColor(.blue)
+                        .monospacedDigit()
+                    }
                 }
                 
-                ProgressView(value: Double(context.state.timerSeconds), total: Double(context.attributes.maxTimeLimit))
+                ProgressView(value: context.state.getProgress(maxTimeLimit: context.attributes.maxTimeLimit))
                     .progressViewStyle(LinearProgressViewStyle())
                     .frame(height: 6)
                 
@@ -138,6 +194,12 @@ struct LockScreenLiveActivityView: View {
 
 // Helper functions
 private func formatTime(_ seconds: Int) -> String {
+    let minutes = seconds / 60
+    let remainingSeconds = seconds % 60
+    return String(format: "%d:%02d", minutes, remainingSeconds)
+}
+
+private func formatElapsedTime(_ seconds: Int) -> String {
     let minutes = seconds / 60
     let remainingSeconds = seconds % 60
     return String(format: "%d:%02d", minutes, remainingSeconds)

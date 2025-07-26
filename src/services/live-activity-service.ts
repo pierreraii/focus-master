@@ -2,7 +2,6 @@ import { Platform } from "react-native";
 import {
   areActivitiesEnabled,
   startActivity,
-  updateActivity,
   endActivity,
 } from "react-native-widget-extension";
 
@@ -41,9 +40,7 @@ export class LiveActivityService {
         data.topTitle,
         data.taskTitle,
         data.taskSubtitle,
-        data.maxTimeLimit,
-        data.timerValue,
-        data.timerSeconds
+        data.maxTimeLimit
       ) as string | null;
 
       if (activityId) {
@@ -62,12 +59,11 @@ export class LiveActivityService {
   }
 
   /**
-   * Update the current Live Activity with new task data
-   * Note: ActivityKit requires full state updates, so all current values must be provided
+   * Refresh the current Live Activity (triggers UI updates)
    */
-  async updateTaskActivity(data: TaskData): Promise<boolean> {
+  async refreshActivity(): Promise<boolean> {
     if (!this.currentActivityId) {
-      console.warn("No active Live Activity to update");
+      console.warn("No active Live Activity to refresh");
       return false;
     }
 
@@ -76,25 +72,19 @@ export class LiveActivityService {
     }
 
     try {
-      // The native function is async and returns boolean - requires all values
-      const success = await (updateActivity as any)(
-        this.currentActivityId,
-        data.timerValue,
-        data.timerSeconds
-      );
+      // Use the refreshActivity function to trigger UI updates
+      const { refreshActivity } = require("react-native-widget-extension");
+      const success = await refreshActivity(this.currentActivityId);
 
       if (success) {
-        this.currentTaskData = { ...data }; // Update stored data
-        console.log("Live Activity updated successfully");
+        console.log("Live Activity refreshed successfully");
         return true;
       } else {
-        console.warn(
-          "Live Activity update returned false - activity may not exist"
-        );
+        console.warn("Live Activity refresh returned false");
         return false;
       }
     } catch (error) {
-      console.error("Failed to update Live Activity:", error);
+      console.error("Failed to refresh Live Activity:", error);
       return false;
     }
   }
@@ -137,40 +127,37 @@ export class LiveActivityService {
   }
 
   /**
-   * Update the current Live Activity with partial data (convenience method)
+   * Update the status of the current Live Activity (e.g., "Complete", "Paused")
    */
-  async updateTaskActivityPartial(
-    partialData: Partial<TaskData>
-  ): Promise<boolean> {
-    if (!this.currentTaskData) {
-      console.warn(
-        "No current task data stored. Use updateTaskActivity with full data first."
+  async updateStatus(status: string): Promise<boolean> {
+    if (!this.currentActivityId) {
+      console.warn("No active Live Activity to update status");
+      return false;
+    }
+
+    if (!LiveActivityService.isSupported()) {
+      return false;
+    }
+
+    try {
+      // Use the native updateActivityStatus function to update status
+      const { updateActivityStatus } = require("react-native-widget-extension");
+      const success = await updateActivityStatus(
+        this.currentActivityId,
+        status
       );
+
+      if (success) {
+        console.log(`Live Activity status updated to: ${status}`);
+        return true;
+      } else {
+        console.warn("Live Activity status update returned false");
+        return false;
+      }
+    } catch (error) {
+      console.error("Failed to update Live Activity status:", error);
       return false;
     }
-
-    // Merge partial data with current stored data
-    const fullData: TaskData = {
-      ...this.currentTaskData,
-      ...partialData,
-    };
-
-    return this.updateTaskActivity(fullData);
-  }
-
-  /**
-   * Update only the timer value of the current Live Activity
-   */
-  async updateTimer(
-    timerValue: string,
-    timerSeconds: number
-  ): Promise<boolean> {
-    if (!this.currentTaskData) {
-      console.warn("No current task data stored for timer update");
-      return false;
-    }
-
-    return this.updateTaskActivityPartial({ timerValue, timerSeconds });
   }
 
   /**
