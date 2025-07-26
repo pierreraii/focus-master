@@ -20,13 +20,50 @@ export function LiveActivityDemo() {
     todayChangePercent: 1.89,
     accountName: "Main Portfolio",
     currency: "USD",
+    timerValue: "00:00",
   });
+
+  // Timer state
+  const [timerSeconds, setTimerSeconds] = useState(0);
+  const [isTimerRunning, setIsTimerRunning] = useState(false);
+  const timerRef = React.useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     // Check if Live Activities are supported
     setIsSupported(Platform.OS === "ios"); // Simplified check for demo
     setHasActiveActivity(liveActivityService.hasActiveActivity());
   }, []);
+
+  // Timer useEffect
+  useEffect(() => {
+    if (isTimerRunning && hasActiveActivity) {
+      timerRef.current = setInterval(() => {
+        setTimerSeconds(prev => {
+          const newSeconds = prev + 1;
+          const minutes = Math.floor(newSeconds / 60);
+          const seconds = newSeconds % 60;
+          const timerString = `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+
+          // Update live activity with new timer value
+          liveActivityService.updateTimer(timerString);
+
+          return newSeconds;
+        });
+      }, 1000);
+    } else {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+    }
+
+    return () => {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, [isTimerRunning, hasActiveActivity, portfolioData]);
 
   const startLiveActivity = async () => {
     try {
@@ -64,7 +101,7 @@ export function LiveActivityDemo() {
 
     try {
       const success =
-        await liveActivityService.updatePortfolioActivity(newData);
+        await liveActivityService.updatePortfolioActivityPartial(newData);
 
       if (success) {
         Alert.alert(
@@ -85,12 +122,35 @@ export function LiveActivityDemo() {
 
       if (success) {
         setHasActiveActivity(false);
+        setIsTimerRunning(false); // Stop timer when ending activity
+        setTimerSeconds(0); // Reset timer
         Alert.alert("Success", "Live Activity ended.");
       } else {
         Alert.alert("Error", "Failed to end Live Activity.");
       }
     } catch (error) {
       Alert.alert("Error", `Failed to end Live Activity: ${error}`);
+    }
+  };
+
+  const startTimer = () => {
+    if (hasActiveActivity) {
+      setIsTimerRunning(true);
+    } else {
+      Alert.alert("Error", "Please start Live Activity first");
+    }
+  };
+
+  const stopTimer = () => {
+    setIsTimerRunning(false);
+  };
+
+  const resetTimer = () => {
+    setIsTimerRunning(false);
+    setTimerSeconds(0);
+    if (hasActiveActivity) {
+      // Update live activity with reset timer
+      liveActivityService.updateTimer("00:00");
     }
   };
 
@@ -154,6 +214,32 @@ export function LiveActivityDemo() {
               <Text className="text-white font-medium">End Live Activity</Text>
             </Button>
           </>
+        )}
+
+        {/* Timer Controls */}
+        {hasActiveActivity && (
+          <View className="mt-4 pt-4 border-t border-gray-200">
+            <Text className="text-sm font-medium mb-3">Timer Controls:</Text>
+            <Text className="text-center text-lg font-mono mb-3">
+              {Math.floor(timerSeconds / 60)
+                .toString()
+                .padStart(2, "0")}
+              :{(timerSeconds % 60).toString().padStart(2, "0")}
+            </Text>
+            <View className="flex-row space-x-2">
+              <Button
+                onPress={isTimerRunning ? stopTimer : startTimer}
+                className={`flex-1 ${isTimerRunning ? "bg-orange-600" : "bg-green-600"}`}
+              >
+                <Text className="text-white font-medium">
+                  {isTimerRunning ? "Stop Timer" : "Start Timer"}
+                </Text>
+              </Button>
+              <Button onPress={resetTimer} className="flex-1 bg-gray-600">
+                <Text className="text-white font-medium">Reset</Text>
+              </Button>
+            </View>
+          </View>
         )}
       </View>
 

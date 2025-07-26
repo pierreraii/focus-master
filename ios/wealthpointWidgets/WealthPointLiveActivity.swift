@@ -38,6 +38,12 @@ struct WealthPointLiveActivity: Widget {
                         }
                         .font(.caption)
                         .foregroundColor(context.state.todayChange >= 0 ? .green : .red)
+                        
+                        // Timer display
+                        Text(context.state.timerValue)
+                            .font(.caption)
+                            .fontWeight(.medium)
+                            .foregroundColor(.blue)
                     }
                 }
             } compactLeading: {
@@ -105,6 +111,18 @@ struct LockScreenLiveActivityView: View {
                 }
                 
                 Spacer()
+                
+                // Timer display
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text("Timer")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                    
+                    Text(context.state.timerValue)
+                        .font(.subheadline)
+                        .fontWeight(.medium)
+                        .foregroundColor(.blue)
+                }
                 
                 // Visual indicator
                 Image(systemName: context.state.todayChange >= 0 ? "arrow.up.right" : "arrow.down.right")

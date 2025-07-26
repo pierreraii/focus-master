@@ -9,6 +9,7 @@ struct WealthPointAttributes: ActivityAttributes {
         var todayChangePercent: Double
         var lastUpdated: Date
         var status: String
+        var timerValue: String
     }
     
     // Static data that doesn't change during the activity

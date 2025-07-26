@@ -13,7 +13,7 @@ public class ReactNativeWidgetExtensionModule: Module {
       return false
     }
 
-    Function("startActivity") { (portfolioValue: Double, todayChange: Double, todayChangePercent: Double, accountName: String, currency: String) -> String? in
+    Function("startActivity") { (portfolioValue: Double, todayChange: Double, todayChangePercent: Double, accountName: String, currency: String, timerValue: String) -> String? in
       if #available(iOS 16.2, *) {
         let attributes = WealthPointAttributes(
           accountName: accountName,
@@ -25,7 +25,8 @@ public class ReactNativeWidgetExtensionModule: Module {
           todayChange: todayChange,
           todayChangePercent: todayChangePercent,
           lastUpdated: Date(),
-          status: "Active"
+          status: "Active",
+          timerValue: timerValue
         )
         
         do {
@@ -42,7 +43,7 @@ public class ReactNativeWidgetExtensionModule: Module {
       return nil
     }
 
-    AsyncFunction("updateActivity") { (activityId: String, portfolioValue: Double, todayChange: Double, todayChangePercent: Double) -> Bool in
+    AsyncFunction("updateActivity") { (activityId: String, portfolioValue: Double, todayChange: Double, todayChangePercent: Double, timerValue: String) -> Bool in
       if #available(iOS 16.2, *) {
         guard let activity = Activity<WealthPointAttributes>.activities.first(where: { $0.id == activityId }) else {
           print("No active Live Activity found with ID: \(activityId)")
@@ -54,7 +55,8 @@ public class ReactNativeWidgetExtensionModule: Module {
           todayChange: todayChange,
           todayChangePercent: todayChangePercent,
           lastUpdated: Date(),
-          status: "Active"
+          status: "Active",
+          timerValue: timerValue
         )
         
         do {
@@ -81,7 +83,8 @@ public class ReactNativeWidgetExtensionModule: Module {
           todayChange: 0,
           todayChangePercent: 0,
           lastUpdated: Date(),
-          status: "Ended"
+          status: "Ended",
+          timerValue: "00:00"
         )
         
         do {
