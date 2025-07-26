@@ -6,18 +6,18 @@ import {
   endActivity,
 } from "react-native-widget-extension";
 
-export interface PortfolioData {
-  portfolioValue: number;
-  todayChange: number;
-  todayChangePercent: number;
-  accountName: string;
-  currency: string;
+export interface TaskData {
+  topTitle: string;
+  taskTitle: string;
+  taskSubtitle: string;
+  maxTimeLimit: number; // in seconds
   timerValue: string;
+  timerSeconds: number;
 }
 
 export class LiveActivityService {
   private currentActivityId: string | null = null;
-  private currentPortfolioData: PortfolioData | null = null;
+  private currentTaskData: TaskData | null = null;
 
   /**
    * Check if Live Activities are supported and enabled
@@ -27,9 +27,9 @@ export class LiveActivityService {
   }
 
   /**
-   * Start a new Live Activity for portfolio tracking
+   * Start a new Live Activity for task tracking
    */
-  async startPortfolioActivity(data: PortfolioData): Promise<string | null> {
+  async startTaskActivity(data: TaskData): Promise<string | null> {
     if (!LiveActivityService.isSupported()) {
       console.warn("Live Activities are not supported on this device");
       return null;
@@ -38,17 +38,17 @@ export class LiveActivityService {
     try {
       // The native function returns the actual iOS activity ID, but TypeScript types are wrong
       const activityId = (startActivity as any)(
-        data.portfolioValue,
-        data.todayChange,
-        data.todayChangePercent,
-        data.accountName,
-        data.currency,
-        data.timerValue
+        data.topTitle,
+        data.taskTitle,
+        data.taskSubtitle,
+        data.maxTimeLimit,
+        data.timerValue,
+        data.timerSeconds
       ) as string | null;
 
       if (activityId) {
         this.currentActivityId = activityId;
-        this.currentPortfolioData = { ...data }; // Store current data
+        this.currentTaskData = { ...data }; // Store current data
         console.log("Live Activity started with ID:", activityId);
         return activityId;
       } else {
@@ -62,10 +62,10 @@ export class LiveActivityService {
   }
 
   /**
-   * Update the current Live Activity with new portfolio data
+   * Update the current Live Activity with new task data
    * Note: ActivityKit requires full state updates, so all current values must be provided
    */
-  async updatePortfolioActivity(data: PortfolioData): Promise<boolean> {
+  async updateTaskActivity(data: TaskData): Promise<boolean> {
     if (!this.currentActivityId) {
       console.warn("No active Live Activity to update");
       return false;
@@ -79,14 +79,12 @@ export class LiveActivityService {
       // The native function is async and returns boolean - requires all values
       const success = await (updateActivity as any)(
         this.currentActivityId,
-        data.portfolioValue,
-        data.todayChange,
-        data.todayChangePercent,
-        data.timerValue
+        data.timerValue,
+        data.timerSeconds
       );
 
       if (success) {
-        this.currentPortfolioData = { ...data }; // Update stored data
+        this.currentTaskData = { ...data }; // Update stored data
         console.log("Live Activity updated successfully");
         return true;
       } else {
@@ -104,7 +102,7 @@ export class LiveActivityService {
   /**
    * End the current Live Activity
    */
-  async endPortfolioActivity(): Promise<boolean> {
+  async endTaskActivity(): Promise<boolean> {
     if (!this.currentActivityId) {
       console.warn("No active Live Activity to end");
       return false;
@@ -121,7 +119,7 @@ export class LiveActivityService {
       if (success) {
         console.log("Live Activity ended successfully");
         this.currentActivityId = null;
-        this.currentPortfolioData = null; // Clear stored data
+        this.currentTaskData = null; // Clear stored data
         return true;
       } else {
         console.warn(
@@ -129,7 +127,7 @@ export class LiveActivityService {
         );
         // Still clear our local reference since the activity is likely gone
         this.currentActivityId = null;
-        this.currentPortfolioData = null; // Clear stored data
+        this.currentTaskData = null; // Clear stored data
         return false;
       }
     } catch (error) {
@@ -141,35 +139,38 @@ export class LiveActivityService {
   /**
    * Update the current Live Activity with partial data (convenience method)
    */
-  async updatePortfolioActivityPartial(
-    partialData: Partial<PortfolioData>
+  async updateTaskActivityPartial(
+    partialData: Partial<TaskData>
   ): Promise<boolean> {
-    if (!this.currentPortfolioData) {
+    if (!this.currentTaskData) {
       console.warn(
-        "No current portfolio data stored. Use updatePortfolioActivity with full data first."
+        "No current task data stored. Use updateTaskActivity with full data first."
       );
       return false;
     }
 
     // Merge partial data with current stored data
-    const fullData: PortfolioData = {
-      ...this.currentPortfolioData,
+    const fullData: TaskData = {
+      ...this.currentTaskData,
       ...partialData,
     };
 
-    return this.updatePortfolioActivity(fullData);
+    return this.updateTaskActivity(fullData);
   }
 
   /**
    * Update only the timer value of the current Live Activity
    */
-  async updateTimer(timerValue: string): Promise<boolean> {
-    if (!this.currentPortfolioData) {
-      console.warn("No current portfolio data stored for timer update");
+  async updateTimer(
+    timerValue: string,
+    timerSeconds: number
+  ): Promise<boolean> {
+    if (!this.currentTaskData) {
+      console.warn("No current task data stored for timer update");
       return false;
     }
 
-    return this.updatePortfolioActivityPartial({ timerValue });
+    return this.updateTaskActivityPartial({ timerValue, timerSeconds });
   }
 
   /**

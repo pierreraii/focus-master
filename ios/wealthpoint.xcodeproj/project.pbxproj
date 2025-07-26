@@ -8,37 +8,37 @@
 
 /* Begin PBXBuildFile section */
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		1D6BDFF02E0DE06B7B8BFDD2 /* libPods-wealthpointWidgets.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 7FA958FDD16E3AFDF06663B7 /* libPods-wealthpointWidgets.a */; };
-		3338C8F6E20C4E229CEEE3DE /* wealthpointWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A7910A50A325449BB23E4A59 /* wealthpointWidgets.appex */; };
-		39EF923552114893A2C9168E /* Attributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9C95B5EFEBE426BBF264914 /* Attributes.swift */; };
-		3A6966555B1522A264AB1EC4 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2D1474CAF8C036A6C2F3C9BC /* PrivacyInfo.xcprivacy */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
-		5FDCE37EFD8B4FC9956532E2 /* WealthPointWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4938D442931B44DFB2DF324B /* WealthPointWidget.swift */; };
-		7A9983CD33A4486DB1268711 /* WealthPointLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D065ABB9DED46C19881A15F /* WealthPointLiveActivity.swift */; };
-		90AA7DDB2BEA42C8C2238CF2 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F185DC3BD1750C64DD8A84 /* ExpoModulesProvider.swift */; };
-		98F2F9FBDB93331E4195786D /* libPods-wealthpoint.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 89D5A2F41CEC48D9DE876110 /* libPods-wealthpoint.a */; };
+		3F1D3F73D6A3C7D6F72C2C44 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6786F13599C6108AE0EBD26B /* ExpoModulesProvider.swift */; };
+		48DAA37BB86E9682DEE4B395 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4CFBBC5215744A669BA2A9AB /* PrivacyInfo.xcprivacy */; };
+		49C2D2A29F13D6A72CF01E87 /* libPods-wealthpoint.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C9CDD83C076B64DE4FA584D3 /* libPods-wealthpoint.a */; };
+		711A6EE40D7740B5B546B3F9 /* WealthPointLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3374BE2A46624FFCB2AA078F /* WealthPointLiveActivity.swift */; };
+		A76891166196594E41759316 /* libPods-wealthpointWidgets.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FB74E477554C4AF05BA04515 /* libPods-wealthpointWidgets.a */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
+		CF45F5A0A6F04A7F91C18CC3 /* Attributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64757060B7F645FA8C97AC33 /* Attributes.swift */; };
+		DEE1C78D7E164DEAB71E3176 /* wealthpointWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6C3C31739A7E40A9B10FB319 /* wealthpointWidgets.appex */; };
+		E1453B0BFFD14F069A88E4D1 /* WealthPointWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21285442D3A847079E121A3E /* WealthPointWidget.swift */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		946F05A125354FC59D699D52 /* PBXContainerItemProxy */ = {
+		79DBCA38715B48EEA1020684 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 6230158F450E4C25B0D6A19B;
+			remoteGlobalIDString = 7085CE475AD948A88DD24948;
 			remoteInfo = wealthpointWidgets;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		766470511EC04F849AD64EC6 /* Embed Foundation Extensions */ = {
+		B999F0E642384E6A91A5BEB1 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				3338C8F6E20C4E229CEEE3DE /* wealthpointWidgets.appex in Embed Foundation Extensions */,
+				DEE1C78D7E164DEAB71E3176 /* wealthpointWidgets.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -46,29 +46,29 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		08AD715AAB8B66E49100197B /* Pods-wealthpointWidgets.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-wealthpointWidgets.debug.xcconfig"; path = "Target Support Files/Pods-wealthpointWidgets/Pods-wealthpointWidgets.debug.xcconfig"; sourceTree = "<group>"; };
+		0425CF2FED264DEE9EEF86BF /* SwiftUI.framework */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		13B07F961A680F5B00A75B9A /* wealthpoint.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = wealthpoint.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = wealthpoint/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = wealthpoint/Info.plist; sourceTree = "<group>"; };
-		2D1474CAF8C036A6C2F3C9BC /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = wealthpoint/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		3D065ABB9DED46C19881A15F /* WealthPointLiveActivity.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = WealthPointLiveActivity.swift; path = WealthPointLiveActivity.swift; sourceTree = "<group>"; };
-		4938D442931B44DFB2DF324B /* WealthPointWidget.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = WealthPointWidget.swift; path = WealthPointWidget.swift; sourceTree = "<group>"; };
-		4E4F363DDB0E4EB9BCA47E24 /* WidgetKit.framework */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
-		5AD95DE650B57B7F0C1D668E /* Pods-wealthpoint.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-wealthpoint.release.xcconfig"; path = "Target Support Files/Pods-wealthpoint/Pods-wealthpoint.release.xcconfig"; sourceTree = "<group>"; };
-		7EC302DCF65413A7C80D224E /* Pods-wealthpoint.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-wealthpoint.debug.xcconfig"; path = "Target Support Files/Pods-wealthpoint/Pods-wealthpoint.debug.xcconfig"; sourceTree = "<group>"; };
-		7FA958FDD16E3AFDF06663B7 /* libPods-wealthpointWidgets.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-wealthpointWidgets.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		89D5A2F41CEC48D9DE876110 /* libPods-wealthpoint.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-wealthpoint.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		A7910A50A325449BB23E4A59 /* wealthpointWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = undefined; name = wealthpointWidgets.appex; path = wealthpointWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		A9C95B5EFEBE426BBF264914 /* Attributes.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = Attributes.swift; path = Attributes.swift; sourceTree = "<group>"; };
+		21285442D3A847079E121A3E /* WealthPointWidget.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = WealthPointWidget.swift; path = WealthPointWidget.swift; sourceTree = "<group>"; };
+		267A3827439896F26B880189 /* Pods-wealthpointWidgets.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-wealthpointWidgets.release.xcconfig"; path = "Target Support Files/Pods-wealthpointWidgets/Pods-wealthpointWidgets.release.xcconfig"; sourceTree = "<group>"; };
+		3374BE2A46624FFCB2AA078F /* WealthPointLiveActivity.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = WealthPointLiveActivity.swift; path = WealthPointLiveActivity.swift; sourceTree = "<group>"; };
+		3BAAF8F596315D97E6AA710C /* Pods-wealthpoint.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-wealthpoint.debug.xcconfig"; path = "Target Support Files/Pods-wealthpoint/Pods-wealthpoint.debug.xcconfig"; sourceTree = "<group>"; };
+		4CFBBC5215744A669BA2A9AB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = wealthpoint/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		64757060B7F645FA8C97AC33 /* Attributes.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = Attributes.swift; path = Attributes.swift; sourceTree = "<group>"; };
+		6786F13599C6108AE0EBD26B /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-wealthpoint/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		6C3C31739A7E40A9B10FB319 /* wealthpointWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = undefined; name = wealthpointWidgets.appex; path = wealthpointWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A15C5F58C97F3BFA3A7B6EDC /* Pods-wealthpoint.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-wealthpoint.release.xcconfig"; path = "Target Support Files/Pods-wealthpoint/Pods-wealthpoint.release.xcconfig"; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = wealthpoint/SplashScreen.storyboard; sourceTree = "<group>"; };
+		AED0DCA87208D1B5FEC0B3C3 /* Pods-wealthpointWidgets.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-wealthpointWidgets.debug.xcconfig"; path = "Target Support Files/Pods-wealthpointWidgets/Pods-wealthpointWidgets.debug.xcconfig"; sourceTree = "<group>"; };
+		B8049055C12E4318BCFCC149 /* WidgetKit.framework */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
-		CAB0E65A43254397B3D7119E /* SwiftUI.framework */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
-		DF56BF4742664056B6A5144D /* wealthpointWidgets.entitlements */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = wealthpointWidgets.entitlements; path = wealthpointWidgets.entitlements; sourceTree = "<group>"; };
-		E387BA4F5E21F86D6E881324 /* Pods-wealthpointWidgets.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-wealthpointWidgets.release.xcconfig"; path = "Target Support Files/Pods-wealthpointWidgets/Pods-wealthpointWidgets.release.xcconfig"; sourceTree = "<group>"; };
+		C9CDD83C076B64DE4FA584D3 /* libPods-wealthpoint.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-wealthpoint.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = wealthpoint/AppDelegate.swift; sourceTree = "<group>"; };
 		F11748442D0722820044C1D9 /* wealthpoint-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "wealthpoint-Bridging-Header.h"; path = "wealthpoint/wealthpoint-Bridging-Header.h"; sourceTree = "<group>"; };
-		F5F185DC3BD1750C64DD8A84 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-wealthpoint/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		FB74E477554C4AF05BA04515 /* libPods-wealthpointWidgets.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-wealthpointWidgets.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		FB997C9426FD4B448FD6DA4E /* wealthpointWidgets.entitlements */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = wealthpointWidgets.entitlements; path = wealthpointWidgets.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -76,15 +76,15 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				98F2F9FBDB93331E4195786D /* libPods-wealthpoint.a in Frameworks */,
+				49C2D2A29F13D6A72CF01E87 /* libPods-wealthpoint.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		68C33FA3A4C5482DA8482171 /* Frameworks */ = {
+		C5F1BF57DFEA4491912D7D9D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1D6BDFF02E0DE06B7B8BFDD2 /* libPods-wealthpointWidgets.a in Frameworks */,
+				A76891166196594E41759316 /* libPods-wealthpointWidgets.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -100,7 +100,7 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
-				2D1474CAF8C036A6C2F3C9BC /* PrivacyInfo.xcprivacy */,
+				4CFBBC5215744A669BA2A9AB /* PrivacyInfo.xcprivacy */,
 			);
 			name = wealthpoint;
 			sourceTree = "<group>";
@@ -109,32 +109,44 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				4E4F363DDB0E4EB9BCA47E24 /* WidgetKit.framework */,
-				CAB0E65A43254397B3D7119E /* SwiftUI.framework */,
-				89D5A2F41CEC48D9DE876110 /* libPods-wealthpoint.a */,
-				7FA958FDD16E3AFDF06663B7 /* libPods-wealthpointWidgets.a */,
+				B8049055C12E4318BCFCC149 /* WidgetKit.framework */,
+				0425CF2FED264DEE9EEF86BF /* SwiftUI.framework */,
+				C9CDD83C076B64DE4FA584D3 /* libPods-wealthpoint.a */,
+				FB74E477554C4AF05BA04515 /* libPods-wealthpointWidgets.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		61D32B4E9CA7616E6390DBCF /* ExpoModulesProviders */ = {
+		359F71251ECCBBF5430EBB08 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				8D9B6B6C7E19443D9517A6C1 /* wealthpoint */,
-			);
-			name = ExpoModulesProviders;
-			sourceTree = "<group>";
-		};
-		64E3B4F25A181042E3913BB7 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				7EC302DCF65413A7C80D224E /* Pods-wealthpoint.debug.xcconfig */,
-				5AD95DE650B57B7F0C1D668E /* Pods-wealthpoint.release.xcconfig */,
-				08AD715AAB8B66E49100197B /* Pods-wealthpointWidgets.debug.xcconfig */,
-				E387BA4F5E21F86D6E881324 /* Pods-wealthpointWidgets.release.xcconfig */,
+				3BAAF8F596315D97E6AA710C /* Pods-wealthpoint.debug.xcconfig */,
+				A15C5F58C97F3BFA3A7B6EDC /* Pods-wealthpoint.release.xcconfig */,
+				AED0DCA87208D1B5FEC0B3C3 /* Pods-wealthpointWidgets.debug.xcconfig */,
+				267A3827439896F26B880189 /* Pods-wealthpointWidgets.release.xcconfig */,
 			);
 			name = Pods;
 			path = Pods;
+			sourceTree = "<group>";
+		};
+		65371330D3EC0056A698FF63 /* wealthpoint */ = {
+			isa = PBXGroup;
+			children = (
+				6786F13599C6108AE0EBD26B /* ExpoModulesProvider.swift */,
+			);
+			name = wealthpoint;
+			sourceTree = "<group>";
+		};
+		6670495D1CA549F89970F90A /* wealthpointWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				64757060B7F645FA8C97AC33 /* Attributes.swift */,
+				3374BE2A46624FFCB2AA078F /* WealthPointLiveActivity.swift */,
+				21285442D3A847079E121A3E /* WealthPointWidget.swift */,
+				FB997C9426FD4B448FD6DA4E /* wealthpointWidgets.entitlements */,
+			);
+			name = wealthpointWidgets;
+			path = wealthpointWidgets;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -151,9 +163,9 @@
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
-				E551A95F220F452C8C471228 /* wealthpointWidgets */,
-				64E3B4F25A181042E3913BB7 /* Pods */,
-				61D32B4E9CA7616E6390DBCF /* ExpoModulesProviders */,
+				6670495D1CA549F89970F90A /* wealthpointWidgets */,
+				359F71251ECCBBF5430EBB08 /* Pods */,
+				F6284575D6E598D846102A23 /* ExpoModulesProviders */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -164,17 +176,9 @@
 			isa = PBXGroup;
 			children = (
 				13B07F961A680F5B00A75B9A /* wealthpoint.app */,
-				A7910A50A325449BB23E4A59 /* wealthpointWidgets.appex */,
+				6C3C31739A7E40A9B10FB319 /* wealthpointWidgets.appex */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		8D9B6B6C7E19443D9517A6C1 /* wealthpoint */ = {
-			isa = PBXGroup;
-			children = (
-				F5F185DC3BD1750C64DD8A84 /* ExpoModulesProvider.swift */,
-			);
-			name = wealthpoint;
 			sourceTree = "<group>";
 		};
 		BB2F792B24A3F905000567C9 /* Supporting */ = {
@@ -186,16 +190,12 @@
 			path = wealthpoint/Supporting;
 			sourceTree = "<group>";
 		};
-		E551A95F220F452C8C471228 /* wealthpointWidgets */ = {
+		F6284575D6E598D846102A23 /* ExpoModulesProviders */ = {
 			isa = PBXGroup;
 			children = (
-				A9C95B5EFEBE426BBF264914 /* Attributes.swift */,
-				3D065ABB9DED46C19881A15F /* WealthPointLiveActivity.swift */,
-				4938D442931B44DFB2DF324B /* WealthPointWidget.swift */,
-				DF56BF4742664056B6A5144D /* wealthpointWidgets.entitlements */,
+				65371330D3EC0056A698FF63 /* wealthpoint */,
 			);
-			name = wealthpointWidgets;
-			path = wealthpointWidgets;
+			name = ExpoModulesProviders;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -206,33 +206,33 @@
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "wealthpoint" */;
 			buildPhases = (
 				08A4A3CD28434E44B6B9DE2E /* [CP] Check Pods Manifest.lock */,
-				C22609223119329D2205EDE5 /* [Expo] Configure project */,
+				3BC83AE177A062729E829ECD /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */,
-				766470511EC04F849AD64EC6 /* Embed Foundation Extensions */,
-				2A98504111A9FA7BE8FA1F2D /* [CP] Embed Pods Frameworks */,
+				B999F0E642384E6A91A5BEB1 /* Embed Foundation Extensions */,
+				89A28E184453322570074F17 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				5A6384C52C7F4E7DBFDFCBBE /* PBXTargetDependency */,
+				B26678D1EFB84E5B919870D2 /* PBXTargetDependency */,
 			);
 			name = wealthpoint;
 			productName = wealthpoint;
 			productReference = 13B07F961A680F5B00A75B9A /* wealthpoint.app */;
 			productType = "com.apple.product-type.application";
 		};
-		6230158F450E4C25B0D6A19B /* wealthpointWidgets */ = {
+		7085CE475AD948A88DD24948 /* wealthpointWidgets */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 19B1ED6DF04F4EFEBED4CF3F /* Build configuration list for PBXNativeTarget "wealthpointWidgets" */;
+			buildConfigurationList = 408102626E5D41DC8C7B67DE /* Build configuration list for PBXNativeTarget "wealthpointWidgets" */;
 			buildPhases = (
-				99DA9C630DCDB783746E2FB8 /* [CP] Check Pods Manifest.lock */,
-				2987E01E77E141D9B3EF5DDD /* Sources */,
-				68C33FA3A4C5482DA8482171 /* Frameworks */,
-				8D62A060BE844FD9A760402E /* Resources */,
+				76683CED1E118217EA9C2AB5 /* [CP] Check Pods Manifest.lock */,
+				9F5187C4A76F4495B575C8D5 /* Sources */,
+				C5F1BF57DFEA4491912D7D9D /* Frameworks */,
+				05C1F76E0FA04AF6B7AFD930 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -240,7 +240,7 @@
 			);
 			name = wealthpointWidgets;
 			productName = wealthpointWidgets;
-			productReference = A7910A50A325449BB23E4A59 /* wealthpointWidgets.appex */;
+			productReference = 6C3C31739A7E40A9B10FB319 /* wealthpointWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -254,7 +254,7 @@
 					13B07F861A680F5B00A75B9A = {
 						LastSwiftMigration = 1250;
 					};
-					6230158F450E4C25B0D6A19B = {
+					7085CE475AD948A88DD24948 = {
 						LastSwiftMigration = 1250;
 					};
 				};
@@ -273,12 +273,19 @@
 			projectRoot = "";
 			targets = (
 				13B07F861A680F5B00A75B9A /* wealthpoint */,
-				6230158F450E4C25B0D6A19B /* wealthpointWidgets */,
+				7085CE475AD948A88DD24948 /* wealthpointWidgets */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		05C1F76E0FA04AF6B7AFD930 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		13B07F8E1A680F5B00A75B9A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -286,14 +293,7 @@
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
-				3A6966555B1522A264AB1EC4 /* PrivacyInfo.xcprivacy in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		8D62A060BE844FD9A760402E /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
+				48DAA37BB86E9682DEE4B395 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -337,22 +337,45 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		2A98504111A9FA7BE8FA1F2D /* [CP] Embed Pods Frameworks */ = {
+		3BC83AE177A062729E829ECD /* [Expo] Configure project */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "[Expo] Configure project";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-wealthpoint/expo-configure-project.sh\"\n";
+		};
+		76683CED1E118217EA9C2AB5 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-wealthpoint/Pods-wealthpoint-frameworks.sh",
-				"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/Pre-built/hermes.framework/hermes",
+			inputFileListPaths = (
 			);
-			name = "[CP] Embed Pods Frameworks";
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
 			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/hermes.framework",
+				"$(DERIVED_FILE_DIR)/Pods-wealthpointWidgets-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-wealthpoint/Pods-wealthpoint-frameworks.sh\"\n";
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
 		800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */ = {
@@ -391,46 +414,23 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-wealthpoint/Pods-wealthpoint-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		99DA9C630DCDB783746E2FB8 /* [CP] Check Pods Manifest.lock */ = {
+		89A28E184453322570074F17 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
-			inputFileListPaths = (
-			);
 			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
+				"${PODS_ROOT}/Target Support Files/Pods-wealthpoint/Pods-wealthpoint-frameworks.sh",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/Pre-built/hermes.framework/hermes",
 			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
+			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-wealthpointWidgets-checkManifestLockResult.txt",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/hermes.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-wealthpoint/Pods-wealthpoint-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
-		};
-		C22609223119329D2205EDE5 /* [Expo] Configure project */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "[Expo] Configure project";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-wealthpoint/expo-configure-project.sh\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -440,34 +440,34 @@
 			buildActionMask = 2147483647;
 			files = (
 				F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */,
-				90AA7DDB2BEA42C8C2238CF2 /* ExpoModulesProvider.swift in Sources */,
+				3F1D3F73D6A3C7D6F72C2C44 /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		2987E01E77E141D9B3EF5DDD /* Sources */ = {
+		9F5187C4A76F4495B575C8D5 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				39EF923552114893A2C9168E /* Attributes.swift in Sources */,
-				7A9983CD33A4486DB1268711 /* WealthPointLiveActivity.swift in Sources */,
-				5FDCE37EFD8B4FC9956532E2 /* WealthPointWidget.swift in Sources */,
+				CF45F5A0A6F04A7F91C18CC3 /* Attributes.swift in Sources */,
+				711A6EE40D7740B5B546B3F9 /* WealthPointLiveActivity.swift in Sources */,
+				E1453B0BFFD14F069A88E4D1 /* WealthPointWidget.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		5A6384C52C7F4E7DBFDFCBBE /* PBXTargetDependency */ = {
+		B26678D1EFB84E5B919870D2 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 6230158F450E4C25B0D6A19B /* wealthpointWidgets */;
-			targetProxy = 946F05A125354FC59D699D52 /* PBXContainerItemProxy */;
+			target = 7085CE475AD948A88DD24948 /* wealthpointWidgets */;
+			targetProxy = 79DBCA38715B48EEA1020684 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7EC302DCF65413A7C80D224E /* Pods-wealthpoint.debug.xcconfig */;
+			baseConfigurationReference = 3BAAF8F596315D97E6AA710C /* Pods-wealthpoint.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -503,7 +503,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5AD95DE650B57B7F0C1D668E /* Pods-wealthpoint.release.xcconfig */;
+			baseConfigurationReference = A15C5F58C97F3BFA3A7B6EDC /* Pods-wealthpoint.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -531,9 +531,9 @@
 			};
 			name = Release;
 		};
-		6B2F80B61ADE416E91D7AFF9 /* Debug */ = {
+		3AA88B5E935B4E49BE088A6E /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 08AD715AAB8B66E49100197B /* Pods-wealthpointWidgets.debug.xcconfig */;
+			baseConfigurationReference = AED0DCA87208D1B5FEC0B3C3 /* Pods-wealthpointWidgets.debug.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = wealthpointWidgets/wealthpointWidgets.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
@@ -551,6 +551,27 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
+		};
+		557376D34F314497A8DD2752 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 267A3827439896F26B880189 /* Pods-wealthpointWidgets.release.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = wealthpointWidgets/wealthpointWidgets.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = wealthpointWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = wealthpointWidgets;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MARKETING_VERSION = 1.0.0;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
+				PRODUCT_BUNDLE_IDENTIFIER = com.pierreraii.wealthpoint.wealthpointWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
 		};
 		83CBBA201A601CBA00E9B192 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -676,27 +697,6 @@
 			};
 			name = Release;
 		};
-		9FB9EE7051704854889BAF6B /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = E387BA4F5E21F86D6E881324 /* Pods-wealthpointWidgets.release.xcconfig */;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = wealthpointWidgets/wealthpointWidgets.entitlements;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = wealthpointWidgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = wealthpointWidgets;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
-				MARKETING_VERSION = 1.0.0;
-				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
-				PRODUCT_BUNDLE_IDENTIFIER = com.pierreraii.wealthpoint.wealthpointWidgets;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -709,11 +709,11 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		19B1ED6DF04F4EFEBED4CF3F /* Build configuration list for PBXNativeTarget "wealthpointWidgets" */ = {
+		408102626E5D41DC8C7B67DE /* Build configuration list for PBXNativeTarget "wealthpointWidgets" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				6B2F80B61ADE416E91D7AFF9 /* Debug */,
-				9FB9EE7051704854889BAF6B /* Release */,
+				3AA88B5E935B4E49BE088A6E /* Debug */,
+				557376D34F314497A8DD2752 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

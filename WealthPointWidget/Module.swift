@@ -13,20 +13,20 @@ public class ReactNativeWidgetExtensionModule: Module {
       return false
     }
 
-    Function("startActivity") { (portfolioValue: Double, todayChange: Double, todayChangePercent: Double, accountName: String, currency: String, timerValue: String) -> String? in
+    Function("startActivity") { (topTitle: String, taskTitle: String, taskSubtitle: String, maxTimeLimit: Int, timerValue: String, timerSeconds: Int) -> String? in
       if #available(iOS 16.2, *) {
         let attributes = WealthPointAttributes(
-          accountName: accountName,
-          currency: currency
+          topTitle: topTitle,
+          taskTitle: taskTitle,
+          taskSubtitle: taskSubtitle,
+          maxTimeLimit: maxTimeLimit
         )
         
         let contentState = WealthPointAttributes.ContentState(
-          portfolioValue: portfolioValue,
-          todayChange: todayChange,
-          todayChangePercent: todayChangePercent,
+          timerValue: timerValue,
+          timerSeconds: timerSeconds,
           lastUpdated: Date(),
-          status: "Active",
-          timerValue: timerValue
+          status: "Active"
         )
         
         do {
@@ -43,7 +43,7 @@ public class ReactNativeWidgetExtensionModule: Module {
       return nil
     }
 
-    AsyncFunction("updateActivity") { (activityId: String, portfolioValue: Double, todayChange: Double, todayChangePercent: Double, timerValue: String) -> Bool in
+    AsyncFunction("updateActivity") { (activityId: String, timerValue: String, timerSeconds: Int) -> Bool in
       if #available(iOS 16.2, *) {
         guard let activity = Activity<WealthPointAttributes>.activities.first(where: { $0.id == activityId }) else {
           print("No active Live Activity found with ID: \(activityId)")
@@ -51,12 +51,10 @@ public class ReactNativeWidgetExtensionModule: Module {
         }
         
         let contentState = WealthPointAttributes.ContentState(
-          portfolioValue: portfolioValue,
-          todayChange: todayChange,
-          todayChangePercent: todayChangePercent,
+          timerValue: timerValue,
+          timerSeconds: timerSeconds,
           lastUpdated: Date(),
-          status: "Active",
-          timerValue: timerValue
+          status: "Active"
         )
         
         do {
@@ -79,12 +77,10 @@ public class ReactNativeWidgetExtensionModule: Module {
         }
         
         let contentState = WealthPointAttributes.ContentState(
-          portfolioValue: 0,
-          todayChange: 0,
-          todayChangePercent: 0,
+          timerValue: "00:00",
+          timerSeconds: 0,
           lastUpdated: Date(),
-          status: "Ended",
-          timerValue: "00:00"
+          status: "Ended"
         )
         
         do {
