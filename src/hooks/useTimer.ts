@@ -5,6 +5,7 @@ export type TimerState = "idle" | "active" | "paused" | "finished";
 interface UseTimerOptions {
   initialElapsedTime?: number;
   onUpdate?: (elapsedTime: number) => void;
+  sessionDuration?: number;
 }
 
 export interface UseTimerReturn {
@@ -22,10 +23,9 @@ export interface UseTimerReturn {
 export function useTimer({
   initialElapsedTime = 0,
   onUpdate,
+  sessionDuration,
 }: UseTimerOptions = {}): UseTimerReturn {
-  const [elapsedTime, setElapsedTime] = useState<number>(
-    initialElapsedTime
-  );
+  const [elapsedTime, setElapsedTime] = useState<number>(initialElapsedTime);
   const [state, setState] = useState<TimerState>("idle");
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const lastTimeRef = useRef<number>(0);
@@ -52,9 +52,24 @@ export function useTimer({
     };
   }, []);
 
+  useEffect(() => {
+    if (
+      sessionDuration &&
+      elapsedTime >= sessionDuration &&
+      state === "active"
+    ) {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+      setState("finished");
+      setElapsedTime(sessionDuration);
+    }
+  }, [elapsedTime, sessionDuration, state]);
+
   const updateTimer = useCallback(() => {
     if (!isSyncingRef.current) {
-      setElapsedTime((prevElapsedTime) => {
+      setElapsedTime(prevElapsedTime => {
         const newElapsedTime = prevElapsedTime + 1;
         if (onUpdate) {
           onUpdate(newElapsedTime);
@@ -64,20 +79,17 @@ export function useTimer({
     }
   }, [onUpdate]);
 
-  const syncWithExternalTimer = useCallback(
-    (externalElapsedTime: number) => {
-      isSyncingRef.current = true;
+  const syncWithExternalTimer = useCallback((externalElapsedTime: number) => {
+    isSyncingRef.current = true;
 
-      setElapsedTime(externalElapsedTime);
+    setElapsedTime(externalElapsedTime);
 
-      lastSyncRef.current = Date.now();
+    lastSyncRef.current = Date.now();
 
-      setTimeout(() => {
-        isSyncingRef.current = false;
-      }, 100);
-    },
-    []
-  );
+    setTimeout(() => {
+      isSyncingRef.current = false;
+    }, 100);
+  }, []);
 
   const start = useCallback(() => {
     if (timerRef.current) {
@@ -96,7 +108,7 @@ export function useTimer({
       timerRef.current = null;
     }
     setState("paused");
-  }, [state]);
+  }, []);
 
   const resume = useCallback(() => {
     lastTimeRef.current = Date.now();
@@ -106,7 +118,7 @@ export function useTimer({
 
     setState("active");
     timerRef.current = setInterval(updateTimer, 1000);
-  }, [state, updateTimer]);
+  }, [updateTimer]);
 
   const reset = useCallback(() => {
     if (timerRef.current) {

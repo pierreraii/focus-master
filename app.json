@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "wealthpoint",
-    "slug": "wealthpoint",
+    "name": "focus-master",
+    "slug": "focus-master",
     "scheme": "expo-starter",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -15,7 +15,7 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.pierreraii.wealthpoint",
+      "bundleIdentifier": "com.pierreraii.focus-master",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSSupportsLiveActivities": true
@@ -23,7 +23,7 @@
       "entitlements": {
         "com.apple.developer.activitykit": true,
         "com.apple.security.application-groups": [
-          "group.com.pierreraii.wealthpoint"
+          "group.com.pierreraii.focus-master"
         ]
       }
     },
@@ -32,7 +32,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.pierreraii.wealthpoint"
+      "package": "com.pierreraii.focus-master"
     },
     "web": {
       "favicon": "./assets/favicon.png"

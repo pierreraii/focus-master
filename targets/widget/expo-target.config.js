@@ -5,7 +5,7 @@ module.exports = _config => ({
   frameworks: ["SwiftUI", "ActivityKit", "AppIntents"],
   entitlements: {
     "com.apple.security.application-groups": [
-      "group.com.pierreraii.wealthpoint",
+      "group.com.pierreraii.focus-master",
     ],
   },
   deploymentTarget: "17.0",

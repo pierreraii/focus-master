@@ -24,17 +24,16 @@ export default function TasksScreen() {
   const router = useRouter();
   const [tasks, setTasks] = useState<Task[]>([]);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [selectedTasks, setSelectedTasks] = useState<Record<string, boolean>>(
-    {}
-  );
   const [activeSession, setActiveSession] = useState<{
     id: string;
     tasks: TaskInfo[];
     duration: number;
   } | null>(null);
   const [showDurationModal, setShowDurationModal] = useState(false);
-  const [customSessionDuration, setCustomSessionDuration] =
-    useState<number>(25);
+
+  // --- Fix: Use string state for input value, and only parse/validate on confirm ---
+  const [customSessionDurationInput, setCustomSessionDurationInput] =
+    useState("25");
   const [pendingTaskIds, setPendingTaskIds] = useState<string[]>([]);
   const liveActivity = useLiveActivity();
 
@@ -64,14 +63,11 @@ export default function TasksScreen() {
     }, [])
   );
 
-  // Check for active session when live activity hook updates
   useEffect(() => {
     if (
       liveActivity.liveActivityId &&
       liveActivity.activeActivities.length > 0
     ) {
-      // For simplicity, we're assuming the first activity is the active session
-      // In a real app, you might want to store more information about the session
       setActiveSession(prev =>
         prev ? { ...prev, id: liveActivity.liveActivityId! } : null
       );
@@ -79,6 +75,19 @@ export default function TasksScreen() {
       setActiveSession(null);
     }
   }, [liveActivity.liveActivityId, liveActivity.activeActivities]);
+
+  useEffect(() => {
+    if (activeSession) {
+      const sessionTasks = activeSession.tasks.map(t => t.id);
+      const allSessionTasksCompleted = tasks
+        .filter(t => sessionTasks.includes(t.id))
+        .every(t => t.status === "completed");
+
+      if (allSessionTasksCompleted) {
+        endSession();
+      }
+    }
+  }, [tasks, activeSession]);
 
   const handleAddTask = () => {
     router.push("/(tasks)/task-form");
@@ -115,44 +124,9 @@ export default function TasksScreen() {
   ) => {
     const updatedTask = { ...task, status: newStatus };
     await taskService.updateTask(updatedTask);
-
-    // End activity if it's running and the new status isn't "inProgress"
-    if (newStatus !== "inProgress" && activeSession?.id) {
-      await liveActivity.endActivity();
-      setActiveSession(null);
-    }
-    // Start a new activity if the status is now "inProgress"
-    else if (newStatus === "inProgress") {
-      const activityId = await liveActivity.startActivity({
-        activityName: task.title,
-        tasks: [
-          { id: task.id, title: task.title, duration: task.sessionDuration },
-        ],
-        sessionDuration: task.sessionDuration || 25,
-      });
-      if (activityId) {
-        setActiveSession({
-          id: activityId,
-          tasks: [
-            { id: task.id, title: task.title, duration: task.sessionDuration },
-          ],
-          duration: task.sessionDuration || 25,
-        });
-      }
-    }
-
     await loadTasks();
   };
 
-  // Toggle task selection for session
-  const toggleTaskSelection = (taskId: string) => {
-    setSelectedTasks(prev => ({
-      ...prev,
-      [taskId]: !prev[taskId],
-    }));
-  };
-
-  // Start a session with selected tasks
   const startSession = async (
     selectedTaskIds: string[],
     customDuration?: number
@@ -171,7 +145,6 @@ export default function TasksScreen() {
       selectedTaskIds.includes(task.id)
     );
 
-    // Use custom duration if provided, otherwise calculate from tasks
     const sessionDuration =
       customDuration ||
       selectedTasks.reduce(
@@ -206,21 +179,19 @@ export default function TasksScreen() {
           duration: sessionDuration,
         });
 
-        // Update tasks to mark them as in session
-        const updatedTasks = tasks.map(task =>
-          selectedTaskIds.includes(task.id)
-            ? { ...task, inSession: true, status: "inProgress" }
-            : task
+        const updatedTasks = tasks.map(
+          (task): Task =>
+            selectedTaskIds.includes(task.id)
+              ? { ...task, status: "inProgress" }
+              : task
         );
         setTasks(updatedTasks);
 
-        // Update task service
         for (const task of updatedTasks.filter(t =>
           selectedTaskIds.includes(t.id)
         )) {
           await taskService.updateTask({
             ...task,
-            inSession: true,
             status: "inProgress",
           });
         }
@@ -231,10 +202,8 @@ export default function TasksScreen() {
     }
   };
 
-  // Pause the current session
   const pauseSession = async () => {
     if (!activeSession?.id) return;
-
     try {
       await liveActivity.pauseActivity(activeSession.id);
     } catch (error) {
@@ -243,10 +212,8 @@ export default function TasksScreen() {
     }
   };
 
-  // Resume the current session
   const resumeSession = async () => {
     if (!activeSession?.id) return;
-
     try {
       await liveActivity.resumeActivity(activeSession.id);
     } catch (error) {
@@ -255,31 +222,19 @@ export default function TasksScreen() {
     }
   };
 
-  // End the current session
   const endSession = async () => {
     if (!activeSession?.id) return;
 
     try {
       await liveActivity.endActivity(activeSession.id);
       setActiveSession(null);
-
-      // Update tasks to mark them as no longer in session
-      const updatedTasks = tasks.map(task =>
-        task.inSession ? { ...task, inSession: false } : task
-      );
-      setTasks(updatedTasks);
-
-      // Update task service
-      for (const task of updatedTasks.filter(t => t.inSession)) {
-        await taskService.updateTask({ ...task, inSession: false });
-      }
+      await loadTasks();
     } catch (error) {
       console.error("Error ending session:", error);
       Alert.alert("Error", "Failed to end session.");
     }
   };
 
-  // Group tasks by date
   const groupTasksByDate = () => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -301,7 +256,6 @@ export default function TasksScreen() {
         if (dueDate.getTime() === today.getTime()) {
           groups["today"].tasks.push(task);
         } else if (dueDate > today) {
-          // Format date for display
           const dateStr = dueDate.toLocaleDateString(undefined, {
             weekday: "long",
             month: "long",
@@ -318,7 +272,6 @@ export default function TasksScreen() {
       }
     });
 
-    // Convert to array and filter out empty groups
     return Object.entries(groups)
       .filter(([_, group]) => group.tasks.length > 0)
       .map(([key, group]) => ({ key, ...group }));
@@ -326,31 +279,38 @@ export default function TasksScreen() {
 
   const taskGroups = groupTasksByDate();
 
-  // Handle custom duration session start
   const handleStartSessionWithCustomDuration = (selectedTaskIds: string[]) => {
     if (selectedTaskIds.length === 0) {
       Alert.alert("Error", "Please select at least one task for the session.");
       return;
     }
-
     setPendingTaskIds(selectedTaskIds);
-
-    // Calculate suggested duration
-    const selectedTasks = tasks.filter(task =>
-      selectedTaskIds.includes(task.id)
-    );
-    const suggestedDuration = selectedTasks.reduce(
+    const selected = tasks.filter(task => selectedTaskIds.includes(task.id));
+    const suggestedDuration = selected.reduce(
       (total, task) => total + (task.sessionDuration || 25),
       0
     );
-
-    setCustomSessionDuration(suggestedDuration);
+    setCustomSessionDurationInput(suggestedDuration.toString());
     setShowDurationModal(true);
   };
 
   const confirmCustomDuration = () => {
+    // Validate and parse input
+    const num = parseInt(customSessionDurationInput, 10);
+    if (
+      isNaN(num) ||
+      num < 1 ||
+      num > 480 ||
+      !/^\d+$/.test(customSessionDurationInput)
+    ) {
+      Alert.alert(
+        "Invalid Duration",
+        "Please enter a number between 1 and 480."
+      );
+      return;
+    }
     setShowDurationModal(false);
-    startSession(pendingTaskIds, customSessionDuration);
+    startSession(pendingTaskIds, num);
     setPendingTaskIds([]);
   };
 
@@ -386,7 +346,6 @@ export default function TasksScreen() {
             </Button>
           </View>
 
-          {/* Session controls */}
           {activeSession && (
             <Card className="p-4 mb-4">
               <View className="flex-row justify-between items-center">
@@ -426,196 +385,93 @@ export default function TasksScreen() {
             </Card>
           ) : (
             <ScrollView>
-              {taskGroups.map(group => {
-                // Get selected task IDs for this group
-                const groupTaskIds = group.tasks.map(t => t.id);
-                const selectedGroupTaskIds = groupTaskIds.filter(
-                  id => selectedTasks[id]
-                );
-
-                return (
-                  <View key={group.key} className="mb-6">
-                    <View className="flex-row justify-between items-center mb-3">
-                      <SectionTitle>{group.title}</SectionTitle>
-                      {group.tasks.length > 0 && (
-                        <Button
-                          title="Start Session"
-                          size="sm"
-                          variant="primary"
-                          disabled={
-                            selectedGroupTaskIds.length === 0 || !!activeSession
-                          }
-                          onPress={() =>
-                            handleStartSessionWithCustomDuration(
-                              selectedGroupTaskIds
-                            )
-                          }
-                        />
-                      )}
-                    </View>
-                    <View className="gap-3">
-                      {group.tasks.map(task => (
-                        <Card key={task.id} className="p-4">
-                          <View className="flex-row justify-between items-center">
-                            <View className="flex-row items-center gap-3 flex-1">
-                              <TouchableOpacity
-                                onPress={() => {
-                                  if (task.status === "completed") {
-                                    handleUpdateTaskStatus(task, "todo");
-                                  }
-                                }}
-                                disabled={task.status !== "completed"}
+              {taskGroups.map(group => (
+                <View key={group.key} className="mb-6">
+                  <View className="flex-row justify-between items-center mb-3">
+                    <SectionTitle>{group.title}</SectionTitle>
+                    {group.tasks.length > 0 && (
+                      <Button
+                        title="Start Session"
+                        size="sm"
+                        variant="primary"
+                        disabled={!!activeSession}
+                        onPress={() =>
+                          handleStartSessionWithCustomDuration(
+                            group.tasks.map(t => t.id)
+                          )
+                        }
+                      />
+                    )}
+                  </View>
+                  <View className="gap-3">
+                    {group.tasks.map(task => (
+                      <Card key={task.id} className="p-4">
+                        <View className="flex-row justify-between items-center">
+                          <View className="flex-row items-center gap-3 flex-1">
+                            <TouchableOpacity
+                              onPress={() => {
+                                const newStatus =
+                                  task.status === "completed"
+                                    ? "todo"
+                                    : "completed";
+                                handleUpdateTaskStatus(task, newStatus);
+                              }}
+                              disabled={task.status === "inProgress"}
+                            >
+                              <MaterialCommunityIcons
+                                name={
+                                  task.status === "completed"
+                                    ? "check-circle"
+                                    : task.status === "inProgress"
+                                      ? "timer-sand"
+                                      : "circle-outline"
+                                }
+                                size={24}
+                                color={
+                                  task.status === "completed"
+                                    ? COLORS.trueTurquoise
+                                    : task.status === "inProgress"
+                                      ? COLORS.darkAccent
+                                      : COLORS.offBlack
+                                }
+                              />
+                            </TouchableOpacity>
+                            <View className="flex-1">
+                              <BodyText
+                                className={`${
+                                  task.status === "completed"
+                                    ? "line-through"
+                                    : ""
+                                }`}
                               >
-                                <MaterialCommunityIcons
-                                  name={
-                                    task.status === "completed"
-                                      ? "checkbox-marked-circle"
-                                      : task.status === "inProgress"
-                                        ? "timer-sand"
-                                        : "checkbox-blank-circle-outline"
-                                  }
-                                  size={24}
-                                  color={
-                                    task.status === "completed"
-                                      ? COLORS.trueTurquoise
-                                      : task.status === "inProgress"
-                                        ? COLORS.darkAccent
-                                        : COLORS.offBlack
-                                  }
-                                />
-                              </TouchableOpacity>
-                              <View className="flex-1">
-                                <View className="flex-row items-center gap-2">
-                                  <TouchableOpacity
-                                    onPress={() => toggleTaskSelection(task.id)}
-                                    className="mr-2"
-                                    disabled={!!activeSession}
-                                  >
-                                    <MaterialCommunityIcons
-                                      name={
-                                        selectedTasks[task.id]
-                                          ? "checkbox-marked"
-                                          : "checkbox-blank-outline"
-                                      }
-                                      size={20}
-                                      color={
-                                        selectedTasks[task.id]
-                                          ? COLORS.trueTurquoise
-                                          : COLORS.offBlack
-                                      }
-                                    />
-                                  </TouchableOpacity>
-                                  <BodyText
-                                    className={`${task.status === "completed" ? "line-through" : ""}`}
-                                  >
-                                    {task.title}
-                                  </BodyText>
-                                </View>
-                                {task.description ? (
-                                  <BodyText
-                                    color="secondary"
-                                    className="text-sm mt-1"
-                                  >
-                                    {task.description}
-                                  </BodyText>
-                                ) : null}
-                                {task.dueDate ? (
-                                  <BodyText
-                                    color="secondary"
-                                    className="text-xs mt-1"
-                                  >
-                                    Due:{" "}
-                                    {new Date(
-                                      task.dueDate
-                                    ).toLocaleDateString()}
-                                  </BodyText>
-                                ) : null}
-                                {task.sessionDuration ? (
-                                  <BodyText
-                                    color="secondary"
-                                    className="text-xs mt-1"
-                                  >
-                                    Duration: {task.sessionDuration} min
-                                  </BodyText>
-                                ) : null}
-                                {task.inSession && (
-                                  <View className="mt-1 px-2 py-1 bg-blue-100 rounded-full">
-                                    <BodyText
-                                      color="primary"
-                                      className="text-xs"
-                                    >
-                                      In Session
-                                    </BodyText>
-                                  </View>
-                                )}
-                              </View>
-                            </View>
-
-                            <View className="flex-row gap-2 items-center">
-                              {task.status === "todo" && (
-                                <Button
-                                  title="Start"
-                                  size="sm"
-                                  onPress={() =>
-                                    handleUpdateTaskStatus(task, "inProgress")
-                                  }
-                                  disabled={!!activeSession}
-                                />
-                              )}
-                              {task.status === "inProgress" && (
-                                <>
-                                  <Button
-                                    title="Cancel"
-                                    size="sm"
-                                    variant="danger"
-                                    onPress={() =>
-                                      handleUpdateTaskStatus(task, "todo")
-                                    }
-                                  />
-                                  <Button
-                                    title="Complete"
-                                    size="sm"
-                                    variant="primary"
-                                    onPress={() =>
-                                      handleUpdateTaskStatus(task, "completed")
-                                    }
-                                  />
-                                </>
-                              )}
-                              <TouchableOpacity
-                                onPress={() => handleEditTask(task)}
-                                className="p-1.5"
-                              >
-                                <MaterialCommunityIcons
-                                  name="pencil-outline"
-                                  size={18}
-                                  color={COLORS.offBlack}
-                                />
-                              </TouchableOpacity>
-                              <TouchableOpacity
-                                onPress={() => handleDeleteTask(task)}
-                                className="p-1.5"
-                              >
-                                <MaterialCommunityIcons
-                                  name="trash-can-outline"
-                                  size={18}
-                                  color={COLORS.rust}
-                                />
-                              </TouchableOpacity>
+                                {task.title}
+                              </BodyText>
                             </View>
                           </View>
-                        </Card>
-                      ))}
-                    </View>
+
+                          <View className="flex-row gap-2 items-center">
+                            <TouchableOpacity
+                              onPress={() => handleEditTask(task)}
+                              className="p-1.5"
+                            >
+                              <MaterialCommunityIcons
+                                name="pencil-outline"
+                                size={18}
+                                color={COLORS.offBlack}
+                              />
+                            </TouchableOpacity>
+                          </View>
+                        </View>
+                      </Card>
+                    ))}
                   </View>
-                );
-              })}
+                </View>
+              ))}
             </ScrollView>
           )}
         </View>
       </View>
 
-      {/* Custom Duration Modal */}
       <Modal
         visible={showDurationModal}
         animationType="slide"
@@ -636,16 +492,17 @@ export default function TasksScreen() {
             <View>
               <BodyText className="mb-2">Session Duration (minutes)</BodyText>
               <TextInput
-                value={customSessionDuration.toString()}
+                value={customSessionDurationInput}
                 onChangeText={text => {
-                  const num = parseInt(text);
-                  if (!isNaN(num) && num >= 1 && num <= 480) {
-                    setCustomSessionDuration(num);
+                  // Only allow digits, or empty string
+                  if (/^\d*$/.test(text)) {
+                    setCustomSessionDurationInput(text);
                   }
                 }}
                 keyboardType="numeric"
                 className="px-3 py-3 text-base rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
                 placeholder="Enter duration in minutes"
+                maxLength={3}
               />
               <BodyText color="secondary" className="text-xs mt-1">
                 Maximum: 480 minutes (8 hours)
