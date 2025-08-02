@@ -17,7 +17,14 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.pierreraii.wealthpoint",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSSupportsLiveActivities": true
+      },
+      "entitlements": {
+        "com.apple.developer.activitykit": true,
+        "com.apple.security.application-groups": [
+          "group.com.pierreraii.wealthpoint"
+        ]
       }
     },
     "android": {
@@ -32,12 +39,11 @@
     },
     "plugins": [
       "expo-router",
+      "@bacons/apple-targets",
       [
-        "react-native-widget-extension",
+        "expo-dev-client",
         {
-          "frequentUpdates": true,
-          "widgetsFolder": "WealthPointWidget",
-          "deploymentTarget": "16.2"
+          "launchMode": "most-recent"
         }
       ]
     ],

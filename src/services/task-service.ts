@@ -3,11 +3,7 @@ import { Task } from "../types";
 
 const STORAGE_KEY = "wealthspot_tasks";
 
-const SAMPLE_TASKS: Task[] = [
-  { id: "1", title: "Review investment portfolio", completed: false },
-  { id: "2", title: "Pay credit card bill", completed: true },
-  { id: "3", title: "Set up a monthly savings plan", completed: false },
-];
+const SAMPLE_TASKS: Task[] = [];
 
 export const taskService = {
   async getTasks(): Promise<Task[]> {

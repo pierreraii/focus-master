@@ -31,6 +31,12 @@
           <string>com.pierreraii.wealthpoint</string>
         </array>
       </dict>
+      <dict>
+        <key>CFBundleURLSchemes</key>
+        <array>
+          <string>exp+wealthpoint</string>
+        </array>
+      </dict>
     </array>
     <key>CFBundleVersion</key>
     <string>1</string>
@@ -48,8 +54,6 @@
       <true/>
     </dict>
     <key>NSSupportsLiveActivities</key>
-    <true/>
-    <key>NSSupportsLiveActivitiesFrequentUpdates</key>
     <true/>
     <key>NSUserActivityTypes</key>
     <array>

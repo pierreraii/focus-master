@@ -1,163 +1,508 @@
-import * as React from "react";
-import { useState, useEffect } from "react";
-import { Alert, Platform } from "react-native";
-import { View } from "../ui/View";
-import { Text } from "../ui/Text";
-import { Button } from "../ui/Button";
-import { Card } from "../ui/Card";
-import { Heading1 } from "../ui/Heading";
+import { useAppState } from "@/hooks/useAppState";
 import {
-  liveActivityService,
-  TaskData,
-} from "../../services/live-activity-service";
+  ActivityIcons,
+  ActivityIconType,
+  LiveActivityUpdateEvent,
+  useLiveActivity,
+} from "@/hooks/useLiveActivity";
+import { useTimer } from "@/hooks/useTimer";
+import { LinearGradient } from "expo-linear-gradient";
+import { StatusBar } from "expo-status-bar";
+import React, { useEffect, useState } from "react";
+import {
+  Alert,
+  Dimensions,
+  Platform,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
-export function LiveActivityDemo() {
-  const [hasActiveActivity, setHasActiveActivity] = useState(false);
-  const [isSupported, setIsSupported] = useState(false);
-  const [taskData, setTaskData] = useState<TaskData>({
-    topTitle: "Task Tracker",
-    taskTitle: "Focus Session",
-    taskSubtitle: "Deep work on project",
-    maxTimeLimit: 100, // 30 minutes in seconds
-    timerValue: "00:00",
-    timerSeconds: 0,
+const { width } = Dimensions.get("window");
+
+export default function LiveActivityDemo() {
+  const [activityName, setActivityName] = useState("");
+  const [selectedIcon, setSelectedIcon] = useState<ActivityIconType>("WALKING");
+
+  const { currentAppState, previousAppState } = useAppState();
+  const timer = useTimer({
+    onUpdate: elapsedTime => {
+      console.log("Timer updated:", elapsedTime);
+    },
   });
 
-  // Timer is now handled natively in Swift - no JavaScript timer needed
+  const liveActivity = useLiveActivity();
+  const isLiveActivityAvailable = liveActivity.isLiveActivityAvailable;
+
+  const syncTimerWithLiveActivity = async () => {
+    if (
+      currentAppState !== "active" ||
+      Platform.OS !== "ios" ||
+      !isLiveActivityAvailable ||
+      !liveActivity.liveActivityId
+    ) {
+      return;
+    }
+
+    try {
+      console.log("🔄 Syncing timer with Live Activity...");
+      const status = await liveActivity.updateStatus();
+      console.log("📊 Live Activity status:", status);
+
+      if (status.state === "active" || status.state === "paused") {
+        const timeDiff = Math.abs(status.elapsedTime - timer.elapsedTime);
+        if (timeDiff >= 1) {
+          console.log(`⏱️ Syncing timer - difference of ${timeDiff}s detected`);
+          timer.syncWithExternalTimer(status.elapsedTime);
+        }
+      }
+    } catch (error) {
+      console.error("❌ Error syncing timer:", error);
+    }
+  };
 
   useEffect(() => {
-    // Check if Live Activities are supported
-    setIsSupported(Platform.OS === "ios"); // Simplified check for demo
-    setHasActiveActivity(liveActivityService.hasActiveActivity());
-  }, []);
+    if (previousAppState === "background" && currentAppState === "active") {
+      syncTimerWithLiveActivity();
+    }
+  }, [currentAppState, previousAppState, syncTimerWithLiveActivity]);
 
-  const startLiveActivity = async () => {
-    try {
-      const activityId = await liveActivityService.startTaskActivity(taskData);
+  useEffect(() => {
+    if (liveActivity.liveActivityId) {
+      const updateSubscription = liveActivity.addListener(
+        "onLiveActivityUpdate",
+        event => {
+          const updateEvent = event as LiveActivityUpdateEvent;
+          if (updateEvent.state === "paused") {
+            timer.pause();
+          } else if (updateEvent.state === "active") {
+            timer.resume();
+          }
+        }
+      );
+
+      const endSubscription = liveActivity.addListener(
+        "onLiveActivityEnd",
+        _event => {
+          timer.reset();
+        }
+      );
+
+      const completeSubscription = liveActivity.addListener(
+        "onWidgetCompleteActivity",
+        _event => {
+          Alert.alert(
+            "Would you like to complete your activity?",
+            "This will end your activity and update your timer.",
+            [
+              {
+                text: "Yes",
+                onPress: handleEnd,
+              },
+              { text: "No", style: "cancel" },
+            ]
+          );
+        }
+      );
+
+      return () => {
+        updateSubscription.remove();
+        endSubscription.remove();
+        completeSubscription.remove();
+      };
+    }
+  }, [liveActivity, timer, liveActivity.liveActivityId]);
+
+  const handleStart = async () => {
+    if (!activityName.trim()) {
+      Alert.alert(
+        "Activity Name Required",
+        "Please enter an activity name to start the timer."
+      );
+      return;
+    }
+
+    timer.start();
+
+    if (Platform.OS === "ios" && isLiveActivityAvailable) {
+      const activityId = await liveActivity.startActivity({
+        activityName: activityName.trim(),
+        activityIcon: selectedIcon,
+      });
 
       if (activityId) {
-        setHasActiveActivity(true);
-        Alert.alert(
-          "Success",
-          "Live Activity started! Timer is running automatically in the background."
+        console.log(
+          "✅ Live Activity started successfully with ID:",
+          activityId
         );
       } else {
+        console.error(
+          "❌ Failed to start Live Activity - no activity ID returned"
+        );
         Alert.alert(
-          "Error",
-          "Failed to start Live Activity. Make sure Live Activities are enabled in Settings."
+          "Live Activity Failed",
+          "Could not start Live Activity. Check console for details."
         );
       }
-    } catch (error) {
-      Alert.alert("Error", `Failed to start Live Activity: ${error}`);
     }
   };
 
-  const updateLiveActivity = async () => {
-    Alert.alert(
-      "Info",
-      "Timer updates automatically in Live Activity! No manual updates needed."
-    );
+  const handlePause = async () => {
+    timer.pause();
+
+    if (
+      Platform.OS === "ios" &&
+      liveActivity.isLiveActivityAvailable &&
+      liveActivity.liveActivityId
+    ) {
+      const success = await liveActivity.pauseActivity();
+      if (!success) {
+        console.warn("Failed to pause Live Activity");
+      }
+    }
   };
 
-  const endLiveActivity = async () => {
-    try {
-      const success = await liveActivityService.endTaskActivity();
+  const handleResume = async () => {
+    timer.resume();
 
+    if (
+      Platform.OS === "ios" &&
+      isLiveActivityAvailable &&
+      liveActivity.liveActivityId
+    ) {
+      const success = await liveActivity.resumeActivity();
       if (success) {
-        setHasActiveActivity(false);
-        Alert.alert("Success", "Live Activity ended.");
+        console.log("Live Activity resumed");
       } else {
-        Alert.alert("Error", "Failed to end Live Activity.");
+        console.warn("Failed to resume Live Activity");
       }
-    } catch (error) {
-      Alert.alert("Error", `Failed to end Live Activity: ${error}`);
     }
   };
 
-  if (!isSupported) {
-    return (
-      <Card className="p-6 m-4">
-        <Text className="text-center text-gray-600">
-          Live Activities are only supported on iOS devices.
-        </Text>
-      </Card>
-    );
-  }
+  const handleEnd = async () => {
+    timer.reset();
+
+    if (
+      Platform.OS === "ios" &&
+      isLiveActivityAvailable &&
+      liveActivity.liveActivityId
+    ) {
+      const success = await liveActivity.endActivity();
+      if (!success) {
+        console.warn("Failed to end Live Activity");
+      }
+    }
+  };
+
+  const iconButtonSize = width < 380 ? 60 : 70;
 
   return (
-    <Card className="p-6 m-4">
-      <Heading1 className="text-center mb-6">Live Activity Demo</Heading1>
-
-      {/* Current Status */}
-      <View className="mb-6 p-4 bg-gray-50 rounded-lg">
-        <Text className="text-sm font-medium mb-2">Current Status:</Text>
-        <Text
-          className={`text-sm ${hasActiveActivity ? "text-green-600" : "text-gray-600"}`}
-        >
-          {hasActiveActivity ? "Active" : "Inactive"}
-        </Text>
-      </View>
-
-      {/* Task Information */}
-      <View className="mb-6 p-4 bg-blue-50 rounded-lg">
-        <Text className="text-lg font-semibold mb-2">{taskData.taskTitle}</Text>
-        <Text className="text-sm text-gray-600 mb-2">
-          {taskData.taskSubtitle}
-        </Text>
-        <Text className="text-xs text-gray-500 mt-1">
-          Max Time: {Math.floor(taskData.maxTimeLimit / 60)} minutes
-        </Text>
-      </View>
-
-      {/* Control Buttons */}
-      <View className="space-y-3">
-        {!hasActiveActivity ? (
-          <Button onPress={startLiveActivity} className="w-full">
-            <Text className="text-white font-medium">Start Live Activity</Text>
-          </Button>
-        ) : (
-          <>
-            <Button onPress={updateLiveActivity} className="w-full bg-blue-600">
-              <Text className="text-white font-medium">
-                Update Task (+1 min)
-              </Text>
-            </Button>
-
-            <Button onPress={endLiveActivity} className="w-full bg-red-600">
-              <Text className="text-white font-medium">End Live Activity</Text>
-            </Button>
-          </>
-        )}
-
-        {/* Timer Status */}
-        {hasActiveActivity && (
-          <View className="mt-4 pt-4 border-t border-gray-200">
-            <Text className="text-sm font-medium mb-3">Timer Status:</Text>
-            <Text className="text-center text-lg font-mono mb-3">
-              Running in Live Activity
-            </Text>
-            <Text className="text-center text-sm text-gray-600">
-              Check your Lock Screen and Dynamic Island for live timer updates
-            </Text>
+    <SafeAreaView style={styles.container}>
+      <StatusBar style="light" />
+      <LinearGradient
+        colors={["#1a2151", "#2c3e7e", "#4c5fa6"]}
+        style={styles.gradient}
+      >
+        <ScrollView contentContainerStyle={styles.scrollContainer}>
+          <View style={styles.header}>
+            <Text style={styles.title}>Activity Timer</Text>
+            {Platform.OS === "ios" && (
+              <View style={styles.statusBadge}>
+                <Text style={styles.statusText}>
+                  Live Activity:{" "}
+                  {isLiveActivityAvailable ? "Available" : "Not Available"}
+                </Text>
+              </View>
+            )}
           </View>
-        )}
-      </View>
 
-      {/* Instructions */}
-      <View className="mt-6 p-4 bg-blue-50 rounded-lg">
-        <Text className="text-sm text-blue-800 font-medium mb-2">
-          Instructions:
-        </Text>
-        <Text className="text-xs text-blue-700 leading-relaxed">
-          1. Tap 'Start Live Activity' to begin tracking your task on the Lock
-          Screen{"\n"}
-          2. Timer starts automatically when Live Activity begins{"\n"}
-          3. Check your Lock Screen and Dynamic Island to see the progress bar
-          and timer{"\n"}
-          4. Use 'Update Task (+1 min)' to simulate progress updates{"\n"}
-          5. Tap 'End Live Activity' when done or it will auto-complete
-        </Text>
-      </View>
-    </Card>
+          <View style={styles.timerCard}>
+            <LinearGradient
+              colors={
+                timer.state === "active"
+                  ? ["#52b788", "#40916c"]
+                  : timer.state === "paused"
+                    ? ["#e85d04", "#f48c06"]
+                    : ["#0062e3", "#0091ff"]
+              }
+              style={styles.timerGradient}
+            >
+              <Text style={styles.timerText}>{timer.formattedTime}</Text>
+              <Text style={styles.timerState}>
+                {timer.state.charAt(0).toUpperCase() + timer.state.slice(1)}
+              </Text>
+            </LinearGradient>
+          </View>
+
+          <View style={styles.inputSection}>
+            <Text style={styles.label}>Activity Name</Text>
+            <TextInput
+              style={styles.input}
+              value={activityName}
+              onChangeText={setActivityName}
+              placeholder="What are you doing?"
+              placeholderTextColor="#8891b0"
+              selectionColor="#4c5fa6"
+            />
+
+            <Text style={styles.label}>Choose Activity Type</Text>
+            <View style={styles.iconSelector}>
+              {Object.entries(ActivityIcons).map(([key, icon]) => (
+                <TouchableOpacity
+                  key={key}
+                  style={[
+                    styles.iconButton,
+                    selectedIcon === key && styles.selectedIconButton,
+                    {
+                      width: iconButtonSize,
+                      height: iconButtonSize,
+                      borderRadius: iconButtonSize / 2,
+                    },
+                  ]}
+                  onPress={() => setSelectedIcon(key as ActivityIconType)}
+                >
+                  <Text
+                    style={[
+                      styles.iconText,
+                      selectedIcon === key && styles.selectedIconText,
+                    ]}
+                  >
+                    {icon}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </View>
+
+          <View style={styles.buttonContainer}>
+            {timer.state === "idle" && (
+              <TouchableOpacity
+                style={[styles.button, styles.startButton]}
+                onPress={handleStart}
+              >
+                <Text style={styles.buttonText}>Start Timer</Text>
+              </TouchableOpacity>
+            )}
+
+            {timer.state === "active" && (
+              <TouchableOpacity
+                style={[styles.button, styles.pauseButton]}
+                onPress={handlePause}
+              >
+                <Text style={styles.buttonText}>Pause</Text>
+              </TouchableOpacity>
+            )}
+
+            {timer.state === "paused" && (
+              <>
+                <TouchableOpacity
+                  style={[styles.button, styles.resumeButton]}
+                  onPress={handleResume}
+                >
+                  <Text style={styles.buttonText}>Resume</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.button, styles.endButton]}
+                  onPress={handleEnd}
+                >
+                  <Text style={styles.buttonText}>End</Text>
+                </TouchableOpacity>
+              </>
+            )}
+          </View>
+        </ScrollView>
+      </LinearGradient>
+    </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#1a2151",
+  },
+  gradient: {
+    flex: 1,
+  },
+  scrollContainer: {
+    flexGrow: 1,
+    padding: 20,
+  },
+  header: {
+    alignItems: "center",
+    marginBottom: 30,
+    marginTop: 10,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: "bold",
+    color: "#ffffff",
+    marginBottom: 8,
+    textShadowColor: "rgba(0, 0, 0, 0.2)",
+    textShadowOffset: { width: 1, height: 1 },
+    textShadowRadius: 3,
+  },
+  statusBadge: {
+    backgroundColor: "rgba(255,255,255,0.15)",
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: 20,
+  },
+  statusText: {
+    fontSize: 14,
+    color: "#e0e7ff",
+  },
+  timerCard: {
+    marginBottom: 30,
+    borderRadius: 20,
+    overflow: "hidden",
+    elevation: 5,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+  },
+  timerGradient: {
+    padding: 30,
+    alignItems: "center",
+  },
+  timerText: {
+    fontSize: 54,
+    fontWeight: "bold",
+    color: "#ffffff",
+    textShadowColor: "rgba(0, 0, 0, 0.2)",
+    textShadowOffset: { width: 1, height: 1 },
+    textShadowRadius: 2,
+    fontVariant: ["tabular-nums"],
+  },
+  timerState: {
+    fontSize: 16,
+    color: "#e0e7ff",
+    marginTop: 8,
+    fontWeight: "500",
+  },
+  inputSection: {
+    marginBottom: 30,
+    backgroundColor: "rgba(255,255,255,0.12)",
+    borderRadius: 16,
+    padding: 20,
+  },
+  label: {
+    fontSize: 17,
+    fontWeight: "600",
+    marginBottom: 10,
+    color: "#ffffff",
+  },
+  input: {
+    backgroundColor: "rgba(255,255,255,0.2)",
+    borderRadius: 12,
+    padding: 15,
+    fontSize: 16,
+    marginBottom: 20,
+    color: "#ffffff",
+  },
+  iconSelector: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    marginBottom: 10,
+    justifyContent: "space-between",
+  },
+  iconButton: {
+    borderWidth: 2,
+    borderColor: "rgba(255,255,255,0.3)",
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: 10,
+    marginBottom: 12,
+    backgroundColor: "rgba(255,255,255,0.1)",
+  },
+  selectedIconButton: {
+    borderColor: "#ffffff",
+    backgroundColor: "rgba(255,255,255,0.25)",
+  },
+  iconText: {
+    fontSize: 40,
+  },
+  selectedIconText: {
+    fontSize: 40,
+  },
+  buttonContainer: {
+    flexDirection: "row",
+    justifyContent: "center",
+    marginBottom: 30,
+  },
+  button: {
+    borderRadius: 12,
+    paddingVertical: 16,
+    paddingHorizontal: 32,
+    marginHorizontal: 8,
+    minWidth: 135,
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  startButton: {
+    backgroundColor: "#4361ee",
+  },
+  pauseButton: {
+    backgroundColor: "#7c3aed",
+  },
+  resumeButton: {
+    backgroundColor: "#4361ee",
+  },
+  endButton: {
+    backgroundColor: "#d90429",
+  },
+  buttonText: {
+    color: "#fff",
+    fontSize: 17,
+    fontWeight: "600",
+  },
+  activeActivitiesSection: {
+    backgroundColor: "rgba(255,255,255,0.12)",
+    borderRadius: 16,
+    padding: 20,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15,
+    shadowRadius: 6,
+    elevation: 3,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: "600",
+    color: "#ffffff",
+    marginBottom: 12,
+  },
+  activityItem: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: "rgba(255,255,255,0.1)",
+  },
+  activityName: {
+    fontSize: 16,
+    color: "#e0e7ff",
+    fontWeight: "500",
+  },
+  activityEndButton: {
+    backgroundColor: "#d90429",
+    borderRadius: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+  },
+  activityEndButtonText: {
+    color: "#fff",
+    fontSize: 14,
+    fontWeight: "600",
+  },
+});

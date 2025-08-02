@@ -26,5 +26,8 @@
   "prettier.useEditorConfig": false,
   "prettier.configPath": ".prettierrc",
   "prettier.resolveGlobalModules": false,
-  "prettier.ignorePath": ".prettierignore"
+  "prettier.ignorePath": ".prettierignore",
+  "[swift]": {
+    "editor.defaultFormatter": "sswg.swift-lang"
+  }
 }

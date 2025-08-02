@@ -28,5 +28,9 @@ export interface ExchangeRates {
 export interface Task {
   id: string;
   title: string;
-  completed: boolean;
+  description?: string;
+  dueDate?: string; // Format: YYYY-MM-DD
+  status: "todo" | "inProgress" | "completed";
+  inSession?: boolean; // Flag to track if task is part of a session
+  sessionDuration?: number; // Duration in minutes
 }

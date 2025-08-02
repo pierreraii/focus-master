@@ -1,6 +1,5 @@
 import React from "react";
-import { Text } from "./Text";
-import { TextProps } from "./Text";
+import { Text, TextProps } from "./Text";
 
 // Heading component variants using our typography system
 export function Heading1(props: Omit<TextProps, "variant">) {
@@ -33,7 +32,7 @@ export function PageTitle(props: Omit<TextProps, "variant">) {
 }
 
 export function SectionTitle(props: Omit<TextProps, "variant">) {
-  return <Text variant="h4" color="primary" {...props} />;
+  return <Text variant="h3" color="primary" {...props} />;
 }
 
 export function CardTitle(props: Omit<TextProps, "variant">) {
